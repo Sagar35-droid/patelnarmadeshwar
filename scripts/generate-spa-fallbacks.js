@@ -131,12 +131,20 @@ const orgSchema = {
     ])
   ).filter((n) => n !== DEFAULT_SEO.siteName),
   description: BUSINESS_CONFIG.taglineEnglish,
-  url: SITE_URL,
+  url: `${SITE_URL}/`,
   logo: {
     '@type': 'ImageObject',
-    url: `${SITE_URL}/images/products/product-1.jpeg`,
+    '@id': `${SITE_URL}/#logo`,
+    url: `${SITE_URL}/assets/aistudio/Authentic_Narmadeshwar_Shivling_Emblem_db3ef52f.png`,
+    contentUrl: `${SITE_URL}/assets/aistudio/Authentic_Narmadeshwar_Shivling_Emblem_db3ef52f.png`,
+    width: 1536,
+    height: 1024,
+    caption: 'Authentic Narmadeshwar Natural Narmada Shivling Logo',
   },
-  image: `${SITE_URL}/images/products/product-1.jpeg`,
+  image: [
+    `${SITE_URL}/assets/aistudio/Authentic_Narmadeshwar_Shivling_Emblem_db3ef52f.png`,
+    `${SITE_URL}/images/products/product-1.jpeg`,
+  ],
   telephone: BUSINESS_CONFIG.phoneNumber,
   email: BUSINESS_CONFIG.email,
   ...(BUSINESS_CONFIG.gstin ? { taxID: BUSINESS_CONFIG.gstin } : {}),
@@ -179,7 +187,7 @@ const websiteSchema = {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
   '@id': `${SITE_URL}/#website`,
-  url: SITE_URL,
+  url: `${SITE_URL}/`,
   name: DEFAULT_SEO.siteName,
   alternateName: [BUSINESS_CONFIG.name, 'प्रामाणिक नर्मदेश्वर शिवलिंग'],
   description: DEFAULT_SEO.defaultDescription,
@@ -235,7 +243,7 @@ function wrapRootFallbackHtml(innerHtml, isRawSection = false, canonicalPath = '
     BUSINESS_CONFIG.phoneNumber
   )}">${escapeHtml(BUSINESS_CONFIG.phoneDisplay)}</a> | <a href="https://wa.me/${escapeAttr(
     BUSINESS_CONFIG.whatsappNumber
-  )}">WhatsApp</a></p><p><a href="/about">About Bakawan</a> • <a href="/products">Products Collection</a> • <a href="/blog">Sacred Guides</a> • <a href="/hi/blog">हिंदी गाइड</a> • <a href="/faq">FAQ</a> • <a href="/shipping-policy">Shipping Policy</a> • <a href="/return-policy">Return Policy</a> • <a href="/privacy-policy">Privacy Policy</a></p></div></footer></div></div>`;
+  )}">WhatsApp</a></p><p><a href="/about">About Bakawan</a> • <a href="/products">Products Collection</a> • <a href="/customer-reviews">Customer Reviews</a> • <a href="/blog">Sacred Guides</a> • <a href="/hi/blog">हिंदी गाइड</a> • <a href="/faq">FAQ</a> • <a href="/shipping-policy">Shipping Policy</a> • <a href="/return-policy">Return Policy</a> • <a href="/privacy-policy">Privacy Policy</a></p></div></footer></div></div>`;
 }
 
 function renderPageHtml({
@@ -788,6 +796,28 @@ const staticPages = [
     noindex: true,
   },
   {
+    route: 'customer-reviews',
+    title: 'Real Customer Reviews & Videos | Authentic Narmadeshwar',
+    description:
+      'Watch genuine devotee video reviews, unboxing photos, and written experiences for Authentic Narmadeshwar Shivlings from Bakawan, Madhya Pradesh.',
+    canonicalPath: '/customer-reviews',
+    webPageType: 'CollectionPage',
+    isRawSection: true,
+    isDarkBlog: true,
+    breadcrumbs: [
+      { name: 'Home', url: '/' },
+      { name: 'Customer Reviews & Videos', url: '/customer-reviews' },
+    ],
+    bodyHtml: `<section class="an-blog-hero"><p style="color:#C5A059;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.15em">Verified Devotee Proof · Bakawan, MP</p><h1>Real Customer Reviews &amp; Videos</h1><p>Verified unboxing videos, temple installation photos, and genuine feedback shared with permission by Authentic Narmadeshwar devotees.</p><p style="margin-top:20px"><a href="/products" class="an-blog-btn">Browse Narmadeshwar Shivlings</a></p></section>`,
+  },
+  {
+    route: 'admin',
+    title: 'Customer Reviews Admin | Authentic Narmadeshwar',
+    description: 'Private admin management dashboard for Authentic Narmadeshwar customer reviews.',
+    canonicalPath: '/admin',
+    noindex: true,
+  },
+  {
     route: 'order-confirmed',
     title: 'Order Reference | Authentic Narmadeshwar',
     description: 'Order summary and WhatsApp confirmation reference for Authentic Narmadeshwar, Bakawan, Madhya Pradesh.',
@@ -960,7 +990,9 @@ for (const post of BLOG_POSTS) {
       name: DEFAULT_SEO.siteName,
       logo: {
         '@type': 'ImageObject',
-        url: `${SITE_URL}/images/products/product-1.jpeg`,
+        url: `${SITE_URL}/assets/aistudio/Authentic_Narmadeshwar_Shivling_Emblem_db3ef52f.png`,
+        width: 1536,
+        height: 1024,
       },
     },
     inLanguage: isHindi ? 'hi-IN' : 'en-IN',

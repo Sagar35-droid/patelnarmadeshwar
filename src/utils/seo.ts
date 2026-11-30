@@ -236,12 +236,20 @@ export function updatePageSEO({
       ])
     ).filter((n) => n !== DEFAULT_SEO.siteName),
     description: BUSINESS_CONFIG.taglineEnglish,
-    url: SITE_URL,
+    url: `${SITE_URL}/`,
     logo: {
       '@type': 'ImageObject',
-      url: `${SITE_URL}/images/products/product-1.jpeg`
+      '@id': `${SITE_URL}/#logo`,
+      url: `${SITE_URL}/assets/aistudio/Authentic_Narmadeshwar_Shivling_Emblem_db3ef52f.png`,
+      contentUrl: `${SITE_URL}/assets/aistudio/Authentic_Narmadeshwar_Shivling_Emblem_db3ef52f.png`,
+      width: 1536,
+      height: 1024,
+      caption: 'Authentic Narmadeshwar Natural Narmada Shivling Logo'
     },
-    image: `${SITE_URL}/images/products/product-1.jpeg`,
+    image: [
+      `${SITE_URL}/assets/aistudio/Authentic_Narmadeshwar_Shivling_Emblem_db3ef52f.png`,
+      `${SITE_URL}/images/products/product-1.jpeg`
+    ],
     telephone: BUSINESS_CONFIG.phoneNumber,
     email: BUSINESS_CONFIG.email,
     ...(BUSINESS_CONFIG.gstin ? { taxID: BUSINESS_CONFIG.gstin } : {}),
@@ -291,7 +299,7 @@ export function updatePageSEO({
     '@context': 'https://schema.org',
     '@type': 'WebSite',
     '@id': `${SITE_URL}/#website`,
-    url: SITE_URL,
+    url: `${SITE_URL}/`,
     name: DEFAULT_SEO.siteName,
     alternateName: [BUSINESS_CONFIG.name, 'प्रामाणिक नर्मदेश्वर शिवलिंग'],
     description: DEFAULT_SEO.defaultDescription,
@@ -433,7 +441,9 @@ export function updatePageSEO({
         name: DEFAULT_SEO.siteName,
         logo: {
           '@type': 'ImageObject',
-          url: `${SITE_URL}/images/products/product-1.jpeg`
+          url: `${SITE_URL}/assets/aistudio/Authentic_Narmadeshwar_Shivling_Emblem_db3ef52f.png`,
+          width: 1536,
+          height: 1024
         }
       },
       inLanguage: inLanguage || ['en-IN', 'hi-IN']

@@ -30,6 +30,8 @@ const FAQPage = lazy(() => import('./pages/FAQPage').then((m) => ({ default: m.F
 const DisclaimerPage = lazy(() => import('./pages/DisclaimerPage').then((m) => ({ default: m.DisclaimerPage })));
 const BlogListPage = lazy(() => import('./pages/BlogListPage').then((m) => ({ default: m.BlogListPage })));
 const BlogDetailPage = lazy(() => import('./pages/BlogDetailPage').then((m) => ({ default: m.BlogDetailPage })));
+const CustomerReviewsPage = lazy(() => import('./pages/CustomerReviewsPage').then((m) => ({ default: m.CustomerReviewsPage })));
+const AdminReviewsPage = lazy(() => import('./pages/AdminReviewsPage').then((m) => ({ default: m.AdminReviewsPage })));
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage').then((m) => ({ default: m.NotFoundPage })));
 
 function MainContent() {
@@ -56,12 +58,15 @@ function MainContent() {
     PageComponent = <CheckoutPage />;
   } else if (orderId || normalizedPath === '/order-confirmed') {
     PageComponent = <OrderConfirmationPage orderId={orderId || undefined} />;
+  } else if (normalizedPath === '/customer-reviews') {
+    PageComponent = <CustomerReviewsPage />;
+  } else if (normalizedPath === '/admin') {
+    PageComponent = <AdminReviewsPage />;
   } else if (
     normalizedPath === '/login' ||
     normalizedPath === '/signup' ||
     normalizedPath === '/my-orders' ||
-    normalizedPath === '/track-order' ||
-    normalizedPath === '/admin'
+    normalizedPath === '/track-order'
   ) {
     PageComponent = <ProductsPage />;
   } else if (normalizedPath === '/enquiry') {

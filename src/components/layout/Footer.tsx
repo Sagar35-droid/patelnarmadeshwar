@@ -142,6 +142,18 @@ export const Footer: React.FC = () => {
               </li>
               <li>
                 <a
+                  href="/customer-reviews"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    navigate('/customer-reviews');
+                  }}
+                  className="hover:text-[#C5A059] transition-colors cursor-pointer text-stone-300 font-semibold block"
+                >
+                  Customer Reviews &amp; Videos
+                </a>
+              </li>
+              <li>
+                <a
                   href="/blog"
                   onClick={(e) => {
                     e.preventDefault();
