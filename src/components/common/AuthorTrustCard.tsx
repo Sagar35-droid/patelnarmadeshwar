@@ -37,11 +37,19 @@ export const AuthorTrustCard: React.FC<AuthorTrustCardProps> = ({
         <div
           className={`w-14 h-14 rounded-2xl ${
             isDark
-              ? 'bg-[#1A1A1A] border border-[#C5A059]/60 text-[#C5A059]'
-              : 'bg-[#1A1A1A] border-2 border-[#C5A059] text-[#C5A059]'
-          } flex items-center justify-center font-serif font-bold text-2xl shadow-md shrink-0`}
+              ? 'bg-black border border-[#C5A059]/60'
+              : 'bg-black border-2 border-[#C5A059]'
+          } flex items-center justify-center overflow-hidden p-1 shadow-md shrink-0`}
         >
-          A
+          <img
+            src="/favicon-192x192.png"
+            alt="Authentic Narmadeshwar Natural Narmada Shivling Logo"
+            width={56}
+            height={56}
+            loading="lazy"
+            decoding="async"
+            className="w-full h-full object-contain"
+          />
         </div>
         <div className="space-y-1">
           <div className="flex items-center gap-2.5 flex-wrap">

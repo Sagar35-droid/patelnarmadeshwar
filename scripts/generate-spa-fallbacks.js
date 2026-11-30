@@ -219,13 +219,15 @@ function wrapRootFallbackHtml(innerHtml, isRawSection = false, canonicalPath = '
     BUSINESS_CONFIG.announcementText
   )}</span><div class="an-bar-right"><span>Bakawan, MP</span><span>${escapeHtml(
     BUSINESS_CONFIG.phoneDisplay
-  )}</span></div></div></div><div class="an-nav-wrap"><a href="/" class="an-brand"><span class="an-logo">A</span><span class="an-brand-name">${escapeHtml(
+  )}</span></div></div></div><div class="an-nav-wrap"><a href="/" class="an-brand" aria-label="${escapeAttr(
+    BUSINESS_CONFIG.name
+  )}"><span class="an-logo-box"><img src="/assets/aistudio/Authentic_Narmadeshwar_Shivling_Emblem_db3ef52f.png" alt="Authentic Narmadeshwar Natural Narmada Shivling Logo" width="84" height="56" class="an-logo-img" /></span><span class="an-brand-name" style="display:none">${escapeHtml(
     BUSINESS_CONFIG.name
   )}</span></a><nav class="an-links" aria-label="Primary">${navLinksHtml}</nav><div class="an-actions"><a href="/cart" class="an-btn-cart">Cart</a><a href="${escapeAttr(
     waHref
   )}" class="an-btn-wa">WhatsApp Order</a></div></div></header><main class="an-main${
     isDarkBlog ? ' an-blog-main' : ''
-  }">${wrappedMain}</main><footer class="an-footer"><div class="an-footer-in"><p><strong>${escapeHtml(
+  }">${wrappedMain}</main><footer class="an-footer"><div class="an-footer-in"><p><a href="/" style="display:inline-block;background:#000;border:1px solid rgba(197,160,89,.45);border-radius:10px;padding:6px;margin-bottom:8px"><img src="/assets/aistudio/Authentic_Narmadeshwar_Shivling_Emblem_db3ef52f.png" alt="Authentic Narmadeshwar Natural Narmada Shivling Logo" width="168" height="112" style="width:168px;height:auto;display:block;object-fit:contain" /></a></p><p><strong>${escapeHtml(
     DEFAULT_SEO.siteName
   )}</strong> — Owner: ${escapeHtml(
     BUSINESS_CONFIG.ownerName

@@ -15,14 +15,28 @@ export const Footer: React.FC = () => {
           
           {/* Column 1: Brand Info */}
           <div className="space-y-4">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-full bg-[#C5A059] flex items-center justify-center text-white font-serif italic text-xl font-bold">
-                A
-              </div>
-              <span className="text-lg font-serif font-bold text-white tracking-wide">
-                {BUSINESS_CONFIG.name}
-              </span>
-            </div>
+            <a
+              href="/"
+              onClick={(e) => {
+                e.preventDefault();
+                navigate('/');
+              }}
+              className="inline-block bg-black rounded-xl border border-[#C5A059]/45 p-2 shadow-md hover:border-[#C5A059] transition-colors"
+              aria-label={`${BUSINESS_CONFIG.name} Home`}
+            >
+              <picture>
+                <source srcSet="/assets/logo-authentic-narmadeshwar.webp" type="image/webp" />
+                <img
+                  src="/assets/aistudio/Authentic_Narmadeshwar_Shivling_Emblem_db3ef52f.png"
+                  alt="Authentic Narmadeshwar Natural Narmada Shivling Logo"
+                  width={192}
+                  height={128}
+                  loading="lazy"
+                  decoding="async"
+                  className="w-44 sm:w-48 h-auto object-contain block"
+                />
+              </picture>
+            </a>
 
             <p className="text-xs text-stone-400 leading-relaxed">
               {BUSINESS_CONFIG.taglineHindi}

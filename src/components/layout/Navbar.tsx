@@ -49,19 +49,35 @@ export const Navbar: React.FC = () => {
         <div className="flex items-center justify-between h-20">
           
           {/* Logo & Brand Name */}
-          <div 
-            onClick={() => handleNavClick('/')}
-            className="flex items-center gap-3 cursor-pointer group"
+          <a
+            href="/"
+            onClick={(e) => {
+              e.preventDefault();
+              handleNavClick('/');
+            }}
+            className="flex items-center gap-3 cursor-pointer group shrink-0"
+            aria-label={`${BUSINESS_CONFIG.name} Home`}
           >
-            <div className="w-10 h-10 bg-[#C5A059] rounded-full flex items-center justify-center text-white font-serif italic text-xl shadow-md group-hover:scale-105 transition-transform shrink-0">
-              A
+            <div className="bg-black rounded-xl border border-[#C5A059]/60 p-1 shadow-sm group-hover:border-[#C5A059] transition-all shrink-0">
+              <picture>
+                <source srcSet="/assets/logo-authentic-narmadeshwar.webp" type="image/webp" />
+                <img
+                  src="/assets/aistudio/Authentic_Narmadeshwar_Shivling_Emblem_db3ef52f.png"
+                  alt="Authentic Narmadeshwar Natural Narmada Shivling Logo"
+                  width={84}
+                  height={56}
+                  fetchPriority="high"
+                  decoding="async"
+                  className="h-12 sm:h-14 w-auto object-contain block"
+                />
+              </picture>
             </div>
-            <div>
-              <span className="text-xl font-serif font-bold tracking-tight text-[#1A1A1A] block group-hover:text-[#C5A059] transition-colors leading-none">
+            <div className="hidden sm:block md:hidden lg:block">
+              <span className="text-lg xl:text-xl font-serif font-bold tracking-tight text-[#1A1A1A] block group-hover:text-[#8B6508] transition-colors leading-none whitespace-nowrap">
                 {BUSINESS_CONFIG.name}
               </span>
             </div>
-          </div>
+          </a>
 
           {/* Desktop Navigation Links */}
           <nav className="hidden md:flex items-center gap-7 text-sm font-medium uppercase tracking-widest md:ml-6">

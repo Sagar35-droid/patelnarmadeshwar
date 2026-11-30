@@ -363,8 +363,16 @@ export const BlogDetailPage: React.FC<BlogDetailPageProps> = ({ slug }) => {
           {/* Author Byline & Share */}
           <div className="flex items-center justify-between pt-2">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-full bg-[#242424] border border-[#C5A059] flex items-center justify-center text-[#C5A059] font-serif font-bold text-sm">
-                A
+              <div className="w-10 h-10 rounded-full bg-black border border-[#C5A059]/70 flex items-center justify-center overflow-hidden p-1 shrink-0">
+                <img
+                  src="/favicon-192x192.png"
+                  alt="Authentic Narmadeshwar Natural Narmada Shivling Logo"
+                  width={40}
+                  height={40}
+                  loading="lazy"
+                  decoding="async"
+                  className="w-full h-full object-contain"
+                />
               </div>
               <div>
                 <p className="text-xs font-bold text-[#F5F2EB] flex items-center gap-1.5">

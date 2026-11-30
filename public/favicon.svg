@@ -1,14 +1,25 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <rect width="64" height="64" rx="16" fill="#1A1A1A"/>
-  <ellipse cx="32" cy="48" rx="20" ry="6" fill="#C5A059" opacity="0.3"/>
-  <!-- Jaladhari Base -->
-  <path d="M16 44C16 41 24 39 32 39C40 39 48 41 48 44C48 47 42 49 32 49C22 49 16 47 16 44Z" fill="#C5A059"/>
-  <path d="M44 42L56 44L44 46Z" fill="#C5A059"/>
-  <!-- Shivling Lingam Body -->
-  <path d="M24 39C24 23 27 12 32 12C37 12 40 23 40 39C40 41 37 42 32 42C27 42 24 41 24 39Z" fill="#E6D5B8"/>
-  <!-- Sacred Tripundra / Tilak mark -->
-  <line x1="28" y1="24" x2="36" y2="24" stroke="#C5A059" stroke-width="1.5" stroke-linecap="round"/>
-  <line x1="28" y1="27" x2="36" y2="27" stroke="#C5A059" stroke-width="1.5" stroke-linecap="round"/>
-  <line x1="28" y1="30" x2="36" y2="30" stroke="#C5A059" stroke-width="1.5" stroke-linecap="round"/>
-  <circle cx="32" cy="27" r="1" fill="#C83A2A"/>
+  <rect width="64" height="64" rx="14" fill="#080808"/>
+  <rect x="1.5" y="1.5" width="61" height="61" rx="12.5" stroke="#C5A059" stroke-opacity="0.45" stroke-width="1.5"/>
+  <!-- Golden Halo Arc -->
+  <path d="M12 40C12 24 21 12 32 12C43 12 52 24 52 40" stroke="url(#goldGrad)" stroke-width="2" stroke-linecap="round"/>
+  <!-- Soft Golden Glow -->
+  <circle cx="32" cy="30" r="13" fill="#C5A059" opacity="0.18"/>
+  <!-- Natural Banded Shivling -->
+  <path d="M24.5 39.5V26.5C24.5 21 27.8 17 32 17C36.2 17 39.5 21 39.5 26.5V39.5H24.5Z" fill="#2A1F1A" stroke="#C5A059" stroke-width="0.9"/>
+  <path d="M24.7 28.5C29 27.5 35 24 39.3 22.8V26.3C35 27.5 29 31 24.7 32V28.5Z" fill="#EAE0CE"/>
+  <path d="M24.7 34.8C29 33.8 35 30.8 39.3 29.6V33C35 34.2 29 37.2 24.7 38.2V34.8Z" fill="#DFD2BC" opacity="0.85"/>
+  <!-- Sleek Black & Gold Jaladhari -->
+  <path d="M13 42.5C13 40 20 38.8 32 38.8C42 38.8 53 39.8 53 42C53 44.2 44 45.2 32 45.2C20 45.2 13 44.5 13 42.5Z" fill="#181818" stroke="#C5A059" stroke-width="1.2"/>
+  <path d="M22 45.2H42L39.5 49H24.5L22 45.2Z" fill="#181818" stroke="#C5A059" stroke-width="0.9"/>
+  <!-- Flowing Golden River Waves -->
+  <path d="M7 51.5C16 48.5 24 54.5 34 51.5C43 48.8 50 53.5 57 50.5" stroke="url(#goldGrad)" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M10 55.2C18 52.5 26 57.5 36 54.8C44 52.5 50 56 55 54" stroke="url(#goldGrad)" stroke-width="1.5" stroke-linecap="round" opacity="0.85"/>
+  <defs>
+    <linearGradient id="goldGrad" x1="8" y1="12" x2="56" y2="56" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#D4AF37"/>
+      <stop offset="50%" stop-color="#F3DDA0"/>
+      <stop offset="100%" stop-color="#C5A059"/>
+    </linearGradient>
+  </defs>
 </svg>
