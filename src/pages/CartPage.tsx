@@ -114,7 +114,11 @@ export const CartPage: React.FC = () => {
                       >
                         <img
                           src={item.image || '/images/products/product-1.jpeg'}
-                          alt={item.name || 'Narmadeshwar Shivling'}
+                          alt={
+                            item.name
+                              ? `${item.name} - Natural Narmadeshwar Shivling (${item.size})`
+                              : 'Natural Narmadeshwar Shivling'
+                          }
                           width={96}
                           height={96}
                           className="w-full h-full object-contain"

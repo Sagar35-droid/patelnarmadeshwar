@@ -169,6 +169,17 @@ export const AboutPage: React.FC = () => {
               <Phone className="w-3.5 h-3.5" />
               <span>Call +91 9301531448</span>
             </a>
+            <a
+              href="/blog/what-is-narmadeshwar-shivling"
+              onClick={(e) => {
+                e.preventDefault();
+                navigate('/blog/what-is-narmadeshwar-shivling');
+              }}
+              className="px-5 py-2.5 rounded-full bg-[#F3EFE9] hover:bg-[#EDE4D5] text-[#8B6508] border border-[#C5A059]/40 font-bold text-xs shadow-xs transition-all inline-flex items-center gap-2"
+            >
+              <BookOpen className="w-3.5 h-3.5" />
+              <span>Read Complete Shivling Guide</span>
+            </a>
           </div>
         </div>
       </section>

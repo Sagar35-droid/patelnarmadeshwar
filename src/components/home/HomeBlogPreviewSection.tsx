@@ -19,13 +19,13 @@ export const HomeBlogPreviewSection: React.FC = () => {
     },
     {
       slug: 'what-is-narmadeshwar-shivling',
-      title: 'What is Narmadeshwar Shivling? Origin, Meaning & Sacred Benefits',
-      titleHindi: 'नर्मदेश्वर शिवलिंग क्या है? उत्पत्ति, महत्व और आध्यात्मिक लाभ',
-      excerpt: 'Discover why Narmadeshwar Shivlings are revered as self-manifested (Swayambhu) stones, their holy origin in the Narmada River bed, and why they require no complex pran pratishtha.',
-      readingTime: '6 min read',
-      date: 'Aug 2026',
-      tag: 'Sacred Knowledge',
-      image: '/images/products/product-2.jpeg',
+      title: 'What Is an Original Narmadeshwar Shivling? Complete Guide to Natural Narmada Stone Shivling',
+      titleHindi: 'नर्मदेश्वर शिवलिंग क्या है? प्राकृतिक नर्मदा पाषाण शिवलिंग की संपूर्ण जानकारी',
+      excerpt: 'Learn how Narmada River stones are naturally shaped in Bakawan, their natural mineral characteristics, sizing, Jaladhari pairing, and daily care.',
+      readingTime: '7 min read',
+      date: 'Nov 2026',
+      tag: 'Pillar Guide',
+      image: '/images/products/product-1.jpeg',
       hindiUrl: null
     },
     {

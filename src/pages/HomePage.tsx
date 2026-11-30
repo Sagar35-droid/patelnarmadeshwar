@@ -30,8 +30,8 @@ export const HomePage: React.FC = () => {
     }));
 
     updatePageSEO({
-      title: 'Authentic Narmadeshwar Shivling | Natural Narmada River Stone Shivlings from Bakawan',
-      description: 'Explore natural Narmadeshwar Shivlings, Jaladhari bases and complete puja sets from Bakawan, Madhya Pradesh. Secure wooden box packaging, measured weights, and worldwide delivery.',
+      title: 'Authentic Narmadeshwar Shivling | Natural Narmada Stone',
+      description: 'Explore natural Narmadeshwar Shivlings, Jaladhari bases and puja sets from Bakawan, Madhya Pradesh. Measured weights, wooden packing & worldwide delivery.',
       keywords: [
         'Narmadeshwar Shivling',
         'Original Narmada Shivling',

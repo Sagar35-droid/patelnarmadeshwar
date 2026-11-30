@@ -143,7 +143,7 @@ export function updatePageSEO({
 }: PageSEOProps) {
   const normalizedPath = canonicalPath.replace(/\/+$/, '') || '/';
   const cleanPath = normalizedPath.startsWith('/') ? normalizedPath : `/${normalizedPath}`;
-  const canonicalUrl = `${SITE_URL}${cleanPath === '/' ? '' : cleanPath}`;
+  const canonicalUrl = `${SITE_URL}${cleanPath === '/' ? '/' : cleanPath}`;
   const hasBrandSuffix =
     title?.includes(DEFAULT_SEO.siteName) ||
     title?.includes(BUSINESS_CONFIG.name) ||

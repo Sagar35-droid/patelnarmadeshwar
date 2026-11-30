@@ -1,116 +1,158 @@
 import { BlogPost } from '../types';
 
 export const BLOG_POSTS: BlogPost[] = [
-  // 1. Pillar Article: What is Narmadeshwar Shivling?
+  // 1. Pillar Article: What Is an Original Narmadeshwar Shivling?
   {
     slug: 'what-is-narmadeshwar-shivling',
-    title: 'What is Narmadeshwar Shivling? Origin, Meaning & Sacred Benefits',
-    titleHindi: 'नर्मदेश्वर शिवलिंग क्या है? उत्पत्ति, महत्व और आध्यात्मिक लाभ',
-    seoTitle: 'What is Narmadeshwar Shivling? Origin & Benefits | Complete Guide',
-    metaDescription: 'Discover what makes Narmadeshwar Shivling unique. Learn about its natural formation in the sacred Narmada River at Bakawan, spiritual significance, and benefits for home worship.',
-    excerpt: 'Narmadeshwar Shivling is a self-manifested (Swayambhu) sacred stone naturally formed by the holy currents of the Narmada River in Bakawan, Madhya Pradesh.',
-    excerptHindi: 'नर्मदेश्वर शिवलिंग मां नर्मदा के पावन प्रवाह से प्राकृतिक रूप से निर्मित एक स्वयंभू पाषाण है, जो बकावां (मध्य प्रदेश) में प्राप्त होता है।',
+    title: 'What Is an Original Narmadeshwar Shivling? Complete Guide to Natural Narmada Stone Shivling',
+    titleHindi: 'नर्मदेश्वर शिवलिंग क्या है? प्राकृतिक नर्मदा पाषाण शिवलिंग की संपूर्ण जानकारी',
+    seoTitle: 'What Is an Original Narmadeshwar Shivling? Complete Guide',
+    metaDescription:
+      'Learn about natural Narmadeshwar Shivling, Narmada River stone characteristics, different sizes and how to choose a Shivling from Authentic Narmadeshwar.',
+    excerpt:
+      'A complete guide to understanding an Original Narmadeshwar Shivling from Bakawan, Madhya Pradesh—how Narmada River stones are naturally shaped, their mineral traits, sizing, Jaladhari pairing, and daily care.',
+    excerptHindi:
+      'मध्य प्रदेश के बकावां से प्राप्त प्राकृतिक नर्मदेश्वर शिवलिंग की बनावट, पहचान, आकार, जलाधारी और देखभाल की संपूर्ण एवं व्यावहारिक जानकारी।',
     category: 'Sacred Knowledge',
-    categoryHindi: 'धार्मिक ज्ञान एवं महत्व',
+    categoryHindi: 'धार्मिक ज्ञान एवं परिचय',
     searchIntent: 'Informational',
     isPillar: true,
-    readingTime: '6 min read',
-    publishDate: '2026-08-10',
-    modifiedDate: '2026-09-01',
+    readingTime: '7 min read',
+    publishDate: '2026-11-29',
+    modifiedDate: '2026-11-29',
     author: {
-      name: 'Keshrilal Patel — Authentic Narmadeshwar',
-      role: 'Founder & Owner • Heritage Artisans',
-      location: 'Bakawan, Khargone, Madhya Pradesh'
+      name: 'Keshrilal Patel',
+      role: 'Founder & Owner • Authentic Narmadeshwar',
+      location: 'Bakawan, Barwaha, Madhya Pradesh'
     },
     featuredImage: '/images/products/product-1.jpeg',
-    featuredImageAlt: 'Authentic Natural Narmadeshwar Shivling with sacred natural markings from Narmada River',
+    featuredImageAlt:
+      'Original Narmadeshwar Shivling with 3 inch Jaladhari crafted from natural Narmada River stone from Bakawan, Madhya Pradesh',
     geoAnswer: {
-      question: 'What is a Narmadeshwar Shivling?',
-      directAnswer: 'A Narmadeshwar Shivling is a self-manifested (Swayambhu) natural stone formed exclusively in the bed of the holy Narmada River around Bakawan, Madhya Pradesh. Unlike carved stone idols, it attains its smooth oval shape naturally through decades of sacred river water currents and natural geological friction, making it one of the most revered and energetic representations of Lord Shiva in Sanatan Dharma.',
-      learnMoreText: 'Explore How to Identify Original Narmada River Stones',
+      question: 'What is an Original Narmadeshwar Shivling?',
+      directAnswer:
+        'An Original Narmadeshwar Shivling is a naturally formed river stone from the Narmada River near Bakawan, Barwaha, Khargone district, Madhya Pradesh. Shaped gradually by flowing river currents and natural rock friction, each Natural Narmada River Stone Shivling features unique organic colour tones, textures, and mineral patterns rather than identical factory-molded proportions.',
+      learnMoreText: 'Explore How to Identify Natural Narmada River Stones',
       learnMoreSlug: 'how-to-identify-original-narmadeshwar-shivling'
     },
     geoAnswerHindi: {
-      question: 'नर्मदेश्वर शिवलिंग क्या है और इसका क्या महत्व है?',
-      directAnswer: 'नर्मदेश्वर शिवलिंग मध्य प्रदेश के बकावां क्षेत्र में पवित्र नर्मदा नदी के गर्भ से प्राप्त होने वाला एक प्राकृतिक स्वयंभू पाषाण है। यह किसी मशीन या छेनी से नहीं तराशा जाता, बल्कि नदी के निरंतर जल प्रवाह और भंवरों से स्वाभाविक रूप से अंडाकार रूप लेता है। शास्त्रों में नर्मदा के प्रत्येक कंकर को शिवशंकर के समान पूजनीय माना गया है।',
+      question: 'प्राकृतिक नर्मदेश्वर शिवलिंग क्या है?',
+      directAnswer:
+        'असली नर्मदेश्वर शिवलिंग मध्य प्रदेश के बकावां (बड़वाह, खरगोन) क्षेत्र में नर्मदा नदी के प्राकृतिक जल-प्रवाह से निर्मित पाषाण है। नदी की धारा और प्राकृतिक घर्षण से इसका चिकना अंडाकार स्वरूप बनता है, और प्रत्येक पाषाण का रंग, आकार एवं प्राकृतिक रेखाएं अपने आप में अद्वितीय होती हैं।',
       learnMoreText: 'असली नर्मदेश्वर शिवलिंग की पहचान कैसे करें पढ़ें'
     },
     contentSections: [
       {
-        heading: 'The Sacred Origin in the Narmada River (English Explanation)',
-        body: 'In Hindu scriptures and Vedic tradition, the holy Narmada River is celebrated as the daughter of Lord Shiva ("Shiva-Putri"). According to traditional texts such as the Shiva Purana and Skanda Purana, every pebble (Kankar) resting in the bed of the sacred Narmada River carries the divine living vibration of Lord Shiva—popularly expressed in the revered adage "Narmada Ka Har Kankar, Shiv Shankar". The village of Bakawan in Khargone district, Madhya Pradesh, is the historic epicenter where these river stones are respectfully gathered and hand-finished by hereditary artisan families.',
-        callout: '"नर्मदा का हर कंकर, शिव शंकर" — Traditional scriptures affirm that every naturally tumbled stone in the holy Narmada River represents a Swayambhu form of Lord Shiva.'
+        heading: 'Introduction',
+        body:
+          'Among devotees of Lord Shiva in India and across the world, few sacred objects hold a place as respected as an **Original Narmadeshwar Shivling**. Unlike carved marble or cast-stone idols shaped by machines, a Narmadeshwar Shivling originates from the Narmada River in Madhya Pradesh, particularly around the river-stone craft village of Bakawan in Barwaha, Khargone district.\n\nIf you are exploring a **Natural Narmada Shivling** for your home altar or temple for the first time, it helps to understand how these stones form, what makes each piece distinct, how to choose the right size with a Jaladhari, and how to care for natural river stone gently over the years.'
       },
       {
-        heading: 'Why Narmadeshwar Shivling is Revered as "Swayambhu"',
-        body: 'The Sanskrit term "Swayambhu" denotes self-manifested. Unlike sculpted stone idols crafted with chisels and hammers, a true Narmadeshwar Shivling achieves its smooth, symmetrical elliptical shape entirely through natural geological tumbling within river whirlpools over centuries. Because it is naturally consecrated by the sacred river flow, traditional belief holds that it possesses inherent positive energy and does not strictly require complex temple-grade Pran Pratishtha rituals prior to home worship.',
+        heading: 'What Is a Natural Narmadeshwar Shivling?',
+        body:
+          'A **Narmadeshwar Shivling** is a sacred stone sourced from the Narmada River basin and traditionally revered as a *Swayambhu* (naturally occurring) representation of Lord Shiva. The word *Narmadeshwar* connects directly to the river itself, which runs westward across central India through Madhya Pradesh and Gujarat.\n\nIn Hindu devotional tradition, devotees fondly remember the proverb *"Narmada Ka Har Kankar, Shiv Shankar."* Because these stones acquire their rounded form naturally in the river rather than being molded from resin or cement, devotees have cherished **Original Narmada Stone Shivlings** for daily home worship, personal meditation spaces, and temple installations for generations.'
+      },
+      {
+        heading: 'How Narmada River Stones Are Naturally Shaped',
+        body:
+          'The journey of a **Natural Narmada River Stone Shivling** begins inside the rocky riverbed of the Narmada. Over long periods, fast-moving river currents, seasonal monsoon flows, and swirling water eddies tumble quartzite stones steadily against sand and surrounding rock beds.\n\nThis continuous hydraulic tumbling gradually wears down sharp edges and creates smooth, rounded, elongated pebbles. Local artisans in Bakawan gather suitable river stones responsibly, inspect them carefully for structural soundness, and gently hand-finish and smooth the outer surface with water-based polishing methods to reveal the stone\'s natural inner shades and mineral patterns without altering its natural core.'
+      },
+      {
+        heading: 'Natural Stone Characteristics and Appearance',
+        body:
+          'Geologically, authentic Narmada stones are dense river quartzite with rich iron oxide and mineral layers. Because they are formed by nature rather than stamped in identical factory molds, **every stone is one of a kind**: no two natural Narmadeshwar Shivlings share the exact same shape, colour tone, weight, or surface markings.\n\nDepending on natural mineral deposits inside the stone, a **Narmadeshwar Shivling** may display earth tones ranging from honey brown, warm grey, and ochre to deep reddish-russet or slate black. Many stones naturally reveal distinctive bands and streaks known traditionally as *Tilak*, *Janeyu* (sacred thread-like line), *Surya* patterns, or dual-toned *Ardhanarishwar* shading. Natural variations in grain, minor surface textures, colour depth, and weight are normal hallmarks of genuine river stone rather than flaws.'
+      },
+      {
+        heading: 'How to Identify a Natural Narmadeshwar Shivling',
+        body:
+          'Because demand for sacred items is high, buyers sometimes encounter synthetic resin casts, dyed marble dust, or painted stone replicas in the marketplace. Keep these straightforward physical checks in mind when evaluating an **Original Narmada Stone Shivling**:',
         bullets: [
-          'Natural Cryptocrystalline Quartzite mineral composition providing remarkable density and cool touch',
-          'Naturally shaped by river vortex currents without artificial molding or synthetic casting',
-          'Naturally embedded mineral patterns including Janeyu (sacred thread), Tilak streaks, and Surya Rekha',
-          'Considered self-purifying and resilient for daily water and milk Abhishek'
+          'Solid Weight and Density: Natural river quartzite feels noticeably solid and dense in your hand compared to hollow or lightweight resin imitations.',
+          'Cool Surface Touch: True river stone feels naturally cool when held at room temperature and warms slowly in the palm.',
+          'Natural Embedded Patterns: Authentic Tilak or Janeyu bands are mineral veins within the stone itself, never sharp painted lines sitting on top of the surface.',
+          'Colour Stability in Water: Clean water poured over natural stone deepens its natural sheen without washing off dye or leaving a chemical odour.',
+          'Transparent Provenance: Request exact photos or live video previews of the individual stone from Bakawan before dispatch, as shown in our [Natural Stone Identification Guide](/blog/how-to-identify-original-narmadeshwar-shivling).'
         ]
       },
       {
-        heading: 'हिंदी में जानकारी: नर्मदेश्वर शिवलिंग का महत्व एवं आध्यात्मिक प्रभाव',
-        body: 'अगर आप सोच रहे हैं कि Narmadeshwar Shivling kya hai और इसे घर के मंदिर में स्थापित करने के क्या लाभ हैं, तो सनातन धर्म में इसे साक्षात शिव का स्वरूप माना गया है। नर्मदा नदी को भगवान शिव की पुत्री कहा जाता है। इसलिए नर्मदा के पाषाण में स्वाभाविक रूप से शांति और सकारात्मक ऊर्जा का वास होता है।',
-        callout: 'नर्मदेश्वर शिवलिंग को घर में रखने के लिए किसी कठिन तांत्रिक अनुष्ठान की आवश्यकता नहीं होती; निष्काम भाव से प्रतिदिन स्वच्छ जल अर्पित करना ही पर्याप्त माना गया है।',
+        heading: 'Different Sizes of Narmadeshwar Shivling',
+        body:
+          'Selecting the right size depends primarily on where the Shivling will be placed and how comfortably you can perform daily Abhishek. Traditional household guidance often favours compact, thumb-sized pieces for home altars while reserving heavier stones for larger rooms or public shrines:',
         bullets: [
-          'पारिवारिक सुख, शांति और मानसिक एकाग्रता में वृद्धि',
-          'वास्तु दोष निवारण और घर के वातावरण में सकारात्मक तरंगों का संचार',
-          'प्राकृतिक क्वार्टजाइट पाषाण होने के कारण दैनिक जलाभिषेक से कभी खराब नहीं होता'
+          'Compact Home Sizes (1.5 to 2 Inches): Ideal for small home mandirs, apartments, or personal prayer shelves—such as our [1.5 Inch Shivling with 3 Inch Jaladhari](/products/product-1) (approx. 350 gm) and [2 Inch Shivling with 4 Inch Jaladhari](/products/product-3) (approx. 500 gm).',
+          'Medium Family Altar Sizes (3 to 4 Inches): Well suited for spacious household puja rooms and regular family Abhishek, including options like our [4 Inch Akhand Shivling](/products/product-6) and [4 Inch Shivling with 8 Inch Jaladhari](/products/product-13).',
+          'Larger Temple & Ashram Sizes (6 Inches and Above): Chosen for dedicated mandir halls, community shrines, and outdoor sacred spaces where generous water drainage and sturdy placement are available.'
+        ],
+        callout:
+          'Measurements and weights vary naturally from piece to piece, so reviewing the listed dimensions of each individual item on our [Products Collection](/products) helps you match your altar shelf accurately.'
+      },
+      {
+        heading: 'Shivling with Jaladhari',
+        body:
+          'A Shivling is traditionally placed on a **Jaladhari** (also known as a Jalhari, Argha, or Peetham)—the channeled base platform that holds the stone upright and guides water and milk safely during Abhishek. Together, the Shivling and Jaladhari represent the harmonious union of Shiva and Shakti.\n\nWhen selecting a set, a practical proportion is choosing a Jaladhari whose length is roughly twice the height of the Shivling (for example, a 2-inch Shivling paired with a 4-inch Jaladhari). Depending on your preference, you can choose either a solid handcrafted brass base, a matching stone base, or an **Akhand Shivling** carved continuously from one unbroken piece of Narmada stone. In traditional Vastu practice, devotees typically orient the Jaladhari spout toward the North or East; you can read more in our [Jaladhari Placement Guide](/blog/shivling-with-jaladhari-importance-placement).'
+      },
+      {
+        heading: 'How to Care for and Clean a Natural Stone Shivling',
+        body:
+          'Natural Narmada quartzite is durable enough for regular water and milk offerings, and simple non-chemical care keeps it clean and lustrous for years:',
+        bullets: [
+          'Rinse Gently After Offerings: If you offer raw milk, curd, honey, or sandalwood paste during puja, rinse thoroughly afterward with clean fresh water.',
+          'Wipe with a Soft Cotton Cloth: Pat both the Shivling and Jaladhari dry with a clean, soft cotton cloth to avoid hard-water spots.',
+          'Avoid Harsh Chemicals: Never use soap, detergent, acid cleaners, or metal scrubbers, as harsh chemicals can dull natural stone and tarnish metal bases.',
+          'Occasional Natural Conditioning: Every few weeks, gently rubbing a tiny drop of pure sesame (Til) oil or natural sandalwood oil helps preserve the stone\'s natural smooth finish.'
         ]
       },
       {
-        heading: 'Core Varieties of Natural Markings',
-        body: 'During geological formation, iron oxide and mineral deposits create distinct auspicious patterns within the stone:',
-        bullets: [
-          'Janeyu Shivling: Characterized by a natural white or cream circular mineral band resembling a sacred thread.',
-          'Tilak Shivling: Features distinct reddish, orange, or golden vertical streaks on the front surface.',
-          'Ardhanarishwar Shivling: Displays two distinct natural color halves, symbolizing the cosmic union of Shiva and Parvati.'
-        ]
+        heading: 'Why Devotees Explore Narmadeshwar Shivling from Bakawan',
+        body:
+          'Located near Barwaha and roughly 65 km from Indore along the Narmada belt, **Bakawan** in Khargone district, Madhya Pradesh is widely known among pilgrims and temple committees for its long-standing connection with natural Narmada stones. Visiting or sourcing directly from Bakawan offers transparency regarding stone origin, weight, and size rather than buying anonymous mass-market listings.\n\nAt **Authentic Narmadeshwar**, founded by **Keshrilal Patel** in Bakawan (Madhya Pradesh – 451113), each stone is individually photographed, weighed, and packed in cushioned wooden boxes for safe delivery across India and worldwide destinations where courier service is available. Devotees can request live stone photos or videos on WhatsApp before confirming an order—learn more on our [About Bakawan](/about) and [Contact](/contact) pages.'
       }
     ],
     faqs: [
       {
-        question: 'Why is Narmadeshwar Shivling considered Swayambhu?',
-        questionHindi: 'नर्मदेश्वर शिवलिंग को स्वयंभू क्यों कहा जाता है?',
-        answer: 'It is considered Swayambhu (self-manifested) because its smooth cylindrical shape is created naturally by river whirlpool erosion over decades, without human chiseling or chemical molding.',
-        answerHindi: 'यह मां नर्मदा के प्राकृतिक जल प्रवाह और भंवरों में कई दशकों तक स्वाभाविक रूप से घिसकर बनता है। इसमें किसी कारीगर द्वारा कृत्रिम रूप से छेनी नहीं चलाई जाती, इसलिए यह स्वयंभू कहलाता है।'
+        question: 'Is every Original Narmadeshwar Shivling identical in shape and colour?',
+        questionHindi: 'क्या हर नर्मदेश्वर शिवलिंग का आकार और रंग एक जैसा होता है?',
+        answer:
+          'No. Because Narmadeshwar Shivlings are formed naturally in the Narmada River, every individual stone has unique proportions, natural colour shades, markings, and slight weight variations.',
+        answerHindi:
+          'नहीं। प्राकृतिक नदी पाषाण होने के कारण प्रत्येक नर्मदेश्वर शिवलिंग का रंग, आकार, बनावट और वजन थोड़ा भिन्न व अद्वितीय होता है।'
       },
       {
-        question: 'Does a Narmadeshwar Shivling require complex Pran Pratishtha?',
-        questionHindi: 'क्या नर्मदेश्वर शिवलिंग की प्राण प्रतिष्ठा कराना अनिवार्य है?',
-        answer: 'Traditional scriptures state that because Narmadeshwar Shivling is naturally consecrated by Maa Narmada, householders can install it with pure devotion, clean water, and simple chanting without elaborate temple-grade rituals.',
-        answerHindi: 'शास्त्रों के अनुसार नर्मदा के पाषाण पहले से ही पवित्र और जाग्रत होते हैं। गृहस्थ भक्त इसे घर के मंदिर में गंगाजल से शुद्ध कर सादे भाव से ॐ नमः शिवाय मंत्र के साथ स्थापित कर सकते हैं।'
+        question: 'What size Narmadeshwar Shivling is practical for a home temple?',
+        questionHindi: 'घर के मंदिर के लिए कौन सा आकार व्यावहारिक होता है?',
+        answer:
+          'For most home altars, compact sizes between 1.5 inches and 4 inches are practical, easy to clean daily, and fit comfortably on wooden or marble mandir shelves.',
+        answerHindi:
+          'अधिकांश घरेलू मंदिरों के लिए 1.5 से 4 इंच के बीच का आकार सुविधाजनक, संतुलित और दैनिक अभिषेक के लिए सरल रहता है।'
       },
       {
-        question: 'Where are genuine Narmadeshwar Shivlings found in India?',
-        questionHindi: 'असली नर्मदेश्वर शिवलिंग भारत में कहां मिलता है?',
-        answer: 'Authentic Narmadeshwar Shivlings are found exclusively in the riverbed of the Narmada River in Madhya Pradesh, with the primary traditional artisan hub centered at Village Bakawan, Tehsil Barwaha in Khargone district.',
-        answerHindi: 'प्रामाणिक नर्मदेश्वर शिवलिंग केवल मध्य प्रदेश में नर्मदा नदी के तटवर्ती क्षेत्र, विशेष रूप से खरगोन जिले के बकावां गांव (तहसील बड़वाह) में मिलते हैं।'
+        question: 'Where is Authentic Narmadeshwar located?',
+        questionHindi: 'Authentic Narmadeshwar कहां स्थित है?',
+        answer:
+          'Authentic Narmadeshwar, founded by Keshrilal Patel, is based in Village Bakawan, Tehsil Barwaha, District Khargone, Madhya Pradesh – 451113, India, along the Narmada River region.',
+        answerHindi:
+          'Authentic Narmadeshwar (संस्थापक: केसरीलाल पटेल) ग्राम बकावां, तहसील बड़वाह, जिला खरगोन, मध्य प्रदेश - 451113 में स्थित है।'
       },
       {
-        question: 'Can anyone perform daily puja of Narmadeshwar Shivling at home?',
-        questionHindi: 'क्या घर में कोई भी व्यक्ति नर्मदेश्वर शिवलिंग की दैनिक पूजा कर सकता है?',
-        answer: 'Yes. In Sanatan tradition, every devotee—regardless of age, gender, or background—can perform daily Jal Abhishek and offer prayer with pure heart and clean intent.',
-        answerHindi: 'हां, सनातन परंपरा में परिवार का कोई भी सदस्य—पुरुष, महिलाएं और बच्चे—शुद्ध मन और पवित्र जल से शिवलिंग का अभिषेक और पूजा कर सकते हैं।'
-      },
-      {
-        question: 'What is the mineral composition of a Narmada Shivling?',
-        questionHindi: 'नर्मदा शिवलिंग किस खनिज और पत्थर से बना होता है?',
-        answer: 'Geologically, authentic Narmadeshwar Shivlings are composed of dense Cryptocrystalline Quartzite, which is naturally heavy, cool, and highly resistant to water erosion.',
-        answerHindi: 'भूवैज्ञानिक दृष्टि से यह क्रिप्टोक्रीस्टलाइन क्वार्टजाइट (Cryptocrystalline Quartzite) पत्थर होता है, जो अत्यंत सघन, भारी, ठंडा और जल-प्रतिरोधी होता है।'
+        question: 'Can I see the actual stone before my order is dispatched?',
+        questionHindi: 'क्या ऑर्डर भेजने से पहले मैं वास्तविक शिवलिंग देख सकता हूँ?',
+        answer:
+          'Yes. You can message Authentic Narmadeshwar on WhatsApp (+91 9301531448) to request live photos or a short video of the specific piece before dispatch.',
+        answerHindi:
+          'हां, आप व्हाट्सएप (+91 9301531448) पर संपर्क करके ऑर्डर भेजने से पहले उस विशेष शिवलिंग की वास्तविक फोटो या वीडियो देख सकते हैं।'
       }
     ],
-    conclusion: 'A Narmadeshwar Shivling represents one of the purest and most natural sacred icons in Sanatan Dharma. Its divine origin in the holy Narmada River at Bakawan, natural Swayambhu formation, and gentle home-friendly worship make it an auspicious presence for every family altar.',
-    conclusionHindi: 'नर्मदेश्वर शिवलिंग सनातन धर्म में प्रकृति और ईश्वर के मिलन का अनुपम प्रतीक है। बकावां (मध्य प्रदेश) से प्राप्त यह पावन स्वयंभू पाषाण घर के मंदिर में शांति और सात्विक ऊर्जा का संचार करता है।',
+    conclusion:
+      'Choosing a **Narmadeshwar Shivling from Bakawan** begins with understanding its natural Narmada River formation, appreciating the unique character of each stone, and selecting a size and Jaladhari that suit your daily worship space.\n\nIf you are looking to **Buy Original Narmadeshwar Shivling** pieces with clearly stated dimensions, measured weights, and cushioned wooden box packaging, we invite you to browse our [Authentic Narmadeshwar Product Collection](/products). For personal guidance, size suggestions, or live stone photos and videos, reach out directly to **Keshrilal Patel** on WhatsApp at **+91 9301531448** or visit our [Enquiry Page](/enquiry).',
+    conclusionHindi:
+      'बकावां से प्राप्त प्राकृतिक नर्मदेश्वर शिवलिंग की पहचान, सही आकार और जलहरी चयन की समझ आपके गृह मंदिर के लिए सही चुनाव करने में मदद करती है। अधिक जानकारी या लाइव फोटो के लिए +91 9301531448 पर व्हाट्सएप द्वारा संपर्क करें।',
     productCta: {
-      text: 'Explore our collection of natural Narmadeshwar Shivlings',
-      textHindi: 'प्रामाणिक नर्मदेश्वर शिवलिंग संग्रह देखें',
+      text: 'Explore Natural Narmadeshwar Shivlings from Bakawan',
+      textHindi: 'बकावां से प्रामाणिक नर्मदेश्वर शिवलिंग संग्रह देखें',
       link: '/products',
-      description: 'Hand-selected by hereditary artisans in Bakawan with matching brass Jaladhari and wooden box packaging.',
-      badge: '100% Natural River Stone'
+      description:
+        'Browse all 38 natural river stone pieces with listed sizes, measured weights, Jaladhari options, and cushioned wooden box packaging.',
+      badge: 'Bakawan, Madhya Pradesh'
     },
     relatedBlogSlugs: [
       'how-to-identify-original-narmadeshwar-shivling',
@@ -118,14 +160,15 @@ export const BLOG_POSTS: BlogPost[] = [
       'narmadeshwar-shivling-size-for-home',
       'narmada-river-shivling-bakawan-history'
     ],
-    relatedProductIds: ['product-new-1', 'product-new-2', 'product-new-3', 'product-new-4'],
+    relatedProductIds: ['product-1', 'product-3', 'product-6', 'product-13'],
     keywords: [
-      'What is Narmadeshwar Shivling',
-      'Narmadeshwar Shivling kya hai',
-      'नर्मदेश्वर शिवलिंग क्या है',
-      'Narmadeshwar Shivling benefits',
-      'Original Narmada River Shivling',
-      'Bakawan Shivling origin'
+      'Original Narmadeshwar Shivling',
+      'Natural Narmada Shivling',
+      'Narmadeshwar Shivling',
+      'Original Narmada Stone Shivling',
+      'Narmadeshwar Shivling from Bakawan',
+      'Natural Narmada River Stone Shivling',
+      'Buy Original Narmadeshwar Shivling'
     ]
   },
 
@@ -234,7 +277,7 @@ export const BLOG_POSTS: BlogPost[] = [
       'buy-narmadeshwar-shivling-online-buying-guide',
       'narmadeshwar-shivling-price-and-varieties'
     ],
-    relatedProductIds: ['product-new-2', 'product-new-3', 'product-new-5'],
+    relatedProductIds: ['product-2', 'product-6', 'product-11'],
     keywords: [
       'How to identify original Narmadeshwar Shivling',
       'Asli Narmadeshwar Shivling ki pehchan',
@@ -347,7 +390,7 @@ export const BLOG_POSTS: BlogPost[] = [
       'narmadeshwar-shivling-size-for-home',
       'what-is-narmadeshwar-shivling'
     ],
-    relatedProductIds: ['product-new-1', 'product-new-3', 'product-new-4'],
+    relatedProductIds: ['product-1', 'product-3', 'product-5'],
     keywords: [
       'Narmadeshwar Shivling puja vidhi at home',
       'Narmadeshwar Shivling ki puja vidhi',
@@ -447,7 +490,7 @@ export const BLOG_POSTS: BlogPost[] = [
       'narmadeshwar-shivling-puja-vidhi-at-home',
       'narmadeshwar-shivling-price-and-varieties'
     ],
-    relatedProductIds: ['product-new-1', 'product-new-2', 'product-new-3', 'product-new-4'],
+    relatedProductIds: ['product-1', 'product-3', 'product-6', 'product-13'],
     keywords: [
       'Narmadeshwar Shivling size for home',
       'Ghar ke liye shivling kaunsa le',
@@ -551,7 +594,7 @@ export const BLOG_POSTS: BlogPost[] = [
       'narmadeshwar-shivling-size-for-home',
       'what-is-narmadeshwar-shivling'
     ],
-    relatedProductIds: ['product-new-1', 'product-new-2', 'product-new-3', 'product-new-4'],
+    relatedProductIds: ['product-1', 'product-3', 'product-5', 'product-13'],
     keywords: [
       'Shivling with jaladhari importance',
       'Shivling jaladhari ki disha',
@@ -643,7 +686,7 @@ export const BLOG_POSTS: BlogPost[] = [
       'buy-narmadeshwar-shivling-online-buying-guide',
       'narmadeshwar-shivling-price-and-varieties'
     ],
-    relatedProductIds: ['product-new-1', 'product-new-3', 'product-new-5'],
+    relatedProductIds: ['product-1', 'product-6', 'product-13'],
     keywords: [
       'Bakawan Narmada Shivling history',
       'Village Bakawan Khargone MP',
@@ -747,7 +790,7 @@ export const BLOG_POSTS: BlogPost[] = [
       'how-to-care-clean-and-maintain-narmadeshwar-shivling',
       'what-is-narmadeshwar-shivling'
     ],
-    relatedProductIds: ['product-new-1', 'product-new-2', 'product-new-3'],
+    relatedProductIds: ['product-1', 'product-3', 'product-5'],
     keywords: [
       'Shivling jal abhishek rules and mantras',
       'Shivling par jal abhishek kaise kare',
@@ -840,7 +883,7 @@ export const BLOG_POSTS: BlogPost[] = [
       'narmada-river-shivling-bakawan-history',
       'what-is-narmadeshwar-shivling'
     ],
-    relatedProductIds: ['product-new-1', 'product-new-2', 'product-new-3', 'product-new-4'],
+    relatedProductIds: ['product-1', 'product-2', 'product-3', 'product-13'],
     keywords: [
       'Buy Narmadeshwar Shivling online',
       'Online Narmadeshwar Shivling kaise kharide',
@@ -936,7 +979,7 @@ export const BLOG_POSTS: BlogPost[] = [
       'how-to-identify-original-narmadeshwar-shivling',
       'what-is-narmadeshwar-shivling'
     ],
-    relatedProductIds: ['product-new-1', 'product-new-2', 'product-new-3', 'product-new-4'],
+    relatedProductIds: ['product-1', 'product-2', 'product-6', 'product-13'],
     keywords: [
       'Narmadeshwar Shivling price and varieties',
       'Narmadeshwar Shivling price kitna hai',
@@ -1032,7 +1075,7 @@ export const BLOG_POSTS: BlogPost[] = [
       'what-is-narmadeshwar-shivling',
       'shivling-with-jaladhari-importance-placement'
     ],
-    relatedProductIds: ['product-new-1', 'product-new-2', 'product-new-3'],
+    relatedProductIds: ['product-1', 'product-3', 'product-5'],
     keywords: [
       'How to care clean and maintain Narmadeshwar Shivling',
       'Shivling ki safai kaise kare',

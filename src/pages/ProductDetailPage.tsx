@@ -74,7 +74,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({ productId 
     const pieceLabel = `#${itemNum}`;
 
     const cleanTitle = `${product.name} (${pieceLabel}, ${product.weight}) | Authentic Narmadeshwar`;
-    const cleanDesc = `Buy ${product.name} (${pieceLabel}, ${product.size}, ${product.weight}, ${product.markingType}) at ₹${pricing.sellingPrice}. ${productType} from Narmada River, Bakawan, MP. Worldwide delivery.`;
+    const cleanDesc = `Buy ${product.name} (${pieceLabel}, ${product.weight}) at ₹${pricing.sellingPrice}. ${productType} from Narmada River, Bakawan, MP. Worldwide delivery.`;
 
     updatePageSEO({
       title: cleanTitle,
@@ -588,7 +588,23 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({ productId 
             </a>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+            <a
+              href="/blog/what-is-narmadeshwar-shivling"
+              onClick={(e) => {
+                e.preventDefault();
+                navigate('/blog/what-is-narmadeshwar-shivling');
+              }}
+              className="p-4 rounded-xl bg-[#FDFCF9] border border-stone-200 hover:border-[#C5A059] hover:shadow-xs transition-all cursor-pointer group block"
+            >
+              <h3 className="text-sm font-serif font-bold text-[#1A1A1A] group-hover:text-[#8B6508] transition-colors mb-1">
+                What Is an Original Shivling? →
+              </h3>
+              <p className="text-xs text-stone-600 leading-relaxed">
+                Complete guide to natural Narmada stone formation, mineral traits, and care.
+              </p>
+            </a>
+
             <a
               href="/blog/narmadeshwar-shivling-puja-vidhi-at-home"
               onClick={(e) => {
@@ -633,7 +649,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({ productId 
                 Size &amp; Weight Guide for Mandir →
               </h3>
               <p className="text-xs text-stone-600 leading-relaxed">
-                Understanding the Shastra अंगुष्ठ मात्र (thumb size) guidelines for householders.
+                Understanding home mandir dimensions, Jaladhari proportions, and daily care.
               </p>
             </a>
           </div>
@@ -723,7 +739,9 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({ productId 
             <div className="bg-[#F3EFE9] p-4 sm:p-6 flex items-center justify-center max-h-[80vh]">
               <img
                 src={selectedImage}
-                alt={`${product.name} full preview`}
+                alt={`${product.name} (#${pieceNumber}) - ${productType} (${product.size}, ${product.weight}) from Bakawan`}
+                width={600}
+                height={600}
                 className="max-h-[70vh] max-w-full w-auto h-auto object-contain rounded-lg"
                 referrerPolicy="no-referrer"
               />

@@ -401,7 +401,11 @@ export const CheckoutPage: React.FC = () => {
                   <div className="flex items-center gap-3 min-w-0">
                     <img
                       src={item.image || '/images/products/product-1.jpeg'}
-                      alt={item.name || 'Shivling'}
+                      alt={
+                        item.name
+                          ? `${item.name} - Natural Narmadeshwar Shivling (${item.size})`
+                          : 'Natural Narmadeshwar Shivling'
+                      }
                       width={48}
                       height={48}
                       className="w-12 h-12 rounded-lg object-contain bg-[#F3EFE9] p-1 border border-stone-200 shrink-0"

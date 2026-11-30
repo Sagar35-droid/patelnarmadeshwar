@@ -17,9 +17,9 @@ export const SITE_URL = (
 export const DEFAULT_SEO = {
   siteName: 'Authentic Narmadeshwar',
   brandAlternateName: BUSINESS_CONFIG.name,
-  defaultTitle: 'Authentic Narmadeshwar Shivling | Natural Narmada River Stone Shivlings from Bakawan',
+  defaultTitle: 'Authentic Narmadeshwar Shivling | Natural Narmada Stone',
   defaultDescription:
-    'Explore authentic Natural Narmadeshwar Shivlings, Jaladhari bases and complete puja sets direct from Narmada River, Bakawan, Madhya Pradesh. Secure wooden box packaging & worldwide delivery.',
+    'Explore natural Narmadeshwar Shivlings, Jaladhari bases and puja sets from Bakawan, Madhya Pradesh. Measured weights, wooden packing & worldwide delivery.',
   defaultKeywords: [
     'Narmadeshwar Shivling',
     'Original Narmadeshwar Shivling',

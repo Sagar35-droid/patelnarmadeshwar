@@ -90,7 +90,16 @@ function MainContent() {
     <div className="min-h-screen flex flex-col font-sans bg-white text-stone-900 selection:bg-amber-200 selection:text-amber-950">
       <Navbar />
       <div className="flex-1">
-        <Suspense fallback={<div className="min-h-[60vh] bg-[#FCFAF7]" />}>
+        <Suspense
+          fallback={
+            <div className="min-h-[60vh] bg-[#FCFAF7] flex items-center justify-center">
+              <div
+                className="w-8 h-8 rounded-full border-2 border-[#C5A059] border-t-transparent animate-spin"
+                aria-label="Loading page"
+              />
+            </div>
+          }
+        >
           {PageComponent}
         </Suspense>
       </div>

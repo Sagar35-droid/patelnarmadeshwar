@@ -22,9 +22,9 @@ import {
   MessageCircle,
   ShieldCheck,
   BookOpen,
-  Award,
   RefreshCw,
-  Globe
+  Globe,
+  ListOrdered
 } from 'lucide-react';
 import { SITE_URL } from '../config/seoConfig';
 
@@ -41,11 +41,14 @@ export const BlogDetailPage: React.FC<BlogDetailPageProps> = ({ slug }) => {
   const post = getBlogPostBySlug(slug);
   const relatedPosts = getRelatedBlogPosts(post?.relatedBlogSlugs || []);
 
-  // Filter related products
   const relatedProductsList = post
     ? products
-        .filter((p) => post.relatedProductIds?.includes(p.id) || post.relatedProductIds?.includes(p.slug))
-        .slice(0, 3)
+        .filter(
+          (p) =>
+            post.relatedProductIds?.includes(p.id) ||
+            post.relatedProductIds?.includes(p.slug)
+        )
+        .slice(0, 4)
     : [];
 
   useEffect(() => {
@@ -73,7 +76,7 @@ export const BlogDetailPage: React.FC<BlogDetailPageProps> = ({ slug }) => {
         title: post.seoTitle,
         description: post.metaDescription,
         keywords: post.keywords,
-        canonicalPath: canonicalPath,
+        canonicalPath,
         ogImage: post.featuredImage,
         imageAlt: post.featuredImageAlt,
         ogType: 'article',
@@ -83,7 +86,10 @@ export const BlogDetailPage: React.FC<BlogDetailPageProps> = ({ slug }) => {
         alternateLinks,
         breadcrumbs: [
           { name: isHindi ? 'मुख्य पृष्ठ' : 'Home', url: '/' },
-          { name: isHindi ? 'धार्मिक मार्गदर्शिका' : 'Sacred Guides', url: isHindi ? '/hi/blog' : '/blog' },
+          {
+            name: isHindi ? 'धार्मिक मार्गदर्शिका' : 'Sacred Guides',
+            url: isHindi ? '/hi/blog' : '/blog'
+          },
           { name: post.title, url: canonicalPath }
         ],
         articleData: {
@@ -113,110 +119,149 @@ export const BlogDetailPage: React.FC<BlogDetailPageProps> = ({ slug }) => {
     }
   };
 
-  const parseInlineLinks = (text: string): React.ReactNode => {
-    if (!text || !text.includes('[')) return text;
-    const parts: (string | React.ReactNode)[] = [];
-    const regex = /\[([^\]]+)\]\(([^)]+)\)/g;
+  // Safe inline parser supporting [label](url), **bold**, and *italic* without raw HTML
+  const parseInlineStyles = (text: string, keyPrefix = 'txt'): React.ReactNode => {
+    if (!text) return null;
+    const tokenRegex = /(\[[^\]]+\]\([^)]+\)|\*\*[^*]+\*\*|\*[^*]+\*)/g;
+    const nodes: React.ReactNode[] = [];
     let lastIndex = 0;
     let match: RegExpExecArray | null;
+    let tokenCounter = 0;
 
-    while ((match = regex.exec(text)) !== null) {
+    while ((match = tokenRegex.exec(text)) !== null) {
       if (match.index > lastIndex) {
-        parts.push(text.substring(lastIndex, match.index));
+        nodes.push(text.substring(lastIndex, match.index));
       }
-      const linkText = match[1];
-      const href = match[2];
-      parts.push(
-        <a
-          key={`${match.index}-${href}`}
-          href={href}
-          onClick={(e) => {
-            if (href.startsWith('/')) {
-              e.preventDefault();
-              navigate(href);
-            }
-          }}
-          className="text-[#8C6B2D] font-semibold underline underline-offset-2 hover:text-[#5c4417] transition-colors"
-        >
-          {linkText}
-        </a>
-      );
-      lastIndex = regex.lastIndex;
+      const token = match[0];
+      const key = `${keyPrefix}-${tokenCounter++}`;
+
+      if (token.startsWith('[')) {
+        const linkMatch = token.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
+        if (linkMatch) {
+          const linkText = linkMatch[1];
+          const href = linkMatch[2];
+          nodes.push(
+            <a
+              key={key}
+              href={href}
+              onClick={(e) => {
+                if (href.startsWith('/')) {
+                  e.preventDefault();
+                  navigate(href);
+                }
+              }}
+              className="text-[#C5A059] font-semibold underline underline-offset-4 hover:text-[#E5C885] transition-colors"
+            >
+              {linkText}
+            </a>
+          );
+        } else {
+          nodes.push(token);
+        }
+      } else if (token.startsWith('**') && token.endsWith('**')) {
+        nodes.push(
+          <strong key={key} className="font-semibold text-[#F5F2EB]">
+            {token.slice(2, -2)}
+          </strong>
+        );
+      } else if (token.startsWith('*') && token.endsWith('*')) {
+        nodes.push(
+          <em key={key} className="italic text-[#EAE4D7]">
+            {token.slice(1, -1)}
+          </em>
+        );
+      }
+      lastIndex = tokenRegex.lastIndex;
     }
 
     if (lastIndex < text.length) {
-      parts.push(text.substring(lastIndex));
+      nodes.push(text.substring(lastIndex));
     }
-
-    return parts;
+    return nodes;
   };
 
   const renderParagraphs = (text?: string): React.ReactNode => {
     if (!text) return null;
     const paragraphs = text.split(/\n\s*\n/);
     return (
-      <div className="space-y-3">
+      <div className="space-y-4">
         {paragraphs.map((para, pIdx) => (
-          <p key={pIdx} className="leading-relaxed">
-            {parseInlineLinks(para)}
+          <p key={pIdx} className="leading-relaxed text-[#E5E0D5]">
+            {parseInlineStyles(para, `p-${pIdx}`)}
           </p>
         ))}
       </div>
     );
   };
 
+  const scrollToSection = (sectionId: string) => {
+    const target = document.getElementById(sectionId);
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
+
   if (!post) {
     return <NotFoundPage />;
   }
 
+  const tocItems: { id: string; label: string }[] = [
+    ...post.contentSections.map((section, idx) => ({
+      id: `section-${idx + 1}`,
+      label: section.heading
+    })),
+    ...(post.faqs && post.faqs.length > 0
+      ? [{ id: 'faq', label: 'Frequently Asked Questions' }]
+      : []),
+    ...(post.conclusion ? [{ id: 'conclusion', label: 'Conclusion & Guidance' }] : [])
+  ];
+
   const whatsappInquiryUrl = getGeneralWhatsAppLink(
-    `Namaste! I read your article "${post.title}" and would like to ask a question regarding Narmadeshwar Shivling.`
+    `Namaste! I read your article "${post.title}" and would like guidance on Natural Narmadeshwar Shivling.`
   );
 
   return (
-    <main className="min-h-screen bg-[#FDFCF9]">
+    <main className="min-h-screen bg-[#1A1A1A] text-[#EAE4D7]">
       <Breadcrumbs
+        variant="dark"
         items={[
-          { label: post.language === 'hi' ? 'धार्मिक मार्गदर्शिका' : 'Sacred Guides & Blog', path: post.language === 'hi' ? '/hi/blog' : '/blog' },
+          {
+            label: post.language === 'hi' ? 'धार्मिक मार्गदर्शिका' : 'Sacred Guides & Blog',
+            path: post.language === 'hi' ? '/hi/blog' : '/blog'
+          },
           { label: post.title, isCurrent: true }
         ]}
       />
 
-      {/* Main Article Container */}
       <article className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
-        {/* Category, Intent & Date Header */}
-        <header className="space-y-4 pb-6 border-b border-stone-200">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#C5A059]/15 text-[#8C6B2D] text-xs font-bold uppercase tracking-wider border border-[#C5A059]/30">
-                <Sparkles className="w-3.5 h-3.5" /> {post.category}
+        {/* Clean Editorial Header */}
+        <header className="space-y-4 pb-6 border-b border-[#C5A059]/25">
+          <div className="flex flex-wrap items-center justify-between gap-3 text-xs">
+            <div className="flex flex-wrap items-center gap-2 font-medium text-stone-400">
+              <span className="text-[#C5A059] font-bold uppercase tracking-wider inline-flex items-center gap-1.5">
+                <Sparkles className="w-3.5 h-3.5" />
+                {post.category}
               </span>
-              {post.isPillar ? (
-                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#1A1A1A] text-[#E0C07B] text-[11px] font-bold">
-                  <Award className="w-3 h-3 text-[#E0C07B]" /> Pillar Guide
-                </span>
-              ) : (
-                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-stone-100 text-stone-600 text-[11px] font-medium border border-stone-200">
-                  {post.searchIntent}
-                </span>
-              )}
+              <span>·</span>
+              <span>{post.isPillar ? 'Complete Guide' : post.searchIntent}</span>
             </div>
 
-            <div className="flex flex-wrap items-center gap-3 text-xs text-stone-500">
-              <span className="flex items-center gap-1" title={`Published on ${post.publishDate}`}>
-                <Calendar className="w-3.5 h-3.5" />
+            <div className="flex flex-wrap items-center gap-2.5 text-stone-400">
+              <span className="inline-flex items-center gap-1" title={`Published on ${post.publishDate}`}>
+                <Calendar className="w-3.5 h-3.5 text-[#C5A059]" />
                 {new Date(post.publishDate).toLocaleDateString('en-US', {
                   month: 'short',
                   day: 'numeric',
                   year: 'numeric'
                 })}
               </span>
-              {post.modifiedDate && (
+              {post.modifiedDate && post.modifiedDate !== post.publishDate && (
                 <>
-                  <span>•</span>
-                  <span className="flex items-center gap-1 text-[#8C6B2D] font-medium" title={`Last updated on ${post.modifiedDate}`}>
+                  <span>·</span>
+                  <span className="inline-flex items-center gap-1 text-[#C5A059]">
                     <RefreshCw className="w-3 h-3" />
-                    Updated: {new Date(post.modifiedDate).toLocaleDateString('en-US', {
+                    Updated{' '}
+                    {new Date(post.modifiedDate).toLocaleDateString('en-US', {
                       month: 'short',
                       day: 'numeric',
                       year: 'numeric'
@@ -224,113 +269,128 @@ export const BlogDetailPage: React.FC<BlogDetailPageProps> = ({ slug }) => {
                   </span>
                 </>
               )}
-              <span>•</span>
-              <span className="flex items-center gap-1">
-                <Clock className="w-3.5 h-3.5" /> {post.readingTime}
+              <span>·</span>
+              <span className="inline-flex items-center gap-1">
+                <Clock className="w-3.5 h-3.5 text-[#C5A059]" /> {post.readingTime}
               </span>
             </div>
           </div>
 
-          <h1 className="text-2xl sm:text-3xl lg:text-4xl font-serif font-bold text-[#1A1A1A] leading-tight">
+          <h1 className="text-2xl sm:text-3xl lg:text-4xl font-serif font-bold text-[#F5F2EB] leading-tight">
             {post.title}
           </h1>
 
           {post.titleHindi && (
-            <p className="text-base sm:text-lg text-stone-600 font-medium font-serif italic">
+            <p className="text-base sm:text-lg text-[#D6D1C7] font-medium font-serif italic">
               {post.titleHindi}
             </p>
           )}
 
-          {/* Bilingual English / हिंदी Language Switcher */}
+          {/* Bilingual Language Switcher when applicable */}
           {post.alternateUrlPath && (
-            <div className="flex flex-wrap items-center justify-between gap-3 p-3.5 bg-gradient-to-r from-amber-50/80 via-stone-50 to-amber-50/50 border border-[#C5A059]/40 rounded-2xl shadow-xs">
-              <div className="flex items-center gap-2 text-stone-800 text-xs sm:text-sm font-medium">
-                <Globe className="w-4 h-4 text-[#8C6B2D] shrink-0" />
+            <div className="flex flex-wrap items-center justify-between gap-3 p-3.5 bg-[#242424] border border-[#C5A059]/30 rounded-xl">
+              <div className="flex items-center gap-2 text-[#EAE4D7] text-xs sm:text-sm font-medium">
+                <Globe className="w-4 h-4 text-[#C5A059] shrink-0" />
                 <span>
                   {post.language === 'hi'
                     ? 'यह संपूर्ण गाइड अंग्रेजी (English) में भी उपलब्ध है:'
-                    : 'This complete guide is also available in Hindi (हिंदी):'}
+                    : 'This guide is also available in Hindi (हिंदी):'}
                 </span>
               </div>
-              <div className="inline-flex items-center p-1 bg-white rounded-xl border border-stone-200/80 shadow-xs gap-1">
-                <button
-                  onClick={() => {
+              <div className="inline-flex items-center p-1 bg-[#1A1A1A] rounded-lg border border-[#C5A059]/25 gap-1">
+                <a
+                  href={post.language === 'en' ? post.canonicalUrlPath : post.alternateUrlPath}
+                  onClick={(e) => {
+                    e.preventDefault();
                     if (post.language !== 'en') {
-                      navigate(post.alternateUrlPath || '/blog/how-to-choose-natural-narmadeshwar-shivling-for-home-temple');
+                      navigate(
+                        post.alternateUrlPath ||
+                          '/blog/how-to-choose-natural-narmadeshwar-shivling-for-home-temple'
+                      );
                     }
                   }}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                  className={`px-3 py-1.5 rounded-md text-xs font-bold transition-all ${
                     post.language === 'en'
-                      ? 'bg-[#1A1A1A] text-[#E0C07B] shadow-xs'
-                      : 'text-stone-600 hover:text-stone-900 hover:bg-stone-100'
+                      ? 'bg-[#C5A059] text-[#1A1A1A]'
+                      : 'text-stone-300 hover:text-[#F5F2EB]'
                   }`}
                 >
                   English
-                </button>
-                <button
-                  onClick={() => {
+                </a>
+                <a
+                  href={post.language === 'hi' ? post.canonicalUrlPath : post.alternateUrlPath}
+                  onClick={(e) => {
+                    e.preventDefault();
                     if (post.language !== 'hi') {
-                      navigate(post.alternateUrlPath || '/hi/blog/ghar-ke-mandir-ke-liye-prakritik-narmadeshwar-shivling-kaise-chune');
+                      navigate(
+                        post.alternateUrlPath ||
+                          '/hi/blog/ghar-ke-mandir-ke-liye-prakritik-narmadeshwar-shivling-kaise-chune'
+                      );
                     }
                   }}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                  className={`px-3 py-1.5 rounded-md text-xs font-bold transition-all ${
                     post.language === 'hi'
-                      ? 'bg-[#1A1A1A] text-[#E0C07B] shadow-xs'
-                      : 'text-stone-600 hover:text-stone-900 hover:bg-stone-100'
+                      ? 'bg-[#C5A059] text-[#1A1A1A]'
+                      : 'text-stone-300 hover:text-[#F5F2EB]'
                   }`}
                 >
                   हिंदी (Hindi)
-                </button>
+                </a>
               </div>
             </div>
           )}
 
-          {/* Topic Cluster Context Banner for Supporting Articles */}
+          {/* Supporting Guide Pillar Link Banner */}
           {!post.isPillar && (
-            <div className="p-3 bg-amber-50/70 border border-amber-200/80 rounded-xl flex items-center justify-between gap-3 text-xs text-amber-900">
-              <span className="flex items-center gap-1.5 font-medium">
-                <BookOpen className="w-4 h-4 text-[#8C6B2D] shrink-0" />
-                Part of our curated topic cluster on Narmadeshwar Shivling
+            <div className="p-3.5 bg-[#242424] border border-[#C5A059]/30 rounded-xl flex items-center justify-between gap-3 text-xs text-[#EAE4D7]">
+              <span className="flex items-center gap-2 font-medium">
+                <BookOpen className="w-4 h-4 text-[#C5A059] shrink-0" />
+                Part of our Sacred Knowledge Guide on Natural Narmadeshwar Shivling
               </span>
-              <button
-                onClick={() => navigate('/blog/what-is-narmadeshwar-shivling')}
-                className="font-bold text-[#8C6B2D] hover:underline shrink-0 cursor-pointer flex items-center gap-1"
+              <a
+                href="/blog/what-is-narmadeshwar-shivling"
+                onClick={(e) => {
+                  e.preventDefault();
+                  navigate('/blog/what-is-narmadeshwar-shivling');
+                }}
+                className="font-bold text-[#C5A059] hover:underline shrink-0 inline-flex items-center gap-1"
               >
-                Read Pillar Guide <ArrowRight className="w-3 h-3" />
-              </button>
+                Read Main Guide <ArrowRight className="w-3 h-3" />
+              </a>
             </div>
           )}
 
-          {/* Author Byline */}
+          {/* Author Byline & Share */}
           <div className="flex items-center justify-between pt-2">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-full bg-[#1A1A1A] border border-[#C5A059] flex items-center justify-center text-[#E0C07B] font-serif font-bold text-sm">
+              <div className="w-10 h-10 rounded-full bg-[#242424] border border-[#C5A059] flex items-center justify-center text-[#C5A059] font-serif font-bold text-sm">
                 A
               </div>
               <div>
-                <p className="text-xs font-bold text-[#1A1A1A] flex items-center gap-1">
+                <p className="text-xs font-bold text-[#F5F2EB] flex items-center gap-1.5">
                   {post.author.name}
                   <ShieldCheck className="w-3.5 h-3.5 text-[#C5A059]" />
                 </p>
-                <p className="text-[11px] text-stone-500">
-                  {post.author.role} • {post.author.location}
+                <p className="text-[11px] text-stone-400">
+                  {post.author.role} · {post.author.location}
                 </p>
               </div>
             </div>
 
             <button
+              type="button"
               onClick={handleShare}
-              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-stone-200 hover:bg-stone-50 text-xs font-semibold text-stone-700 transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#C5A059]/30 bg-[#242424] hover:border-[#C5A059] text-xs font-semibold text-[#EAE4D7] transition-colors cursor-pointer"
               title="Copy article link"
             >
-              <Share2 className="w-3.5 h-3.5" />
-              <span>{copied ? 'Link Copied!' : 'Share'}</span>
+              <Share2 className="w-3.5 h-3.5 text-[#C5A059]" />
+              <span>{copied ? 'Link Copied' : 'Share'}</span>
             </button>
           </div>
         </header>
 
-        {/* Featured Image */}
-        <div className="my-6 rounded-2xl overflow-hidden border border-stone-200/80 shadow-xs">
+        {/* Featured Cover Image */}
+        <figure className="my-6 rounded-2xl overflow-hidden border border-[#C5A059]/25 bg-[#141414]">
           <img
             src={post.featuredImage}
             alt={post.featuredImageAlt}
@@ -341,46 +401,81 @@ export const BlogDetailPage: React.FC<BlogDetailPageProps> = ({ slug }) => {
             className="w-full max-h-[420px] object-cover"
             referrerPolicy="no-referrer"
           />
-          <div className="bg-[#1A1A1A] text-stone-300 text-xs px-4 py-2 flex items-center justify-between">
+          <figcaption className="bg-[#141414] text-stone-300 text-xs px-4 py-2.5 border-t border-[#C5A059]/20 flex items-center justify-between gap-3">
             <span className="truncate">{post.featuredImageAlt}</span>
-            <span className="text-[#E0C07B] text-[11px] shrink-0 font-medium">Bakawan, M.P.</span>
-          </div>
-        </div>
+            <span className="text-[#C5A059] text-[11px] shrink-0 font-medium">
+              Bakawan, Madhya Pradesh
+            </span>
+          </figcaption>
+        </figure>
 
-        {/* AI / GEO Direct Answer Box (Bilingual English & Hindi for search engine overview & AI crawlers) */}
+        {/* Interactive Table of Contents */}
+        {tocItems.length > 0 && (
+          <nav
+            aria-label="Table of Contents"
+            className="my-7 p-5 sm:p-6 bg-[#242424] border border-[#C5A059]/30 rounded-2xl"
+          >
+            <div className="flex items-center gap-2 text-[#C5A059] text-xs font-bold uppercase tracking-wider mb-3">
+              <ListOrdered className="w-4 h-4" />
+              <span>Table of Contents</span>
+            </div>
+            <ol className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2 list-none p-0 m-0 text-xs sm:text-sm">
+              {tocItems.map((item, idx) => (
+                <li key={item.id}>
+                  <a
+                    href={`#${item.id}`}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      scrollToSection(item.id);
+                    }}
+                    className="flex items-start gap-2 text-[#EAE4D7] hover:text-[#C5A059] transition-colors py-0.5"
+                  >
+                    <span className="text-[#C5A059] font-semibold shrink-0">{idx + 1}.</span>
+                    <span>{item.label}</span>
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </nav>
+        )}
+
+        {/* Quick Summary / Direct Overview */}
         {(post.geoAnswer || post.geoAnswerHindi) && (
-          <div className="my-8 space-y-4">
-            {/* English Direct Answer */}
+          <div className="my-7 space-y-4">
             {post.geoAnswer && (
-              <aside className="bg-[#FAF6EE] border-2 border-[#C5A059] rounded-2xl p-5 sm:p-6 shadow-xs">
+              <aside className="bg-[#242424] border border-[#C5A059]/35 rounded-2xl p-5 sm:p-6">
                 <div className="flex items-start gap-3">
-                  <div className="w-8 h-8 rounded-xl bg-[#C5A059] text-white flex items-center justify-center shrink-0 mt-0.5 shadow-xs">
+                  <div className="w-8 h-8 rounded-lg bg-[#C5A059] text-[#1A1A1A] flex items-center justify-center shrink-0 mt-0.5">
                     <Sparkles className="w-4 h-4" />
                   </div>
                   <div className="space-y-2 flex-1">
                     <div className="flex items-center justify-between gap-2 flex-wrap">
-                      <h3 className="text-xs uppercase tracking-wider font-bold text-[#8C6B2D]">
-                        Direct Answer / Key Takeaway (English)
-                      </h3>
-                      <span className="text-[10px] font-bold text-stone-600 bg-white px-2.5 py-0.5 rounded-full border border-[#C5A059]/40">
-                        Origin: Bakawan, Madhya Pradesh
+                      <span className="text-xs uppercase tracking-wider font-bold text-[#C5A059]">
+                        Key Summary
+                      </span>
+                      <span className="text-[11px] font-medium text-stone-400">
+                        Bakawan, Madhya Pradesh
                       </span>
                     </div>
-                    <h4 className="text-sm sm:text-base font-bold text-[#1A1A1A]">
+                    <h2 className="text-sm sm:text-base font-serif font-bold text-[#F5F2EB]">
                       {post.geoAnswer.question}
-                    </h4>
-                    <p className="text-xs sm:text-sm text-stone-800 leading-relaxed font-medium">
+                    </h2>
+                    <p className="text-xs sm:text-sm text-[#E5E0D5] leading-relaxed">
                       {post.geoAnswer.directAnswer}
                     </p>
                     {post.geoAnswer.learnMoreSlug && (
-                      <div className="pt-1.5">
-                        <button
-                          onClick={() => navigate(`/blog/${post.geoAnswer.learnMoreSlug}`)}
-                          className="inline-flex items-center gap-1.5 text-xs font-bold text-[#8C6B2D] hover:text-[#5c4417] hover:underline cursor-pointer"
+                      <div className="pt-1">
+                        <a
+                          href={`/blog/${post.geoAnswer.learnMoreSlug}`}
+                          onClick={(e) => {
+                            e.preventDefault();
+                            navigate(`/blog/${post.geoAnswer!.learnMoreSlug}`);
+                          }}
+                          className="inline-flex items-center gap-1.5 text-xs font-bold text-[#C5A059] hover:text-[#E5C885] hover:underline"
                         >
                           <span>{post.geoAnswer.learnMoreText || 'Read detailed guide'}</span>
                           <ArrowRight className="w-3.5 h-3.5" />
-                        </button>
+                        </a>
                       </div>
                     )}
                   </div>
@@ -388,35 +483,27 @@ export const BlogDetailPage: React.FC<BlogDetailPageProps> = ({ slug }) => {
               </aside>
             )}
 
-            {/* Hindi Direct Answer (सीधा उत्तर) */}
             {post.geoAnswerHindi && (
-              <aside className="bg-[#FCFAF7] border-2 border-[#C5A059]/60 rounded-2xl p-5 sm:p-6 shadow-xs">
+              <aside className="bg-[#202020] border border-[#C5A059]/25 rounded-2xl p-5 sm:p-6">
                 <div className="flex items-start gap-3">
-                  <div className="w-8 h-8 rounded-xl bg-[#1A1A1A] text-[#E0C07B] flex items-center justify-center shrink-0 mt-0.5 shadow-xs">
+                  <div className="w-8 h-8 rounded-lg bg-[#1A1A1A] border border-[#C5A059]/50 text-[#C5A059] flex items-center justify-center shrink-0 mt-0.5">
                     <Sparkles className="w-4 h-4" />
                   </div>
                   <div className="space-y-2 flex-1">
                     <div className="flex items-center justify-between gap-2 flex-wrap">
-                      <h3 className="text-xs uppercase tracking-wider font-bold text-[#8C6B2D]">
-                        सीधा उत्तर / मुख्य तथ्य (Hindi)
-                      </h3>
-                      <span className="text-[10px] font-bold text-stone-600 bg-white px-2.5 py-0.5 rounded-full border border-stone-200">
-                        प्रामाणिक केंद्र: बकावां, खरगोन (म.प्र.)
+                      <span className="text-xs uppercase tracking-wider font-bold text-[#C5A059]">
+                        मुख्य सारांश (Hindi)
+                      </span>
+                      <span className="text-[11px] font-medium text-stone-400">
+                        बकावां, खरगोन (म.प्र.)
                       </span>
                     </div>
-                    <h4 className="text-sm sm:text-base font-bold text-[#1A1A1A] font-serif">
+                    <h2 className="text-sm sm:text-base font-bold text-[#F5F2EB] font-serif">
                       {post.geoAnswerHindi.question}
-                    </h4>
-                    <p className="text-xs sm:text-sm text-stone-800 leading-relaxed font-medium">
+                    </h2>
+                    <p className="text-xs sm:text-sm text-[#E5E0D5] leading-relaxed">
                       {post.geoAnswerHindi.directAnswer}
                     </p>
-                    {post.geoAnswerHindi.learnMoreText && (
-                      <div className="pt-1.5">
-                        <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#8C6B2D]">
-                          <span>{post.geoAnswerHindi.learnMoreText}</span>
-                        </span>
-                      </div>
-                    )}
                   </div>
                 </div>
               </aside>
@@ -425,27 +512,34 @@ export const BlogDetailPage: React.FC<BlogDetailPageProps> = ({ slug }) => {
         )}
 
         {/* Article Body Content Sections */}
-        <div className="space-y-8 my-8 text-stone-800 text-sm sm:text-base leading-relaxed">
+        <div className="space-y-9 my-8 text-[#E5E0D5] text-sm sm:text-base leading-relaxed">
           {post.contentSections.map((section, idx) => (
-            <section key={idx} className="space-y-4">
-              <h2 className="text-xl sm:text-2xl font-serif font-bold text-[#1A1A1A] pt-2 border-b border-stone-100 pb-2">
+            <section
+              key={idx}
+              id={`section-${idx + 1}`}
+              className="scroll-mt-24 space-y-4"
+            >
+              <h2 className="text-xl sm:text-2xl font-serif font-bold text-[#F5F2EB] pt-2 border-b border-[#C5A059]/20 pb-2.5">
                 {section.heading}
               </h2>
 
               {section.body && renderParagraphs(section.body)}
 
               {section.callout && (
-                <div className="p-4 bg-[#FCFAF7] border-l-4 border-[#C5A059] rounded-r-xl my-4 text-stone-800 text-xs sm:text-sm italic font-medium">
-                  {parseInlineLinks(section.callout)}
+                <div className="p-4 sm:p-5 bg-[#242424] border border-[#C5A059]/35 rounded-xl my-4 text-[#F5F2EB] text-xs sm:text-sm italic leading-relaxed">
+                  {parseInlineStyles(section.callout, `callout-${idx}`)}
                 </div>
               )}
 
               {section.bullets && section.bullets.length > 0 && (
-                <ul className="space-y-2 my-3 pl-2 list-none">
+                <ul className="space-y-2.5 my-3 pl-1 list-none">
                   {section.bullets.map((bullet, bIdx) => (
-                    <li key={bIdx} className="flex items-start gap-2.5 text-xs sm:text-sm text-stone-700">
+                    <li
+                      key={bIdx}
+                      className="flex items-start gap-2.5 text-xs sm:text-sm text-[#E5E0D5] leading-relaxed"
+                    >
                       <CheckCircle2 className="w-4 h-4 text-[#C5A059] shrink-0 mt-0.5" />
-                      <span>{parseInlineLinks(bullet)}</span>
+                      <span>{parseInlineStyles(bullet, `b-${idx}-${bIdx}`)}</span>
                     </li>
                   ))}
                 </ul>
@@ -453,15 +547,18 @@ export const BlogDetailPage: React.FC<BlogDetailPageProps> = ({ slug }) => {
 
               {section.subheadings &&
                 section.subheadings.map((sub, sIdx) => (
-                  <div key={sIdx} className="pl-3 border-l-2 border-stone-200 my-4 space-y-1.5">
-                    <h3 className="text-base sm:text-lg font-serif font-bold text-[#1A1A1A]">
+                  <div
+                    key={sIdx}
+                    className="p-4 sm:p-5 bg-[#202020] border border-[#C5A059]/20 rounded-xl my-4 space-y-2"
+                  >
+                    <h3 className="text-base sm:text-lg font-serif font-bold text-[#F5F2EB]">
                       {sub.title}
                     </h3>
                     {renderParagraphs(sub.body)}
                     {sub.bullets && (
-                      <ul className="space-y-1 pl-2 pt-1 list-disc list-inside text-xs text-stone-600">
+                      <ul className="space-y-1.5 pl-4 pt-1 list-disc text-xs sm:text-sm text-[#D6D1C7]">
                         {sub.bullets.map((b, bi) => (
-                          <li key={bi}>{parseInlineLinks(b)}</li>
+                          <li key={bi}>{parseInlineStyles(b, `sub-${idx}-${sIdx}-${bi}`)}</li>
                         ))}
                       </ul>
                     )}
@@ -471,74 +568,17 @@ export const BlogDetailPage: React.FC<BlogDetailPageProps> = ({ slug }) => {
           ))}
         </div>
 
-        {/* Conclusion Section */}
-        {post.conclusion && (
-          <section className="my-8 p-6 bg-stone-50 border border-stone-200/80 rounded-2xl space-y-2">
-            <h3 className="text-lg font-serif font-bold text-[#1A1A1A] flex items-center gap-2">
-              <Sparkles className="w-4 h-4 text-[#C5A059]" /> Conclusion & Final Guidance
-            </h3>
-            <div className="text-xs sm:text-sm text-stone-700 leading-relaxed font-medium">
-              {renderParagraphs(post.conclusion)}
-            </div>
-          </section>
-        )}
-
-        {/* Natural Product Conversion CTA Card */}
-        {post.productCta && (
-          <section className="my-8 p-6 bg-gradient-to-br from-[#1A1A1A] to-[#2B2B2B] text-white rounded-2xl border border-[#C5A059]/40 shadow-sm space-y-4">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              {post.productCta.badge && (
-                <span className="px-2.5 py-0.5 rounded-full bg-[#C5A059]/20 text-[#E0C07B] text-[11px] font-bold border border-[#C5A059]/40">
-                  {post.productCta.badge}
-                </span>
-              )}
-              <span className="text-[11px] text-stone-400">Direct Workshop Dispatch • Bakawan, M.P.</span>
-            </div>
-            <div className="space-y-1.5">
-              <h3 className="text-lg sm:text-xl font-serif font-bold text-[#FCFAF7]">
-                {post.productCta.text}
-              </h3>
-              {post.productCta.description && (
-                <p className="text-xs sm:text-sm text-stone-300 leading-relaxed">
-                  {post.productCta.description}
-                </p>
-              )}
-            </div>
-            <div className="pt-2 flex flex-wrap items-center gap-3">
-              <button
-                onClick={() => navigate(post.productCta?.link || '/products')}
-                className="px-5 py-2.5 bg-[#C5A059] hover:bg-[#B38F48] text-[#1A1A1A] font-bold text-xs rounded-xl transition-all cursor-pointer inline-flex items-center gap-2 shadow-sm"
-              >
-                <ShoppingBag className="w-4 h-4" />
-                <span>View Authentic Shivlings</span>
-              </button>
-              <a
-                href={whatsappInquiryUrl}
-                onClick={() => trackWhatsAppConversion()}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="px-4 py-2.5 bg-white/10 hover:bg-white/20 text-white font-semibold text-xs rounded-xl transition-all inline-flex items-center gap-2 border border-white/20"
-              >
-                <MessageCircle className="w-4 h-4 text-[#25D366]" />
-                <span>Ask via WhatsApp</span>
-              </a>
-            </div>
-          </section>
-        )}
-
-        {/* Frequently Asked Questions (FAQ Section + Accordion with Bilingual Support) */}
+        {/* Frequently Asked Questions */}
         {post.faqs && post.faqs.length > 0 && (
-          <section className="my-10 pt-6 border-t border-stone-200">
+          <section id="faq" className="scroll-mt-24 my-10 pt-6 border-t border-[#C5A059]/20">
             <div className="flex items-center justify-between mb-4 flex-wrap gap-2">
               <div className="flex items-center gap-2">
                 <HelpCircle className="w-5 h-5 text-[#C5A059]" />
-                <h2 className="text-xl sm:text-2xl font-serif font-bold text-[#1A1A1A]">
-                  Frequently Asked Questions / अक्सर पूछे जाने वाले प्रश्न
+                <h2 className="text-xl sm:text-2xl font-serif font-bold text-[#F5F2EB]">
+                  Frequently Asked Questions
                 </h2>
               </div>
-              <span className="text-xs text-stone-500 font-medium">
-                English & Hindi FAQs
-              </span>
+              <span className="text-xs text-stone-400 font-medium">English &amp; Hindi</span>
             </div>
 
             <div className="space-y-3">
@@ -547,18 +587,19 @@ export const BlogDetailPage: React.FC<BlogDetailPageProps> = ({ slug }) => {
                 return (
                   <div
                     key={fIdx}
-                    className="border border-stone-200 rounded-xl overflow-hidden bg-white transition-all shadow-2xs"
+                    className="border border-[#C5A059]/25 rounded-xl overflow-hidden bg-[#242424] transition-all"
                   >
                     <button
+                      type="button"
                       onClick={() => setOpenFaqIndex(isOpen ? null : fIdx)}
-                      className="w-full text-left p-4 flex items-center justify-between gap-3 hover:bg-stone-50 transition-colors cursor-pointer"
+                      className="w-full text-left p-4 flex items-center justify-between gap-3 hover:bg-[#2C2C2C] transition-colors cursor-pointer"
                     >
                       <div className="space-y-0.5">
-                        <span className="font-serif font-bold text-sm sm:text-base text-[#1A1A1A] block">
+                        <span className="font-serif font-bold text-sm sm:text-base text-[#F5F2EB] block">
                           {faq.question}
                         </span>
                         {faq.questionHindi && (
-                          <span className="text-xs sm:text-sm font-medium text-stone-600 font-serif block">
+                          <span className="text-xs sm:text-sm font-medium text-[#D6D1C7] font-serif block">
                             {faq.questionHindi}
                           </span>
                         )}
@@ -570,20 +611,12 @@ export const BlogDetailPage: React.FC<BlogDetailPageProps> = ({ slug }) => {
                       )}
                     </button>
                     {isOpen && (
-                      <div className="p-4 pt-3 text-xs sm:text-sm text-stone-700 bg-stone-50/70 leading-relaxed border-t border-stone-100 space-y-3">
-                        <div className="space-y-1">
-                          <span className="text-[11px] uppercase tracking-wider font-bold text-[#8C6B2D] block">
-                            English Answer:
-                          </span>
-                          <p>{faq.answer}</p>
-                        </div>
+                      <div className="p-4 pt-3 text-xs sm:text-sm text-[#E5E0D5] bg-[#1D1D1D] leading-relaxed border-t border-[#C5A059]/15 space-y-3">
+                        <p>{faq.answer}</p>
                         {faq.answerHindi && (
-                          <div className="pt-2 border-t border-stone-200/60 space-y-1">
-                            <span className="text-[11px] uppercase tracking-wider font-bold text-[#8C6B2D] block">
-                              हिंदी उत्तर:
-                            </span>
-                            <p className="font-serif text-stone-800">{faq.answerHindi}</p>
-                          </div>
+                          <p className="pt-2 border-t border-[#C5A059]/15 font-serif text-[#D6D1C7]">
+                            {faq.answerHindi}
+                          </p>
                         )}
                       </div>
                     )}
@@ -594,32 +627,106 @@ export const BlogDetailPage: React.FC<BlogDetailPageProps> = ({ slug }) => {
           </section>
         )}
 
+        {/* Conclusion & Next Step Guidance */}
+        {post.conclusion && (
+          <section
+            id="conclusion"
+            className="scroll-mt-24 my-8 p-6 bg-[#242424] border border-[#C5A059]/35 rounded-2xl space-y-3"
+          >
+            <h2 className="text-xl font-serif font-bold text-[#F5F2EB] flex items-center gap-2">
+              <Sparkles className="w-4 h-4 text-[#C5A059]" /> Conclusion
+            </h2>
+            <div className="text-xs sm:text-sm text-[#E5E0D5] leading-relaxed">
+              {renderParagraphs(post.conclusion)}
+            </div>
+          </section>
+        )}
+
+        {/* Natural Product Conversion CTA Card */}
+        {post.productCta && (
+          <section className="my-8 p-6 bg-[#242424] rounded-2xl border border-[#C5A059]/40 space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+              {post.productCta.badge && (
+                <span className="font-bold text-[#C5A059] uppercase tracking-wider">
+                  {post.productCta.badge}
+                </span>
+              )}
+              <span className="text-stone-400">Wooden Box Packaging · Bakawan, MP</span>
+            </div>
+            <div className="space-y-1.5">
+              <h3 className="text-lg sm:text-xl font-serif font-bold text-[#F5F2EB]">
+                {post.productCta.text}
+              </h3>
+              {post.productCta.description && (
+                <p className="text-xs sm:text-sm text-[#D6D1C7] leading-relaxed">
+                  {post.productCta.description}
+                </p>
+              )}
+            </div>
+            <div className="pt-2 flex flex-wrap items-center gap-3">
+              <a
+                href={post.productCta.link || '/products'}
+                onClick={(e) => {
+                  e.preventDefault();
+                  navigate(post.productCta?.link || '/products');
+                }}
+                className="px-5 py-2.5 bg-[#C5A059] hover:bg-[#D4B06A] text-[#1A1A1A] font-bold text-xs rounded-xl transition-all inline-flex items-center gap-2"
+              >
+                <ShoppingBag className="w-4 h-4" />
+                <span>Explore Authentic Shivlings</span>
+              </a>
+              <a
+                href={whatsappInquiryUrl}
+                onClick={() => trackWhatsAppConversion()}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-4 py-2.5 bg-[#25D366] hover:bg-[#128C7E] text-white font-bold text-xs rounded-xl transition-all inline-flex items-center gap-2"
+              >
+                <MessageCircle className="w-4 h-4 fill-white" />
+                <span>WhatsApp Enquiry (+91 9301531448)</span>
+              </a>
+            </div>
+          </section>
+        )}
+
         {/* Related Products Showcase */}
         {relatedProductsList.length > 0 && (
-          <section className="my-10 p-6 bg-white border border-stone-200 rounded-2xl shadow-xs">
-            <div className="flex items-center justify-between mb-4">
+          <section className="my-10 p-6 bg-[#242424] border border-[#C5A059]/25 rounded-2xl">
+            <div className="flex items-center justify-between mb-4 gap-2">
               <div className="flex items-center gap-2">
                 <ShoppingBag className="w-5 h-5 text-[#C5A059]" />
-                <h3 className="text-lg sm:text-xl font-serif font-bold text-[#1A1A1A]">
-                  Authentic Shivlings Related to this Guide
-                </h3>
+                <h2 className="text-lg sm:text-xl font-serif font-bold text-[#F5F2EB]">
+                  Related Natural Narmadeshwar Shivlings
+                </h2>
               </div>
-              <button
-                onClick={() => navigate('/products')}
-                className="text-xs font-bold text-[#8C6B2D] hover:underline cursor-pointer"
+              <a
+                href="/products"
+                onClick={(e) => {
+                  e.preventDefault();
+                  navigate('/products');
+                }}
+                className="text-xs font-bold text-[#C5A059] hover:underline shrink-0"
               >
                 View All
-              </button>
+              </a>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div
+              className={`grid grid-cols-1 sm:grid-cols-2 ${
+                relatedProductsList.length >= 4 ? 'lg:grid-cols-4' : 'lg:grid-cols-3'
+              } gap-4`}
+            >
               {relatedProductsList.map((prod) => (
-                <div
+                <a
                   key={prod.id}
-                  onClick={() => navigate(`/products/${prod.id}`)}
-                  className="border border-stone-100 rounded-xl p-3 hover:border-[#C5A059]/50 hover:shadow-md transition-all cursor-pointer flex flex-col justify-between bg-[#FDFCF9]"
+                  href={`/products/${prod.id}`}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    navigate(`/products/${prod.id}`);
+                  }}
+                  className="border border-[#C5A059]/20 rounded-xl p-3 hover:border-[#C5A059] transition-all flex flex-col justify-between bg-[#1A1A1A] group"
                 >
-                  <div className="aspect-square bg-stone-100 rounded-lg overflow-hidden mb-2">
+                  <div className="aspect-square bg-[#141414] rounded-lg overflow-hidden mb-2.5">
                     <img
                       src={prod.mainImage}
                       alt={`${prod.name} - Natural Narmadeshwar Shivling from Bakawan`}
@@ -627,27 +734,27 @@ export const BlogDetailPage: React.FC<BlogDetailPageProps> = ({ slug }) => {
                       height={320}
                       loading="lazy"
                       decoding="async"
-                      className="w-full h-full object-cover hover:scale-105 transition-transform"
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform"
                       referrerPolicy="no-referrer"
                     />
                   </div>
                   <div className="space-y-1">
-                    <h4 className="text-xs font-serif font-bold text-[#1A1A1A] line-clamp-1">
+                    <h3 className="text-xs font-serif font-bold text-[#F5F2EB] group-hover:text-[#C5A059] line-clamp-2">
                       {prod.name}
-                    </h4>
-                    <p className="text-[11px] text-stone-500 font-medium">
-                      Size: {prod.size} • Wt: {prod.weight}
+                    </h3>
+                    <p className="text-[11px] text-stone-400 font-medium">
+                      {prod.size} · {prod.weight}
                     </p>
-                    <div className="flex items-center justify-between pt-1">
-                      <span className="text-xs font-bold text-[#8C6B2D]">
+                    <div className="flex items-center justify-between pt-1.5">
+                      <span className="text-xs font-bold text-[#C5A059]">
                         ₹{prod.sellingPrice || prod.price}
                       </span>
-                      <span className="text-[10px] font-bold bg-[#1A1A1A] text-white px-2 py-0.5 rounded-sm">
-                        Details
+                      <span className="text-[11px] font-semibold text-[#EAE4D7] group-hover:text-[#C5A059]">
+                        View →
                       </span>
                     </div>
                   </div>
-                </div>
+                </a>
               ))}
             </div>
           </section>
@@ -655,17 +762,17 @@ export const BlogDetailPage: React.FC<BlogDetailPageProps> = ({ slug }) => {
 
         {/* Author & Brand Trust Card */}
         <div className="my-10">
-          <AuthorTrustCard />
+          <AuthorTrustCard variant="dark" category={post.category} />
         </div>
 
         {/* WhatsApp Direct Consult CTA */}
-        <div className="my-8 bg-[#1A1A1A] text-white rounded-2xl p-6 flex flex-col sm:flex-row items-center justify-between gap-4 border border-[#C5A059]/40">
+        <div className="my-8 bg-[#242424] rounded-2xl p-6 flex flex-col sm:flex-row items-center justify-between gap-4 border border-[#C5A059]/35">
           <div className="space-y-1 text-center sm:text-left">
-            <h4 className="text-base font-serif font-bold text-[#FCFAF7]">
-              Have questions about this sacred topic?
-            </h4>
-            <p className="text-xs text-stone-300">
-              Speak directly with our hereditary artisans at Bakawan for guidance and live photo selection.
+            <h3 className="text-base font-serif font-bold text-[#F5F2EB]">
+              Have questions about choosing a Narmadeshwar Shivling?
+            </h3>
+            <p className="text-xs text-[#D6D1C7]">
+              Message Keshrilal Patel in Bakawan for guidance and live photos or video on WhatsApp (+91 9301531448).
             </p>
           </div>
           <a
@@ -673,67 +780,75 @@ export const BlogDetailPage: React.FC<BlogDetailPageProps> = ({ slug }) => {
             onClick={() => trackWhatsAppConversion()}
             target="_blank"
             rel="noopener noreferrer"
-            className="px-5 py-2.5 bg-[#25D366] hover:bg-[#128C7E] text-white font-bold text-xs rounded-xl shadow-md transition-all inline-flex items-center gap-2 shrink-0"
+            className="px-5 py-2.5 bg-[#25D366] hover:bg-[#128C7E] text-white font-bold text-xs rounded-xl transition-all inline-flex items-center gap-2 shrink-0"
           >
             <MessageCircle className="w-4 h-4 fill-white" />
             <span>Chat on WhatsApp</span>
           </a>
         </div>
 
-        {/* Related Articles Carousel / Grid */}
+        {/* Related Blog Articles */}
         {relatedPosts.length > 0 && (
-          <section className="my-10 pt-6 border-t border-stone-200">
-            <h3 className="text-xl font-serif font-bold text-[#1A1A1A] mb-4">
-              Related Sacred Guides in Topic Cluster
-            </h3>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-              {relatedPosts.map((rel) => (
-                <div
-                  key={rel.slug}
-                  onClick={() => navigate(`/blog/${rel.slug}`)}
-                  className="bg-white border border-stone-200 rounded-xl p-4 hover:border-[#C5A059] hover:shadow-md transition-all cursor-pointer flex flex-col justify-between"
-                >
-                  <div className="space-y-2">
-                    <div className="flex items-center justify-between gap-1">
-                      <span className="text-[10px] font-bold text-[#8C6B2D] uppercase tracking-wider">
-                        {rel.category}
+          <section className="my-10 pt-6 border-t border-[#C5A059]/20">
+            <h2 className="text-xl font-serif font-bold text-[#F5F2EB] mb-4">
+              Related Sacred Guides
+            </h2>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              {relatedPosts.map((rel) => {
+                const relHref = rel.canonicalUrlPath || `/blog/${rel.slug}`;
+                return (
+                  <a
+                    key={rel.slug}
+                    href={relHref}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      navigate(relHref);
+                    }}
+                    className="bg-[#242424] border border-[#C5A059]/25 rounded-xl p-4 hover:border-[#C5A059] transition-all flex flex-col justify-between group"
+                  >
+                    <div className="space-y-2">
+                      <span className="text-[11px] font-bold text-[#C5A059] uppercase tracking-wider block">
+                        {rel.category} · {rel.readingTime}
                       </span>
-                      {rel.isPillar && (
-                        <span className="text-[9px] font-bold bg-[#1A1A1A] text-[#E0C07B] px-1.5 py-0.5 rounded-sm">
-                          Pillar
-                        </span>
-                      )}
+                      <h3 className="text-xs sm:text-sm font-serif font-bold text-[#F5F2EB] group-hover:text-[#C5A059] line-clamp-2">
+                        {rel.title}
+                      </h3>
                     </div>
-                    <h4 className="text-xs sm:text-sm font-serif font-bold text-[#1A1A1A] line-clamp-2">
-                      {rel.title}
-                    </h4>
-                  </div>
-                  <div className="pt-3 flex items-center justify-between text-[11px] font-bold text-[#8C6B2D]">
-                    <span>Read Article</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </div>
-                </div>
-              ))}
+                    <div className="pt-3 flex items-center justify-between text-[11px] font-bold text-[#C5A059]">
+                      <span>Read Article</span>
+                      <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+                    </div>
+                  </a>
+                );
+              })}
             </div>
           </section>
         )}
 
-        {/* Navigation buttons */}
-        <div className="pt-6 border-t border-stone-200 flex items-center justify-between">
-          <button
-            onClick={() => navigate('/blog')}
-            className="inline-flex items-center gap-1.5 text-xs font-bold text-stone-600 hover:text-[#C5A059] transition-colors cursor-pointer"
+        {/* Bottom Navigation Links */}
+        <div className="pt-6 border-t border-[#C5A059]/20 flex items-center justify-between">
+          <a
+            href="/blog"
+            onClick={(e) => {
+              e.preventDefault();
+              navigate('/blog');
+            }}
+            className="inline-flex items-center gap-1.5 text-xs font-bold text-stone-300 hover:text-[#C5A059] transition-colors"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>Back to All Articles</span>
-          </button>
-          <button
-            onClick={() => navigate('/products')}
-            className="inline-flex items-center gap-1.5 text-xs font-bold text-[#8C6B2D] hover:text-[#654B1A] transition-colors cursor-pointer"
+          </a>
+          <a
+            href="/products"
+            onClick={(e) => {
+              e.preventDefault();
+              navigate('/products');
+            }}
+            className="inline-flex items-center gap-1.5 text-xs font-bold text-[#C5A059] hover:text-[#E5C885] transition-colors"
           >
             <span>Explore Authentic Shivlings</span>
             <ArrowRight className="w-4 h-4" />
-          </button>
+          </a>
         </div>
       </article>
     </main>
