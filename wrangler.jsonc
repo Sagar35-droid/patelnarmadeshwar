@@ -1,3 +1,4 @@
+
 {
   "name": "patelnarmadeshwar",
   "main": "worker/index.ts",
@@ -13,7 +14,7 @@
     {
       "binding": "DB",
       "database_name": "patelnarmadeshwar-reviews",
-      "database_id": "00000000-0000-0000-0000-000000000000"
+      "database_id": "1749ea73-9e2e-4930-95ad-57bdfea35fe3"
     }
   ],
   "r2_buckets": [
@@ -23,4 +24,3 @@
     }
   ]
 }
-
