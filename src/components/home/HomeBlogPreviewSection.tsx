@@ -30,13 +30,13 @@ export const HomeBlogPreviewSection: React.FC = () => {
     },
     {
       slug: 'how-to-identify-original-narmadeshwar-shivling',
-      title: 'How to Identify an Original Narmadeshwar Shivling (4 Physical Tests)',
-      titleHindi: 'असली नर्मदेश्वर शिवलिंग की पहचान कैसे करें?',
-      excerpt: 'Essential physical checks to distinguish natural cryptocrystalline river stones from synthetic resin or artificial powder imitations.',
+      title: 'How to Identify an Original Narmadeshwar Shivling? 7 Important Things to Check',
+      titleHindi: 'असली नर्मदेश्वर शिवलिंग की पहचान कैसे करें? जांचने के 7 महत्वपूर्ण बिंदु',
+      excerpt: 'Check real product photos, natural stone variations, dimensions, weight, Jaladhari fit, specifications, and seller transparency before buying online.',
       readingTime: '6 min read',
-      date: 'Aug 2026',
-      tag: 'Authenticity Check',
-      image: '/images/products/product-3.jpeg',
+      date: 'Nov 2026',
+      tag: 'Authenticity Guide',
+      image: '/images/products/product-2.jpeg',
       hindiUrl: null
     }
   ];

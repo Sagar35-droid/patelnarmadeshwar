@@ -633,7 +633,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({ productId 
                 How to Identify Original Stones →
               </h3>
               <p className="text-xs text-stone-600 leading-relaxed">
-                4 practical hallmarks to distinguish genuine Narmada quartzite from synthetic copies.
+                7 things to check: photos, weight, dimensions, Jaladhari fit &amp; seller transparency.
               </p>
             </a>
 

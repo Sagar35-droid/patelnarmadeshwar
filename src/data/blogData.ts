@@ -172,118 +172,167 @@ export const BLOG_POSTS: BlogPost[] = [
     ]
   },
 
-  // 2. Supporting Article: Identification & Authenticity
+  // 2. Supporting Article: Identification & Authenticity (7 Checks Guide)
   {
     slug: 'how-to-identify-original-narmadeshwar-shivling',
-    title: 'How to Identify an Original Narmadeshwar Shivling: Physical Tests & Authenticity Guide',
-    titleHindi: 'असली नर्मदेश्वर शिवलिंग की पहचान कैसे करें: संपूर्ण प्रामाणिक गाइड',
-    seoTitle: 'How to Identify Original Narmadeshwar Shivling | Physical Tests',
-    metaDescription: 'Learn practical and authentic ways to identify a genuine natural Narmadeshwar Shivling from fake synthetic copies. Check weight density, natural markings, water test, and Bakawan origin.',
-    excerpt: 'Avoid counterfeit resin and machine-cast stones. Learn the true physical traits, weight density, natural markings, and river characteristics of genuine Narmada Shivlings.',
-    excerptHindi: 'नकली मोल्डेड या केमिकल पॉलिश वाले पत्थरों से बचें। जानिए असली नर्मदा पाषाण की पहचान के 4 ठोस भौतिक परीक्षण।',
+    title: 'How to Identify an Original Narmadeshwar Shivling? 7 Important Things to Check',
+    titleHindi: 'असली नर्मदेश्वर शिवलिंग की पहचान कैसे करें? जांचने के 7 महत्वपूर्ण बिंदु',
+    seoTitle: 'How to Identify Original Narmadeshwar Shivling | 7 Checks',
+    metaDescription:
+      'Learn how to identify an original Narmadeshwar Shivling online. Check real photos, weight, size, Jaladhari fit, natural variations & Bakawan origin.',
+    excerpt:
+      'A practical 7-point checklist to evaluate an Original Narmadeshwar Shivling online—covering real photos, natural stone variations, size, weight, Jaladhari compatibility, product details, and seller transparency.',
+    excerptHindi:
+      'ऑनलाइन असली नर्मदेश्वर शिवलिंग चुनते समय फोटो, वजन, आकार, जलधारी फिटिंग, प्राकृतिक बनावट और विक्रेता पारदर्शिता से जुड़े 7 ज़रूरी बिंदु जानें।',
     category: 'Authenticity Guide',
     categoryHindi: 'प्रामाणिकता एवं पहचान',
     searchIntent: 'Commercial Investigation',
     readingTime: '6 min read',
-    publishDate: '2026-08-11',
-    modifiedDate: '2026-09-01',
+    publishDate: '2026-11-29',
+    modifiedDate: '2026-11-29',
     author: {
-      name: 'Keshrilal Patel — Authentic Narmadeshwar',
-      role: 'Founder & Owner • Heritage Artisans',
-      location: 'Bakawan, Khargone, Madhya Pradesh'
+      name: 'Keshrilal Patel',
+      role: 'Founder & Owner • Authentic Narmadeshwar',
+      location: 'Bakawan, Barwaha, Madhya Pradesh'
     },
     featuredImage: '/images/products/product-2.jpeg',
-    featuredImageAlt: 'Original Narmadeshwar Shivling with natural Tilak mark showing genuine stone texture',
+    featuredImageAlt:
+      'Original Narmadeshwar Shivling from Bakawan shown with its 3 inch Jaladhari and natural river stone markings',
     geoAnswer: {
-      question: 'How can I identify an original Narmadeshwar Shivling?',
-      directAnswer: 'To identify an original Narmadeshwar Shivling, look for four key physical hallmarks: (1) Heavy mineral density with a noticeable natural stone weight; (2) Cool-to-touch smooth surface that naturally absorbs water without oily chemical residue; (3) Unique, asymmetrical natural mineral bands such as Janeyu or Tilak rather than painted stripes; and (4) Authentic sourcing directly from the Narmada River basin at Bakawan, Madhya Pradesh.',
-      learnMoreText: 'Read our comprehensive pillar guide on What Is Narmadeshwar Shivling',
+      question: 'How can buyers evaluate an Original Narmadeshwar Shivling online?',
+      directAnswer:
+        'To evaluate an Original Narmadeshwar Shivling online, review seven practical factors together: (1) unretouched product photos in natural light, (2) organic stone appearance and natural variation, (3) exact dimensions, (4) realistic stone weight for the size, (5) proper Jaladhari compatibility, (6) clear product specifications, and (7) transparent seller origin in Bakawan with actual photos and videos of the piece before dispatch.',
+      learnMoreText: 'Read What Is an Original Narmadeshwar Shivling?',
       learnMoreSlug: 'what-is-narmadeshwar-shivling'
     },
     geoAnswerHindi: {
-      question: 'घर पर असली नर्मदेश्वर शिवलिंग की पहचान कैसे करें?',
-      directAnswer: 'असली नर्मदेश्वर शिवलिंग की पहचान 4 मुख्य तरीकों से की जाती है: (1) पत्थर का वजन आकार की तुलना में काफी भारी (सघन क्वार्टजाइट) होता है; (2) छूने पर सतह स्वाभाविक रूप से ठंडी महसूस होती है; (3) उस पर बने जनेऊ या तिलक के चिह्न प्राकृतिक खनिज नसें होते हैं, न कि ब्रश से पेंट की गई धारियां; और (4) इसकी प्रामाणिक उत्पत्ति मध्य प्रदेश के बकावां नर्मदा तट से होती है।',
-      learnMoreText: 'नर्मदेश्वर शिवलिंग की उत्पत्ति और महत्व पढ़ें'
+      question: 'ऑनलाइन असली नर्मदेश्वर शिवलिंग की जांच कैसे करें?',
+      directAnswer:
+        'ऑनलाइन नर्मदेश्वर शिवलिंग खरीदते समय किसी एक लक्षण पर निर्भर न रहें। वास्तविक फोटो व वीडियो, प्राकृतिक रंग-बनावट की विविधता, सटीक इंच माप, आकार के अनुरूप ठोस वजन, सही जलधारी अनुपात, स्पष्ट उत्पाद विवरण और बकावां (मध्य प्रदेश) के पारदर्शी संपर्क विवरण एक साथ देखें।',
+      learnMoreText: 'मूल नर्मदेश्वर शिवलिंग गाइड पढ़ें'
     },
     contentSections: [
       {
-        heading: 'Why Authenticity Matters in Sacred Stones (English Explanation)',
-        body: 'Due to the immense spiritual reverence for Narmadeshwar Shivlings, imitation stones made of cast resin, powdered river silt mixed with cement, or artificially dyed soapstone are sometimes sold in generic markets. A counterfeit piece lacks the natural geological density and timeless durability of authentic Narmada quartzite. Knowing how to verify a genuine stone protects both your spiritual practice and your investment.',
-        callout: 'Authentic Narmada stones are dense, cryptocrystalline quartzite minerals naturally formed through river water erosion over centuries.'
+        heading: 'Introduction: Evaluating an Original Shivling Online Carefully',
+        body:
+          'When looking to buy an **Original Shivling Online**, buyers often wonder how to tell whether a listing shows a genuine **Natural Narmada Shivling** or an imitation made from painted stone, cast resin, or powdered composite material. If you are new to river stones, reading our foundational guide on [What Is an Original Narmadeshwar Shivling?](/blog/what-is-narmadeshwar-shivling) is a helpful starting point to see how these stones form in the Narmada River.\n\nJust as importantly, learning **How to Identify Original Narmadeshwar Shivling** pieces does not rely on a single dramatic trick. **No one visual feature alone proves authenticity.** Instead, reliable buyers look at a combination of visual evidence, physical specifications, and open communication with the seller. Below are seven straightforward things to check before placing an order.'
       },
       {
-        heading: '4 Practical Physical Tests for Authenticity',
-        subheadings: [
-          {
-            title: '1. The Weight & Density Feel Test',
-            body: 'Real river quartzite has a high specific gravity (around 2.65–2.75 g/cm³). When you hold a genuine 3-inch Narmada stone, it feels noticeably weighty, dense, and solid compared to a hollow or lightweight plastic resin imitation.'
-          },
-          {
-            title: '2. Natural Thermal Coolness Test',
-            body: 'Genuine stone conducts heat slowly. When touched at normal room temperature, an original Shivling feels soothingly cool to the palm, unlike synthetic polymers which quickly warm up.'
-          },
-          {
-            title: '3. Mineral Markings vs Artificial Paint',
-            body: 'Natural markings like Janeyu, Tilak, or Surya Rekha are embedded mineral layers created by iron and mineral deposits. They possess subtle color gradation and natural asymmetry. Artificial copies show repetitive, pixelated, or painted patterns that peel under hot water.'
-          },
-          {
-            title: '4. Water Absorption & Smoothness Test',
-            body: 'When water is poured during Jal Abhishek, a genuine stone develops a deep natural sheen. It does not emit chemical fumes, leach color into the water, or feel unpleasantly sticky.'
-          }
-        ]
-      },
-      {
-        heading: 'हिंदी में जानकारी: asli Narmadeshwar Shivling ki pehchan kaise kare',
-        body: 'अगर आप यह जानना चाहते हैं कि asli Narmadeshwar Shivling ki pehchan कैसे की जाती है, तो ध्यान रखें कि नर्मदा का असली पत्थर कभी भी एक जैसा प्लास्टिक जैसा चिकना नहीं होता। उसमें प्रकृति द्वारा बनाई गई सूक्ष्म लहरें और स्वाभाविक रंग की परतें होती हैं।',
+        heading: '1. Inspect Product Photos Under Natural Lighting',
+        body:
+          'Clear, honest photography tells you a lot about both the stone and the seller. When reviewing listings of an **Original Narmadeshwar Shivling**, check whether the images show real stone texture rather than heavily edited, overly saturated, or identical stock graphics.',
         bullets: [
-          'पानी का परीक्षण: जल चढ़ाने पर रंग कभी नहीं छूटेगा और न ही कोई रासायनिक गंध आएगी',
-          'वजन की जांच: हाथ में उठाने पर यह अपनी बनावट से अधिक ठोस और भारी महसूस होगा',
-          'बकावां की सीधी प्रामाणिकता: हमेशा सुनिश्चित करें कि पाषाण मध्य प्रदेश के बकावां कारीगरों द्वारा तैयार किया गया हो'
+          'Look for natural lighting where small surface transitions, matte or softly polished mineral tones, and slight reflections look realistic.',
+          'Be cautious when dozens of listings share the exact same studio photo, because every natural river stone has slightly different contours and proportions.',
+          'Review close-up photos of both the Shivling and the base to see how the surface behaves under everyday light.'
         ]
+      },
+      {
+        heading: '2. Examine Natural Stone Appearance and Organic Variation',
+        body:
+          'A **Real Narmada Stone Shivling** develops inside flowing riverbeds rather than industrial molds. Because of this natural origin, subtle variety in shade—ranging from honey brown, warm grey, ochre, and russet to darker tones—is completely normal. Natural mineral bands traditionally called *Tilak* or *Janeyu* occur organically within the quartzite layers.\n\nInstead of expecting bright, razor-sharp, painted-looking stripes, look for soft colour transitions that blend naturally into the stone. Keep in mind that two stones from the same river stretch can look quite different in hue and grain, and slight surface textures or gentle asymmetry are ordinary characteristics of natural stone rather than defects.'
+      },
+      {
+        heading: '3. Verify Exact Dimensions Before Choosing a Piece',
+        body:
+          'Confirming dimensions in inches helps you both set realistic physical expectations and fit the Shivling comfortably inside your home mandir. Trustworthy listings state exact height and base measurements clearly rather than using vague labels like "small" or "medium."',
+        bullets: [
+          'Compact altar sizes such as our [1.5 Inch Shivling with 3 Inch Jaladhari](/products/product-1) and [1.5 Inch Shivling with 3 Inch Jaladhari (300 gm)](/products/product-2) suit smaller apartment mandirs and daily shelves.',
+          'Balanced everyday home sizes such as our [2 Inch Shivling with 4 Inch Jaladhari](/products/product-3) give slightly taller presence while remaining easy to lift and rinse daily.',
+          'Spacious mandir sizes such as our [4 Inch Shivling with 8 Inch Jaladhari](/products/product-13) require sturdier shelf depth and room for comfortable water drainage.'
+        ]
+      },
+      {
+        heading: '4. Compare Stated Weight Against the Stone Size',
+        body:
+          'River quartzite used in **Narmadeshwar Shivlings from Bakawan** is naturally dense and solid. Checking the stated weight alongside the height is one of the most practical online checks you can do, because lightweight hollow casts or resin replicas usually weigh noticeably less than natural stone of comparable dimensions.\n\nFor reference, a compact 1.5-inch Shivling paired with a 3-inch Jaladhari typically weighs around 300 to 350 grams, a 2-inch set weighs roughly 500 to 550 grams, and a 4-inch Shivling with an 8-inch Jaladhari can weigh around 4 kg depending on base thickness. Because stone density and base carving differ slightly from piece to piece, minor weight differences between two stones of the same nominal inch size are expected.'
+      },
+      {
+        heading: '5. Check Jaladhari Compatibility and Alignment',
+        body:
+          'A Shivling is ordinarily placed upright on a **Jaladhari** (channeled base platform) during daily Abhishek. Before ordering, check whether the product comes as a matched Shivling-and-Jaladhari set, a single stone without base, or a one-piece carved **Akhand Shivling** such as our [4 Inch Akhand Shivling](/products/product-6).\n\nFor separate pieces, a practical visual rule is checking whether the Jaladhari is roughly double the height of the Shivling—such as a 2-inch Shivling sitting neatly inside a 4-inch Jaladhari—so water flows cleanly toward the spout without splashing off the edge.'
+      },
+      {
+        heading: '6. Read Product Details Carefully for Specificity',
+        body:
+          'Complete, consistent product details reflect careful cataloguing. Look for clear specifications covering height, Jaladhari inclusion, weight in grams or kilograms, stone pattern description, packaging method, and stock status. Listings that omit basic measurements or rely only on generic promises make it harder to verify what will arrive at your doorstep.\n\nAt **Authentic Narmadeshwar**, every listed piece on our [Products Collection](/products) includes its exact piece number, stated dimensions, weight, packaging notes (cushioned wooden boxes for transit safety), and natural stone variation disclosure.'
+      },
+      {
+        heading: '7. Check Seller Transparency and Ask for Actual Photos and Videos',
+        body:
+          'Perhaps the single smartest step when evaluating an **Original Shivling Online** is checking seller transparency. Look for a clear business identity, verifiable local roots near the Narmada River in **Bakawan, Barwaha, Madhya Pradesh**, and reachable phone or WhatsApp contact details rather than an anonymous marketplace storefront.\n\nBefore confirming your order, **ask the seller directly for actual product photos and a short video of the specific stone** that will be packed for you. Viewing a real-time phone video in ordinary light lets you inspect the natural markings, smooth finish, Jaladhari fit, and proportions firsthand so there are no surprises upon delivery.',
+        callout:
+          'Always message the seller to request real photos or a short video of your exact Shivling piece before dispatch—especially since no two natural river stones look identical.'
       }
     ],
     faqs: [
       {
-        question: 'How do I know if the Tilak or Janeyu on my Shivling is natural?',
-        questionHindi: 'शिवलिंग पर बना तिलक या जनेऊ प्राकृतिक है या बनाया हुआ, कैसे समझें?',
-        answer: 'Natural mineral veins penetrate into the stone body with organic gradients. Painted marks sit on top of the surface, appear unnaturally sharp, and will smudge or scratch off with alcohol or hot water.',
-        answerHindi: 'प्राकृतिक तिलक या जनेऊ पत्थर के अंदर समाहित खनिज नसें होती हैं जो कभी नहीं मिटतीं। यदि वह केवल ऊपर से पेंट किया गया होगा तो गर्म पानी या घिसने से उतर जाएगा।'
+        question: 'Does one visual feature alone prove a Narmadeshwar Shivling is original?',
+        questionHindi: 'क्या केवल एक लक्षण देखकर असली नर्मदेश्वर शिवलिंग की पुष्टि हो सकती है?',
+        answer:
+          'No. No single visual feature—such as colour shade, a line pattern, or surface polish—proves authenticity on its own. Buyers should check real photos, organic mineral variation, stated dimensions, stone weight, Jaladhari fit, and seller transparency together.',
+        answerHindi:
+          'नहीं। केवल रंग, किसी एक रेखा या चमक को देखकर प्रामाणिकता तय नहीं की जा सकती। वास्तविक फोटो, प्राकृतिक विविधता, सटीक माप, वजन, जलधारी और विक्रेता की पारदर्शिता को एक साथ देखना आवश्यक है।'
       },
       {
-        question: 'Can a genuine Narmadeshwar Shivling have small natural pits?',
-        questionHindi: 'क्या असली नर्मदेश्वर शिवलिंग में छोटे प्राकृतिक गड्ढे हो सकते हैं?',
-        answer: 'Yes. Since river pebbles tumble naturally over rocks, slight natural micro-textures or minor surface pores are normal signatures of genuine river stones.',
-        answerHindi: 'हां, नदी के प्राकृतिक प्रवाह में पत्थरों के आपस में टकराने से कई बार सूक्ष्म प्राकृतिक बनावट या छोटे निशान आ जाते हैं, जो इसके असली होने का प्रमाण हैं।'
+        question: 'Why should I ask the seller for actual photos and videos before buying?',
+        questionHindi: 'खरीदने से पहले विक्रेता से वास्तविक फोटो और वीडियो क्यों मांगने चाहिए?',
+        answer:
+          'Because every Natural Narmada Shivling has unique shape, colour tones, and mineral markings, seeing actual photos or a brief video of the exact piece confirms how it looks under natural light and how it sits on its Jaladhari before packing.',
+        answerHindi:
+          'चूंकि हर प्राकृतिक नर्मदा पाषाण का आकार, रंग और बनावट अद्वितीय होती है, इसलिए पैकिंग से पहले वास्तविक फोटो और वीडियो देखने से आपको अपने वास्तविक शिवलिंग की स्पष्ट पुष्टि मिल जाती है।'
       },
       {
-        question: 'Do authentic Narmada Shivlings come with laboratory certificates?',
-        questionHindi: 'क्या नर्मदेश्वर शिवलिंग के लिए कोई सरकारी लैब सर्टिफिकेट होता है?',
-        answer: 'No standard government gemological laboratory issues authenticity certificates specifically for river pebbles. The best safeguard is direct procurement from established artisan workshops in Bakawan, Madhya Pradesh.',
-        answerHindi: 'नदी के पत्थरों के लिए कोई मानक सरकारी लैब प्रमाण पत्र नहीं होता। सबसे सुरक्षित तरीका बकावां (मध्य प्रदेश) के प्रामाणिक कारीगरों से सीधे संपर्क करना है।'
+        question: 'Are there official laboratory certificates for Narmadeshwar Shivlings?',
+        questionHindi: 'क्या नर्मदेश्वर शिवलिंग के लिए कोई मानक लैब सर्टिफिकेट होता है?',
+        answer:
+          'There is no standard government or gemological laboratory certificate specifically issued to verify natural river-stone Shivlings. Transparent origin from Bakawan, clear product details, and live video previews before dispatch are much more reliable than paper claims.',
+        answerHindi:
+          'नदी के प्राकृतिक पाषाण शिवलिंगों के लिए कोई मानक सरकारी या लैब प्रमाणपत्र नहीं होता। कागज़ी दावों के बजाय बकावां की पारदर्शी उत्पत्ति, स्पष्ट विवरण और लाइव वीडियो अधिक भरोसेमंद होते हैं।'
+      },
+      {
+        question: 'Is slight colour difference or asymmetry normal in a Real Narmada Stone Shivling?',
+        questionHindi: 'क्या असली नर्मदा पाषाण शिवलिंग में हल्का रंग अंतर या असमानता सामान्य है?',
+        answer:
+          'Yes. Since the stones are shaped naturally by river currents over time, natural colour gradients, slight surface grain differences, and subtle asymmetry in markings are expected signs of natural stone.',
+        answerHindi:
+          'हां। नदी की धारा से प्राकृतिक रूप से बनने के कारण रंगों में हल्का उतार-चढ़ाव, खनिज रेखाओं की विविधता और सूक्ष्म प्राकृतिक बनावट बिल्कुल सामान्य है।'
+      },
+      {
+        question: 'How can I request live photos or guidance from Authentic Narmadeshwar?',
+        questionHindi: 'Authentic Narmadeshwar से लाइव फोटो या मार्गदर्शन कैसे प्राप्त करें?',
+        answer:
+          'You can browse our product pages to note your preferred piece number and contact Keshrilal Patel directly on WhatsApp (+91 9301531448) to request live photos, short videos, size guidance, or shipping details for your location.',
+        answerHindi:
+          'आप हमारे उत्पाद पृष्ठ से अपनी पसंद का शिवलिंग चुनकर केसरीलाल पटेल से सीधे व्हाट्सएप (+91 9301531448) पर वास्तविक फोटो, वीडियो और आकार मार्गदर्शन प्राप्त कर सकते हैं।'
       }
     ],
-    conclusion: 'Verifying an authentic Narmadeshwar Shivling relies on understanding its physical weight, cool stone temperature, and organic mineral veins. Sourcing directly from Bakawan ensures lifelong sacred devotion.',
-    conclusionHindi: 'असली नर्मदेश्वर शिवलिंग की पहचान उसके प्राकृतिक वजन, शीतलता और कुदरती रंगों से होती है। बकावां से सीधे प्राप्त शिवलिंग आपके घर के मंदिर को वास्तविक आध्यात्मिक आभा प्रदान करता है।',
+    conclusion:
+      'Understanding **How to Identify Original Narmadeshwar Shivling** stones online becomes straightforward once you know what to check: clear natural-light photos, realistic stone variations, accurate dimensions and weight, balanced Jaladhari fit, complete specifications, and transparent origin from Bakawan. Pairing this checklist with our overview of [What Is an Original Narmadeshwar Shivling?](/blog/what-is-narmadeshwar-shivling) helps you choose with confidence.\n\nIf you would like to compare real pieces in different sizes, browse our [Authentic Narmadeshwar Collection](/products) or message **Keshrilal Patel** directly on WhatsApp at **+91 9301531448** for actual stone photos and videos before ordering.',
+    conclusionHindi:
+      'वास्तविक फोटो, प्राकृतिक बनावट, माप, ठोस वजन, जलधारी अनुपात और बकावां के पारदर्शी विक्रेता विवरण देखकर आप विश्वासपूर्वक सही नर्मदेश्वर शिवलिंग चुन सकते हैं। अधिक जानकारी या लाइव वीडियो के लिए +91 9301531448 पर व्हाट्सएप करें।',
     productCta: {
-      text: 'Browse 100% Genuine Hand-Finished Narmada River Shivlings',
-      textHindi: 'शत-प्रतिशत असली नर्मदेश्वर शिवलिंग देखें',
+      text: 'Inspect Real Natural Narmadeshwar Shivlings with Clear Specs',
+      textHindi: 'स्पष्ट विवरण के साथ प्राकृतिक नर्मदेश्वर शिवलिंग देखें',
       link: '/products',
-      description: 'Inspected for genuine mineral density and natural patterns by Bakawan artisans.',
-      badge: 'Natural Narmada Stone'
+      description:
+        'Explore individually photographed pieces from Bakawan, MP—complete with dimensions, measured weights, and WhatsApp video previews on request.',
+      badge: 'Bakawan, Madhya Pradesh'
     },
     relatedBlogSlugs: [
       'what-is-narmadeshwar-shivling',
-      'narmada-river-shivling-bakawan-history',
-      'buy-narmadeshwar-shivling-online-buying-guide',
-      'narmadeshwar-shivling-price-and-varieties'
+      'narmadeshwar-shivling-size-for-home',
+      'shivling-with-jaladhari-importance-placement',
+      'buy-narmadeshwar-shivling-online-buying-guide'
     ],
-    relatedProductIds: ['product-2', 'product-6', 'product-11'],
+    relatedProductIds: ['product-1', 'product-2', 'product-3', 'product-13'],
     keywords: [
-      'How to identify original Narmadeshwar Shivling',
-      'Asli Narmadeshwar Shivling ki pehchan',
-      'असली नर्मदेश्वर शिवलिंग की पहचान',
-      'Narmada stone authenticity test',
-      'Real vs fake Shivling'
+      'How to Identify Original Narmadeshwar Shivling',
+      'Original Narmadeshwar Shivling',
+      'Natural Narmada Shivling',
+      'Real Narmada Stone Shivling',
+      'Narmadeshwar Shivling from Bakawan',
+      'Original Shivling Online'
     ]
   },
 

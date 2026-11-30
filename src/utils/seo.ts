@@ -408,7 +408,7 @@ export function updatePageSEO({
   if (articleData) {
     const articleSchema = {
       '@context': 'https://schema.org',
-      '@type': 'BlogPosting',
+      '@type': ['Article', 'BlogPosting'],
       mainEntityOfPage: {
         '@type': 'WebPage',
         '@id': canonicalUrl

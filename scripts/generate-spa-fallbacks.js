@@ -938,7 +938,7 @@ for (const post of BLOG_POSTS) {
 
   const articleSchema = {
     '@context': 'https://schema.org',
-    '@type': 'BlogPosting',
+    '@type': ['Article', 'BlogPosting'],
     mainEntityOfPage: { '@type': 'WebPage', '@id': canonicalUrl },
     headline: post.title,
     description: post.metaDescription,
