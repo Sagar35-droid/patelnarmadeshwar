@@ -1,6 +1,7 @@
 import React from 'react';
 import { BUSINESS_CONFIG } from '../../config/businessConfig';
 import { useRouter } from '../../context/RouterContext';
+import { getCanonicalUrl } from '../../config/seoConfig';
 import { getGeneralWhatsAppLink, trackWhatsAppConversion } from '../../utils/whatsapp';
 import { ShieldCheck, MapPin, Phone, MessageCircle, Sparkles } from 'lucide-react';
 
@@ -133,7 +134,7 @@ export const AuthorTrustCard: React.FC<AuthorTrustCardProps> = ({
             <span>Ask Us Directly</span>
           </a>
           <a
-            href="/about"
+            href={getCanonicalUrl('/about')}
             onClick={(e) => {
               e.preventDefault();
               navigate('/about');

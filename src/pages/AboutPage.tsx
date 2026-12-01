@@ -3,11 +3,12 @@ import { updatePageSEO } from '../utils/seo';
 import { HINDI_ABOUT_CONTENT } from '../data/hindiAboutContent';
 import { useRouter } from '../context/RouterContext';
 import { getGeneralWhatsAppLink, trackWhatsAppConversion } from '../utils/whatsapp';
-import { BookOpen, Sparkles, CheckCircle2, MessageCircle, MapPin, Landmark, Compass, Video, UserCheck, Phone } from 'lucide-react';
+import { BookOpen, Sparkles, CheckCircle2, MessageCircle, MapPin, Landmark, Compass, Video, UserCheck, Phone, ArrowRight } from 'lucide-react';
 import { CustomerReviewsSection } from '../components/common/CustomerReviewsSection';
 import { Breadcrumbs } from '../components/common/Breadcrumbs';
 import { AuthorTrustCard } from '../components/common/AuthorTrustCard';
 import { BUSINESS_CONFIG } from '../config/businessConfig';
+import { getCanonicalUrl } from '../config/seoConfig';
 import bakawanRiverImg from '../assets/images/bakawan_narmada_river_1786401278415.jpg';
 import omkareshwarImg from '../assets/images/omkareshwar_temple_1786396620992.jpg';
 
@@ -170,7 +171,7 @@ export const AboutPage: React.FC = () => {
               <span>Call +91 9301531448</span>
             </a>
             <a
-              href="/blog/what-is-narmadeshwar-shivling"
+              href={getCanonicalUrl('/blog/what-is-narmadeshwar-shivling')}
               onClick={(e) => {
                 e.preventDefault();
                 navigate('/blog/what-is-narmadeshwar-shivling');
@@ -178,7 +179,7 @@ export const AboutPage: React.FC = () => {
               className="px-5 py-2.5 rounded-full bg-[#F3EFE9] hover:bg-[#EDE4D5] text-[#8B6508] border border-[#C5A059]/40 font-bold text-xs shadow-xs transition-all inline-flex items-center gap-2"
             >
               <BookOpen className="w-3.5 h-3.5" />
-              <span>Read Complete Shivling Guide</span>
+              <span>Original Narmadeshwar Shivling Guide</span>
             </a>
           </div>
         </div>
@@ -508,6 +509,74 @@ export const AboutPage: React.FC = () => {
           </div>
 
         </div>
+
+        {/* Related Articles */}
+        <section className="bg-white p-6 sm:p-8 rounded-2xl border border-[#C5A059]/30 shadow-sm space-y-5">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#C5A059]/20 pb-3">
+            <h2 className="text-xl sm:text-2xl font-serif font-bold text-[#1A1A1A] flex items-center gap-2">
+              <BookOpen className="w-5 h-5 text-[#C5A059]" />
+              <span>Related Articles</span>
+            </h2>
+            <a
+              href={getCanonicalUrl('/blog')}
+              onClick={(e) => {
+                e.preventDefault();
+                navigate('/blog');
+              }}
+              className="text-xs font-bold text-[#8B6508] hover:underline inline-flex items-center gap-1"
+            >
+              <span>All Guides</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </a>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <a
+              href={getCanonicalUrl('/blog/what-is-narmadeshwar-shivling')}
+              onClick={(e) => {
+                e.preventDefault();
+                navigate('/blog/what-is-narmadeshwar-shivling');
+              }}
+              className="p-4 rounded-xl bg-[#FCFAF7] border border-[#C5A059]/25 hover:border-[#C5A059] transition-all block group"
+            >
+              <h3 className="text-sm font-serif font-bold text-[#1A1A1A] group-hover:text-[#8B6508] mb-1">
+                What Is an Original Narmadeshwar Shivling? →
+              </h3>
+              <p className="text-xs text-stone-600 leading-relaxed">
+                Complete guide to Natural Narmada Shivling formation, sizing, Jaladhari pairing, and care.
+              </p>
+            </a>
+            <a
+              href={getCanonicalUrl('/blog/narmada-river-shivling-bakawan-history')}
+              onClick={(e) => {
+                e.preventDefault();
+                navigate('/blog/narmada-river-shivling-bakawan-history');
+              }}
+              className="p-4 rounded-xl bg-[#FCFAF7] border border-[#C5A059]/25 hover:border-[#C5A059] transition-all block group"
+            >
+              <h3 className="text-sm font-serif font-bold text-[#1A1A1A] group-hover:text-[#8B6508] mb-1">
+                Narmadeshwar Shivling from Bakawan Heritage →
+              </h3>
+              <p className="text-xs text-stone-600 leading-relaxed">
+                Explore Bakawan village craftsmanship along the Narmada River near Omkareshwar.
+              </p>
+            </a>
+            <a
+              href={getCanonicalUrl('/blog/how-to-identify-original-narmadeshwar-shivling')}
+              onClick={(e) => {
+                e.preventDefault();
+                navigate('/blog/how-to-identify-original-narmadeshwar-shivling');
+              }}
+              className="p-4 rounded-xl bg-[#FCFAF7] border border-[#C5A059]/25 hover:border-[#C5A059] transition-all block group"
+            >
+              <h3 className="text-sm font-serif font-bold text-[#1A1A1A] group-hover:text-[#8B6508] mb-1">
+                How to Identify an Original Narmadeshwar Shivling →
+              </h3>
+              <p className="text-xs text-stone-600 leading-relaxed">
+                7 practical buyer checks covering photos, dimensions, weight, and Authentic Narmadeshwar transparency.
+              </p>
+            </a>
+          </div>
+        </section>
 
         <div className="pt-6">
           <AuthorTrustCard />

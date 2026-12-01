@@ -37,6 +37,7 @@ async function loadModule(relPath) {
 const { PRODUCTS } = await loadModule('src/data/products.ts');
 const { BLOG_POSTS } = await loadModule('src/data/blogData.ts');
 const { getPricingDetails } = await loadModule('src/utils/pricing.ts');
+const { PRODUCT_SIZE_DEFINITIONS, parseProductDimensions } = await loadModule('src/utils/productCategories.ts');
 const { BUSINESS_CONFIG } = await loadModule('src/config/businessConfig.ts');
 const { SITE_URL, DEFAULT_SEO } = await loadModule('src/config/seoConfig.ts');
 
@@ -55,6 +56,26 @@ function escapeHtml(str) {
     .replace(/>/g, '&gt;');
 }
 
+function canonicalHref(pathOrUrl) {
+  const raw = String(pathOrUrl || '/').trim();
+  if (!raw || raw.startsWith('#')) return raw || `${SITE_URL}/`;
+  if (raw.startsWith('http://') || raw.startsWith('https://')) {
+    try {
+      const parsed = new URL(raw);
+      if (parsed.hostname === 'authenticnarmadeshwar.com' || parsed.hostname === 'www.authenticnarmadeshwar.com') {
+        const clean = parsed.pathname === '/' ? '/' : parsed.pathname.replace(/\/+$/, '');
+        return `${SITE_URL}${clean}${parsed.search}${parsed.hash}`;
+      }
+    } catch {
+      // fall through
+    }
+    return raw;
+  }
+  const withSlash = raw.startsWith('/') ? raw : `/${raw}`;
+  const clean = withSlash === '/' ? '/' : withSlash.replace(/\/+$/, '');
+  return `${SITE_URL}${clean}`;
+}
+
 function formatMarkdownInlineHtml(str) {
   const raw = String(str || '');
   const tokenRegex = /(\[[^\]]+\]\([^)]+\)|\*\*[^*]+\*\*|\*[^*]+\*)/g;
@@ -70,7 +91,12 @@ function formatMarkdownInlineHtml(str) {
     if (tok.startsWith('[')) {
       const m = tok.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
       if (m) {
-        out += `<a href="${escapeAttr(m[2])}">${escapeHtml(m[1])}</a>`;
+        const rawTarget = m[2];
+        const resolvedHref =
+          rawTarget.startsWith('/') || rawTarget.includes('authenticnarmadeshwar.com')
+            ? canonicalHref(rawTarget)
+            : rawTarget;
+        out += `<a href="${escapeAttr(resolvedHref)}">${escapeHtml(m[1])}</a>`;
       } else {
         out += escapeHtml(tok);
       }
@@ -195,13 +221,32 @@ const websiteSchema = {
   inLanguage: ['en-IN', 'hi-IN'],
 };
 
-function wrapRootFallbackHtml(innerHtml, isRawSection = false, canonicalPath = '/', isDarkBlog = false) {
+function wrapRootFallbackHtml(innerHtml, isRawSection = false, canonicalPath = '/', isDarkBlog = false, breadcrumbs = []) {
   const waHref = `https://wa.me/${escapeAttr(BUSINESS_CONFIG.whatsappNumber)}?text=${encodeURIComponent(
     'Namaste, mujhe Authentic Narmadeshwar Shivling order karna hai.'
   )}`;
+  const breadcrumbsHtml =
+    breadcrumbs && breadcrumbs.length > 0
+      ? `<nav aria-label="Breadcrumb" style="max-width:1280px;margin:0 auto;padding:10px 24px 0;font-size:12px;color:${
+          isDarkBlog ? '#A8A29E' : '#57534E'
+        }">${breadcrumbs
+          .map((b, idx) => {
+            const isLast = idx === breadcrumbs.length - 1;
+            const sep = idx > 0 ? ' <span aria-hidden="true">›</span> ' : '';
+            if (isLast) {
+              return `${sep}<span aria-current="page" style="font-weight:700;color:${
+                isDarkBlog ? '#F5F2EB' : '#1A1A1A'
+              }">${escapeHtml(b.name)}</span>`;
+            }
+            return `${sep}<a href="${escapeAttr(canonicalHref(b.url))}" style="color:${
+              isDarkBlog ? '#C5A059' : '#8B6508'
+            };text-decoration:none">${escapeHtml(b.name)}</a>`;
+          })
+          .join('')}</nav>`
+      : '';
   const wrappedMain = isRawSection
-    ? innerHtml
-    : `<div class="an-page-wrap"><div class="an-page-card">${innerHtml}</div></div>`;
+    ? `${breadcrumbsHtml}${innerHtml}`
+    : `${breadcrumbsHtml}<div class="an-page-wrap"><div class="an-page-card">${innerHtml}</div></div>`;
 
   const navItems = [
     { label: 'Home', href: '/' },
@@ -217,7 +262,7 @@ function wrapRootFallbackHtml(innerHtml, isRawSection = false, canonicalPath = '
         item.href === '/'
           ? canonicalPath === '/'
           : canonicalPath === item.href || canonicalPath.startsWith(`${item.href}/`) || (item.href === '/blog' && canonicalPath.startsWith('/hi/blog'));
-      return `<a href="${item.href}"${isActive ? ' class="an-active"' : ''}>${item.label}</a>`;
+      return `<a href="${escapeAttr(canonicalHref(item.href))}"${isActive ? ' class="an-active"' : ''}>${item.label}</a>`;
     })
     .join('');
 
@@ -227,15 +272,15 @@ function wrapRootFallbackHtml(innerHtml, isRawSection = false, canonicalPath = '
     BUSINESS_CONFIG.announcementText
   )}</span><div class="an-bar-right"><span>Bakawan, MP</span><span>${escapeHtml(
     BUSINESS_CONFIG.phoneDisplay
-  )}</span></div></div></div><div class="an-nav-wrap"><a href="/" class="an-brand" aria-label="${escapeAttr(
+  )}</span></div></div></div><div class="an-nav-wrap"><a href="${escapeAttr(canonicalHref('/'))}" class="an-brand" aria-label="${escapeAttr(
     BUSINESS_CONFIG.name
   )}"><span class="an-logo-box"><img src="/assets/aistudio/Authentic_Narmadeshwar_Shivling_Emblem_db3ef52f.png" alt="Authentic Narmadeshwar Natural Narmada Shivling Logo" width="84" height="56" class="an-logo-img" /></span><span class="an-brand-name" style="display:none">${escapeHtml(
     BUSINESS_CONFIG.name
-  )}</span></a><nav class="an-links" aria-label="Primary">${navLinksHtml}</nav><div class="an-actions"><a href="/cart" class="an-btn-cart">Cart</a><a href="${escapeAttr(
+  )}</span></a><nav class="an-links" aria-label="Primary">${navLinksHtml}</nav><div class="an-actions"><a href="${escapeAttr(canonicalHref('/cart'))}" class="an-btn-cart">Cart</a><a href="${escapeAttr(
     waHref
   )}" class="an-btn-wa">WhatsApp Order</a></div></div></header><main class="an-main${
     isDarkBlog ? ' an-blog-main' : ''
-  }">${wrappedMain}</main><footer class="an-footer"><div class="an-footer-in"><p><a href="/" style="display:inline-block;background:#000;border:1px solid rgba(197,160,89,.45);border-radius:10px;padding:6px;margin-bottom:8px"><img src="/assets/aistudio/Authentic_Narmadeshwar_Shivling_Emblem_db3ef52f.png" alt="Authentic Narmadeshwar Natural Narmada Shivling Logo" width="168" height="112" style="width:168px;height:auto;display:block;object-fit:contain" /></a></p><p><strong>${escapeHtml(
+  }">${wrappedMain}</main><footer class="an-footer"><div class="an-footer-in"><p><a href="${escapeAttr(canonicalHref('/'))}" style="display:inline-block;background:#000;border:1px solid rgba(197,160,89,.45);border-radius:10px;padding:6px;margin-bottom:8px"><img src="/assets/aistudio/Authentic_Narmadeshwar_Shivling_Emblem_db3ef52f.png" alt="Authentic Narmadeshwar Natural Narmada Shivling Logo" width="168" height="112" style="width:168px;height:auto;display:block;object-fit:contain" /></a></p><p><strong>${escapeHtml(
     DEFAULT_SEO.siteName
   )}</strong> — Owner: ${escapeHtml(
     BUSINESS_CONFIG.ownerName
@@ -243,7 +288,7 @@ function wrapRootFallbackHtml(innerHtml, isRawSection = false, canonicalPath = '
     BUSINESS_CONFIG.phoneNumber
   )}">${escapeHtml(BUSINESS_CONFIG.phoneDisplay)}</a> | <a href="https://wa.me/${escapeAttr(
     BUSINESS_CONFIG.whatsappNumber
-  )}">WhatsApp</a></p><p><a href="/about">About Bakawan</a> • <a href="/products">Products Collection</a> • <a href="/customer-reviews">Customer Reviews</a> • <a href="/blog">Sacred Guides</a> • <a href="/hi/blog">हिंदी गाइड</a> • <a href="/faq">FAQ</a> • <a href="/shipping-policy">Shipping Policy</a> • <a href="/return-policy">Return Policy</a> • <a href="/privacy-policy">Privacy Policy</a></p></div></footer></div></div>`;
+  )}">WhatsApp</a></p><p><a href="${escapeAttr(canonicalHref('/about'))}">About Bakawan</a> • <a href="${escapeAttr(canonicalHref('/products'))}">Products Collection</a> • <a href="${escapeAttr(canonicalHref('/customer-reviews'))}">Customer Reviews</a> • <a href="${escapeAttr(canonicalHref('/blog'))}">Sacred Guides</a> • <a href="${escapeAttr(canonicalHref('/hi/blog'))}">हिंदी गाइड</a> • <a href="${escapeAttr(canonicalHref('/faq'))}">FAQ</a> • <a href="${escapeAttr(canonicalHref('/shipping-policy'))}">Shipping Policy</a> • <a href="${escapeAttr(canonicalHref('/return-policy'))}">Return Policy</a> • <a href="${escapeAttr(canonicalHref('/privacy-policy'))}">Privacy Policy</a></p></div></footer></div></div>`;
 }
 
 function renderPageHtml({
@@ -392,7 +437,7 @@ function renderPageHtml({
   const fallbackContent = bodyHtml || `<h1>${escapeHtml(title)}</h1><p>${escapeHtml(description)}</p>`;
   html = html.replace(
     '<div id="root"></div>',
-    wrapRootFallbackHtml(fallbackContent, isRawSection, cleanPath, isDarkBlog)
+    wrapRootFallbackHtml(fallbackContent, isRawSection, cleanPath, isDarkBlog, breadcrumbs)
   );
   return html;
 }
@@ -477,39 +522,67 @@ const homeBodyHtml = `
 <section class="an-hero">
   <div class="an-hero-in">
     <div class="an-top-strip">
-      <div class="an-origin-pill"><span class="an-dot"></span><span>Origin: Bakawan, Madhya Pradesh</span></div>
-      <div class="an-owner-line">${escapeHtml(BUSINESS_CONFIG.name)} • Founder: ${escapeHtml(
+      <div class="an-origin-text">Origin: Village Bakawan, Tehsil Barwaha, Madhya Pradesh · Pin 451113</div>
+      <div class="an-owner-line">${escapeHtml(BUSINESS_CONFIG.name)} · Founder: ${escapeHtml(
         BUSINESS_CONFIG.ownerName
-      )} • <a href="tel:${escapeAttr(BUSINESS_CONFIG.phoneNumber)}">${escapeHtml(
+      )} · <a href="tel:${escapeAttr(BUSINESS_CONFIG.phoneNumber)}">${escapeHtml(
   BUSINESS_CONFIG.phoneDisplay
 )}</a></div>
     </div>
-    <div class="an-badge">हर हर महादेव • बकावां मूल प्रामाणिक संग्रह</div>
+    <p class="an-kicker">हर हर महादेव · बकावां मूल प्रामाणिक संग्रह</p>
     <h1 class="an-h1">Original Narmadeshwar Shivling from the Sacred Narmada River</h1>
-    <p class="an-sub">Authentic Natural Narmadeshwar Shivlings, sourced from the sacred Narmada River at Bakawan, Madhya Pradesh.</p>
-    <p class="an-hi">माँ नर्मदा के पावन प्रवाह से प्राप्त प्राकृतिक पाषाण, जिन पर प्राकृतिक जनेऊ एवं तिलक रेखाएं सुशोभित हैं। प्रत्येक शिवलिंग का आकार, वजन एवं स्वरूप अद्वितीय है।</p>
+    <p class="an-sub">Authentic Natural Narmada Stone Shivlings, crafted with hand-fitted Jaladharis by hereditary artisans at Bakawan, Madhya Pradesh.</p>
+    <p class="an-hi">माँ नर्मदा के पावन प्रवाह से प्राप्त प्राकृतिक पाषाण, जिन पर प्राकृतिक जनेऊ एवं तिलक रेखाएं सुशोभित हैं। प्रत्येक शिवलिंग का सटीक आकार, ग्राम में वजन और जलाधारी माप स्पष्ट रूप से अंकित है।</p>
     <div class="an-cta-row">
-      <a href="/products" class="an-btn-dark">Shop Shivlings →</a>
+      <a href="${escapeAttr(canonicalHref('/products'))}" class="an-btn-dark">Shop Shivlings →</a>
       <a href="${escapeAttr(homeWaHref)}" class="an-btn-green">WhatsApp Enquiry</a>
     </div>
     <div class="an-trust-grid">
-      <div class="an-card"><p class="an-card-t">Natural Narmada River Stone</p><p class="an-card-hi">प्राकृतिक नर्मदा नदी पाषाण</p><p class="an-card-d">Naturally formed river stones from the holy Narmada River</p></div>
-      <div class="an-card"><p class="an-card-t">Carefully Selected Products</p><p class="an-card-hi">सावधानीपूर्वक चयनित उत्पाद</p><p class="an-card-d">Individually inspected for natural shape, size and markings</p></div>
-      <div class="an-card"><p class="an-card-t">Secure Wooden Box Packaging</p><p class="an-card-hi">सुरक्षित काष्ठ बॉक्स पैकेजिंग</p><p class="an-card-d">Protective multi-layer cushioning in sturdy wooden boxes</p></div>
-      <div class="an-card"><p class="an-card-t">Delivery Across India and Worldwide</p><p class="an-card-hi">भारत एवं विश्वव्यापी डिलीवरी</p><p class="an-card-d">Reliable doorstep shipping via established express courier partners</p></div>
+      <div class="an-card"><p class="an-card-t">Natural Narmada River Stone</p><p class="an-card-hi">प्राकृतिक नर्मदा नदी पाषाण</p><p class="an-card-d">Naturally formed river stones sourced directly from the sacred Narmada River</p></div>
+      <div class="an-card"><p class="an-card-t">Carefully Selected Products</p><p class="an-card-hi">सावधानीपूर्वक चयनित उत्पाद</p><p class="an-card-d">Individually inspected for natural shape, balanced proportions &amp; markings</p></div>
+      <div class="an-card"><p class="an-card-t">Secure Wooden Box Packaging</p><p class="an-card-hi">सुरक्षित काष्ठ बॉक्स पैकेजिंग</p><p class="an-card-d">Multi-layer protective foam &amp; cloth cushioning inside sturdy wooden crates</p></div>
+      <div class="an-card"><p class="an-card-t">Delivery Across India &amp; Worldwide</p><p class="an-card-hi">भारत एवं विश्वव्यापी डिलीवरी</p><p class="an-card-d">Reliable doorstep delivery across India &amp; supported global destinations</p></div>
     </div>
+  </div>
+</section>
+<section class="an-sec" style="background:#fff">
+  <div class="an-sec-in">
+    <h2 class="an-h2">Shop Natural Narmadeshwar Shivling by Category &amp; Size</h2>
+    <ul class="an-prod-list">${PRODUCT_SIZE_DEFINITIONS.map(
+      (sz) =>
+        `<li class="an-prod-item"><a href="${escapeAttr(canonicalHref(`/products?size=${sz.id}`))}">${escapeHtml(sz.name)} (${escapeHtml(sz.sizeRangeLabel)})</a><span>${escapeHtml(sz.description)}</span></li>`
+    ).join('')}</ul>
   </div>
 </section>
 <section class="an-sec">
   <div class="an-sec-in">
     <h2 class="an-h2">Featured Natural Narmadeshwar Shivling Collection</h2>
+    <p style="margin-bottom:16px;color:#57534E;font-size:14px">Learn how every <a href="${escapeAttr(canonicalHref('/blog/what-is-narmadeshwar-shivling'))}" style="color:#8B6508;font-weight:700">Natural Narmada Shivling</a> is formed in the river currents of Bakawan before selecting your altar piece.</p>
     <ul class="an-prod-list">${PRODUCTS.slice(0, 20)
       .map((p) => {
         const pr = getPricingDetails(p);
-        return `<li class="an-prod-item"><a href="/products/${escapeAttr(p.id)}">${escapeHtml(p.name)}</a><span>${escapeHtml(p.size)} • ${escapeHtml(p.weight)}</span><br/><strong>₹${pr.sellingPrice}</strong></li>`;
+        return `<li class="an-prod-item"><a href="${escapeAttr(canonicalHref(`/products/${p.id}`))}">${escapeHtml(p.name)}</a><span>${escapeHtml(p.size)} · ${escapeHtml(p.weight)}</span><br/><strong>₹${pr.sellingPrice}</strong></li>`;
       })
       .join('')}</ul>
-    <p style="margin-top:20px"><a href="/products" class="an-btn-dark" style="max-width:340px">Explore all ${PRODUCTS.length} Narmadeshwar Shivlings</a></p>
+    <p style="margin-top:20px"><a href="${escapeAttr(canonicalHref('/products'))}" class="an-btn-dark" style="max-width:340px">Explore all ${PRODUCTS.length} Narmadeshwar Shivlings</a></p>
+  </div>
+</section>
+<section class="an-sec" style="background:#fff">
+  <div class="an-sec-in">
+    <h2 class="an-h2">Bakawan Workshop, Wooden Crate Packaging &amp; Founder Keshrilal Patel</h2>
+    <p style="color:#44403C;font-size:14px;line-height:1.7">Founded by <strong>${escapeHtml(BUSINESS_CONFIG.ownerName)}</strong> in Village Bakawan, Tehsil Barwaha, District Khargone (Madhya Pradesh 451113), our workshop inspects every stone, pairs matching stone or brass Jaladharis, and ships parcels in cushioned wooden boxes. Connect on WhatsApp (${escapeHtml(BUSINESS_CONFIG.phoneDisplay)}) for live stone video previews and personalized order consultation.</p>
+  </div>
+</section>
+<section class="an-sec" style="background:#faf6ee">
+  <div class="an-sec-in">
+    <h2 class="an-h2">Related Articles &amp; Sacred Knowledge</h2>
+    <p style="margin-bottom:14px;color:#57534E;font-size:14px">Published by <a href="${escapeAttr(canonicalHref('/'))}" style="color:#8B6508;font-weight:700">Authentic Narmadeshwar</a> in Bakawan, Madhya Pradesh.</p>
+    <ul>
+      <li><a href="${escapeAttr(canonicalHref('/blog/what-is-narmadeshwar-shivling'))}" style="color:#8B6508;font-weight:700">Original Narmadeshwar Shivling: Complete Guide to Natural Narmada Stone</a></li>
+      <li><a href="${escapeAttr(canonicalHref('/blog/how-to-identify-original-narmadeshwar-shivling'))}" style="color:#8B6508;font-weight:700">How to Identify an Original Narmadeshwar Shivling? 7 Important Things to Check</a></li>
+      <li><a href="${escapeAttr(canonicalHref('/blog/narmadeshwar-shivling-puja-vidhi-at-home'))}" style="color:#8B6508;font-weight:700">Narmadeshwar Shivling Puja Vidhi at Home</a></li>
+      <li><a href="${escapeAttr(canonicalHref('/blog'))}" style="color:#8B6508;font-weight:700">All Sacred Guides &amp; Articles</a></li>
+    </ul>
   </div>
 </section>
 <section class="an-sec" style="background:#fff">
@@ -525,6 +598,7 @@ const homeHtml = renderPageHtml({
   title: DEFAULT_SEO.defaultTitle,
   description: DEFAULT_SEO.defaultDescription,
   canonicalPath: '/',
+  ogImage: '/images/showcase/hero-shivling.jpg',
   bodyHtml: homeBodyHtml,
   isRawSection: true,
   extraSchemas: [
@@ -547,7 +621,7 @@ const staticPages = [
       { name: 'Home', url: '/' },
       { name: 'About Narmadeshwar Shivling', url: '/about' },
     ],
-    bodyHtml: `<h1>About Authentic Narmadeshwar — Bakawan, Madhya Pradesh</h1><section><h2>Owner &amp; Founder: ${escapeHtml(BUSINESS_CONFIG.ownerName)}</h2><p>${escapeHtml(DEFAULT_SEO.siteName)} is founded and led by ${escapeHtml(BUSINESS_CONFIG.ownerName)} in Bakawan, Madhya Pradesh, India. Rooted along the sacred Narmada River, we source and offer authentic Natural Narmadeshwar Shivlings with transparent weights, dimensions, and devotee support. Contact: <a href="tel:${escapeAttr(BUSINESS_CONFIG.phoneNumber)}">${escapeHtml(BUSINESS_CONFIG.phoneDisplay)}</a> | <a href="https://wa.me/${escapeAttr(BUSINESS_CONFIG.whatsappNumber)}">WhatsApp</a>.</p></section>`,
+    bodyHtml: `<h1>About Authentic Narmadeshwar — Bakawan, Madhya Pradesh</h1><section><h2>Owner &amp; Founder: ${escapeHtml(BUSINESS_CONFIG.ownerName)}</h2><p>${escapeHtml(DEFAULT_SEO.siteName)} is founded and led by ${escapeHtml(BUSINESS_CONFIG.ownerName)} in Bakawan, Madhya Pradesh, India. Rooted along the sacred Narmada River, we source and offer authentic Natural Narmadeshwar Shivlings with transparent weights, dimensions, and devotee support. Contact: <a href="tel:${escapeAttr(BUSINESS_CONFIG.phoneNumber)}">${escapeHtml(BUSINESS_CONFIG.phoneDisplay)}</a> | <a href="https://wa.me/${escapeAttr(BUSINESS_CONFIG.whatsappNumber)}">WhatsApp</a>.</p></section><section><h2>Related Articles</h2><ul><li><a href="${escapeAttr(canonicalHref('/blog/what-is-narmadeshwar-shivling'))}">Original Narmadeshwar Shivling: Complete Guide to Natural Narmada Stone</a></li><li><a href="${escapeAttr(canonicalHref('/blog/narmada-river-shivling-bakawan-history'))}">Narmadeshwar Shivling from Bakawan Heritage &amp; History</a></li><li><a href="${escapeAttr(canonicalHref('/products'))}">Browse All ${PRODUCTS.length} Natural Narmadeshwar Shivlings</a></li></ul></section>`,
   },
   {
     route: 'products',
@@ -579,8 +653,8 @@ const staticPages = [
     ],
     bodyHtml: `<h1>Narmadeshwar Shivling Collection (${PRODUCTS.length} Natural Pieces)</h1><p>Direct from the Narmada River, Bakawan, Barwaha, Madhya Pradesh. Worldwide delivery.</p><ul>${PRODUCTS.map((p) => {
       const pr = getPricingDetails(p);
-      return `<li><a href="/products/${escapeAttr(p.id)}">${escapeHtml(p.name)}</a> — ${escapeHtml(p.size)} — ${escapeHtml(p.weight)} — ₹${pr.sellingPrice}</li>`;
-    }).join('')}</ul>`,
+      return `<li><a href="${escapeAttr(canonicalHref(`/products/${p.id}`))}">${escapeHtml(p.name)}</a> — ${escapeHtml(p.size)} — ${escapeHtml(p.weight)} — ₹${pr.sellingPrice}</li>`;
+    }).join('')}</ul><h2>Related Articles</h2><ul><li><a href="${escapeAttr(canonicalHref('/blog/what-is-narmadeshwar-shivling'))}">Original Narmadeshwar Shivling: Complete Guide</a></li><li><a href="${escapeAttr(canonicalHref('/blog/how-to-identify-original-narmadeshwar-shivling'))}">How to Identify an Original Narmadeshwar Shivling</a></li><li><a href="${escapeAttr(canonicalHref('/blog/narmadeshwar-shivling-size-for-home'))}">Narmadeshwar Shivling Size Guide for Home</a></li></ul>`,
   },
   {
     route: 'product',
@@ -627,9 +701,9 @@ const staticPages = [
       },
     ],
     bodyHtml: `<section class="an-blog-hero"><p style="color:#C5A059;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.15em">Authentic Bakawan Heritage</p><h1>Sacred Narmadeshwar Shivling Guides &amp; Knowledge</h1><p>In-depth guides from Bakawan, Madhya Pradesh covering natural Narmada River stones, authenticity checks, sizing, Jaladhari pairing, and daily care.</p></section><div class="an-blog-wrap-wide"><div class="an-blog-grid">${BLOG_POSTS.map((p) => {
-      const href = p.canonicalUrlPath || `/blog/${p.slug}`;
+      const href = canonicalHref(p.canonicalUrlPath || `/blog/${p.slug}`);
       return `<article class="an-blog-item"><p style="color:#C5A059;font-size:11px;font-weight:700;margin:0">${escapeHtml(p.category)} · ${escapeHtml(p.readingTime)}</p><h2><a href="${escapeAttr(href)}">${escapeHtml(p.title)}</a></h2><p style="color:#D6D1C7;font-size:13px;line-height:1.6">${escapeHtml(p.excerpt)}</p><p style="margin-top:12px"><a href="${escapeAttr(href)}">Read Article →</a></p></article>`;
-    }).join('')}</div><p style="margin-top:28px"><a href="/products" class="an-blog-btn">Explore Natural Narmadeshwar Shivlings</a></p></div>`,
+    }).join('')}</div><p style="margin-top:28px"><a href="${escapeAttr(canonicalHref('/products'))}" class="an-blog-btn">Explore Natural Narmadeshwar Shivlings</a></p></div>`,
   },
   {
     route: 'hi/blog',
@@ -669,7 +743,7 @@ const staticPages = [
       },
     ],
     bodyHtml: `<section class="an-blog-hero"><p style="color:#C5A059;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.15em">बकावां, मध्य प्रदेश</p><h1>नर्मदेश्वर शिवलिंग ज्ञान व धार्मिक मार्गदर्शिका</h1><p>प्राकृतिक नर्मदा पाषाण शिवलिंग की पहचान, दैनिक अभिषेक, आकार चयन और पूजा विधि से जुड़े प्रामाणिक लेख।</p></section><div class="an-blog-wrap-wide"><div class="an-blog-grid">${BLOG_POSTS.map((p) => {
-      const href = p.canonicalUrlPath || `/blog/${p.slug}`;
+      const href = canonicalHref(p.canonicalUrlPath || `/blog/${p.slug}`);
       return `<article class="an-blog-item"><p style="color:#C5A059;font-size:11px;font-weight:700;margin:0">${escapeHtml(p.categoryHindi || p.category)} · ${escapeHtml(p.readingTime)}</p><h2><a href="${escapeAttr(href)}">${escapeHtml(p.titleHindi || p.title)}</a></h2><p style="color:#D6D1C7;font-size:13px;line-height:1.6">${escapeHtml(p.excerptHindi || p.excerpt)}</p><p style="margin-top:12px"><a href="${escapeAttr(href)}">पूरा लेख पढ़ें →</a></p></article>`;
     }).join('')}</div></div>`,
   },
@@ -685,6 +759,9 @@ const staticPages = [
       { name: 'Frequently Asked Questions (FAQ)', url: '/faq' },
     ],
     extraSchemas: [{ id: 'schema-faq', data: homeFaqSchema }],
+    bodyHtml: `<h1>Frequently Asked Questions — Authentic Narmadeshwar Shivling</h1>${HOME_CORE_FAQS.map(
+      (f) => `<section><h2>${escapeHtml(f.question)}</h2><p>${escapeHtml(f.answer)}</p></section>`
+    ).join('')}<h2>Related Articles</h2><ul><li><a href="${escapeAttr(canonicalHref('/blog/what-is-narmadeshwar-shivling'))}">Original Narmadeshwar Shivling: Complete Guide</a></li><li><a href="${escapeAttr(canonicalHref('/blog/how-to-identify-original-narmadeshwar-shivling'))}">How to Identify an Original Narmadeshwar Shivling</a></li><li><a href="${escapeAttr(canonicalHref('/products'))}">Explore Shivling Collection</a></li></ul>`,
   },
   {
     route: 'contact',
@@ -808,7 +885,7 @@ const staticPages = [
       { name: 'Home', url: '/' },
       { name: 'Customer Reviews & Videos', url: '/customer-reviews' },
     ],
-    bodyHtml: `<section class="an-blog-hero"><p style="color:#C5A059;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.15em">Verified Devotee Proof · Bakawan, MP</p><h1>Real Customer Reviews &amp; Videos</h1><p>Verified unboxing videos, temple installation photos, and genuine feedback shared with permission by Authentic Narmadeshwar devotees.</p><p style="margin-top:20px"><a href="/products" class="an-blog-btn">Browse Narmadeshwar Shivlings</a></p></section>`,
+    bodyHtml: `<section class="an-blog-hero"><p style="color:#C5A059;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.15em">Verified Devotee Proof · Bakawan, MP</p><h1>Real Customer Reviews &amp; Videos</h1><p>Verified unboxing videos, temple installation photos, and genuine feedback shared with permission by Authentic Narmadeshwar devotees.</p><p style="margin-top:20px"><a href="${escapeAttr(canonicalHref('/products'))}" class="an-blog-btn">Browse Narmadeshwar Shivlings</a></p></section>`,
   },
   {
     route: 'admin',
@@ -892,6 +969,12 @@ function buildProductHtml(product, isAlias = false) {
     },
   };
 
+  const relatedArticleIntro =
+    productType === 'Natural Narmadeshwar Shivling'
+      ? `<p>Explore how every <a href="${escapeAttr(canonicalHref('/blog/what-is-narmadeshwar-shivling'))}">Original Narmadeshwar Shivling</a> is naturally formed in the Narmada River at Bakawan, or browse the complete catalog at <a href="${escapeAttr(canonicalHref('/'))}">Authentic Narmadeshwar</a>.</p>`
+      : `<p>Learn more about natural Narmada River stone heritage from Bakawan at <a href="${escapeAttr(canonicalHref('/'))}">Authentic Narmadeshwar</a>.</p>`;
+
+  const dims = parseProductDimensions(product);
   const productBodyHtml = `
 <article>
   <h1>${escapeHtml(product.name)} (${escapeHtml(pieceLabel)})</h1>
@@ -900,15 +983,27 @@ function buildProductHtml(product, isAlias = false) {
   <ul>
     <li>Piece ID: ${escapeHtml(pieceLabel)} (${escapeHtml(product.id.toUpperCase())})</li>
     <li>Price: ₹${pricing.sellingPrice}</li>
-    <li>Size: ${escapeHtml(product.size)}</li>
-    <li>Weight: ${escapeHtml(product.weight)}</li>
+    <li>Shivling Size: ${escapeHtml(dims.shivlingDimension)}</li>
+    <li>Jaladhari Dimensions: ${escapeHtml(dims.jaladhariDimension)}</li>
+    <li>Measured Weight: ${escapeHtml(product.weight)}</li>
     <li>Material: Natural Narmada River Stone (${escapeHtml(product.markingType)})</li>
-    <li>Packaging: Cushioned Wooden Box with Protective Wrapping</li>
-    <li>Origin: Narmada River, Bakawan, Barwaha, Madhya Pradesh, India</li>
+    <li>Packaging: Cushioned Wooden Box with Protective Foam &amp; Cloth</li>
+    <li>Origin: Narmada River, Bakawan, Barwaha, Madhya Pradesh (451113), India</li>
     <li>Availability: ${isInStock ? 'In Stock' : 'Out of Stock'}</li>
   </ul>
   <p><strong>Natural Stone Variation Disclosure:</strong> Every Narmadeshwar Shivling is naturally formed in the Narmada River. Each stone has its own unique shape, colour tone, natural markings, and texture — no two natural pieces are identical.</p>
+  ${relatedArticleIntro}
   <p>Order or inquire on WhatsApp with ${escapeHtml(BUSINESS_CONFIG.ownerName)}: <a href="https://wa.me/${escapeAttr(BUSINESS_CONFIG.whatsappNumber)}">${escapeHtml(BUSINESS_CONFIG.phoneDisplay)}</a></p>
+  <section>
+    <h2>Related Articles for Natural Narmadeshwar Shivling</h2>
+    <ul>
+      <li><a href="${escapeAttr(canonicalHref('/blog/what-is-narmadeshwar-shivling'))}">Original Narmadeshwar Shivling: Complete Guide to Natural Narmada Stone</a></li>
+      <li><a href="${escapeAttr(canonicalHref('/blog/how-to-identify-original-narmadeshwar-shivling'))}">How to Identify an Original Narmadeshwar Shivling? 7 Important Things to Check</a></li>
+      <li><a href="${escapeAttr(canonicalHref('/blog/narmadeshwar-shivling-size-for-home'))}">Narmadeshwar Shivling from Bakawan Sizes &amp; Selection Guide</a></li>
+      <li><a href="${escapeAttr(canonicalHref('/blog/narmadeshwar-shivling-puja-vidhi-at-home'))}">Daily Narmadeshwar Shivling Puja Vidhi at Home</a></li>
+      <li><a href="${escapeAttr(canonicalHref('/products'))}">View All ${PRODUCTS.length} Natural Narmadeshwar Shivlings</a></li>
+    </ul>
+  </section>
 </article>`;
 
   return renderPageHtml({
@@ -1078,11 +1173,34 @@ for (const post of BLOG_POSTS) {
       )}</section>`
     : '';
 
+  const matchedProducts = (post.relatedProductIds || [])
+    .map((pid) => PRODUCTS.find((p) => p.id === pid || p.slug === pid))
+    .filter(Boolean);
+
   const relatedProdsHtml =
-    post.relatedProductIds && post.relatedProductIds.length > 0
-      ? `<p style="margin-top:24px"><a href="/products" class="an-blog-btn">Explore Authentic Narmadeshwar Shivlings</a> &nbsp; <a href="https://wa.me/${escapeAttr(
+    matchedProducts.length > 0
+      ? `<section class="an-blog-card"><h2>Related Natural Narmadeshwar Shivlings</h2><ul>${matchedProducts
+          .map((prod) => {
+            const pr = getPricingDetails(prod);
+            return `<li><a href="${escapeAttr(canonicalHref(`/products/${prod.id}`))}">${escapeHtml(prod.name)}</a> — ${escapeHtml(prod.size)} (${escapeHtml(prod.weight)}) — ₹${pr.sellingPrice}</li>`;
+          })
+          .join('')}</ul><p style="margin-top:16px"><a href="${escapeAttr(canonicalHref('/products'))}" class="an-blog-btn">Explore Authentic Narmadeshwar Shivlings</a> &nbsp; <a href="https://wa.me/${escapeAttr(
           BUSINESS_CONFIG.whatsappNumber
-        )}">WhatsApp Enquiry (${escapeHtml(BUSINESS_CONFIG.phoneDisplay)})</a></p>`
+        )}">WhatsApp Enquiry (${escapeHtml(BUSINESS_CONFIG.phoneDisplay)})</a></p></section>`
+      : '';
+
+  const matchedRelatedBlogs = (post.relatedBlogSlugs || [])
+    .map((slugItem) => BLOG_POSTS.find((b) => b.slug === slugItem))
+    .filter(Boolean);
+
+  const relatedBlogsHtml =
+    matchedRelatedBlogs.length > 0
+      ? `<section class="an-blog-card"><h2>Related Articles</h2><ul>${matchedRelatedBlogs
+          .map((rel) => {
+            const relHref = canonicalHref(rel.canonicalUrlPath || `/blog/${rel.slug}`);
+            return `<li><a href="${escapeAttr(relHref)}">${escapeHtml(rel.title)}</a></li>`;
+          })
+          .join('')}</ul><p><a href="${escapeAttr(canonicalHref('/blog'))}">Back to All Sacred Guides</a></p></section>`
       : '';
 
   const blogBodyHtml = `<article class="an-blog-wrap"><p style="color:#C5A059;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.12em">${escapeHtml(
@@ -1093,7 +1211,7 @@ for (const post of BLOG_POSTS) {
     post.featuredImage
   )}" alt="${escapeAttr(
     post.featuredImageAlt
-  )}" style="width:100%;max-height:420px;object-fit:cover;border-radius:14px;border:1px solid rgba(197,160,89,.3)" /></p>${tocHtml}${blogSectionsHtml}${blogFaqHtml}${blogConclusionHtml}${relatedProdsHtml}</article>`;
+  )}" style="width:100%;max-height:420px;object-fit:cover;border-radius:14px;border:1px solid rgba(197,160,89,.3)" /></p>${tocHtml}${blogSectionsHtml}${blogFaqHtml}${blogConclusionHtml}${relatedProdsHtml}${relatedBlogsHtml}</article>`;
 
   const blogHtml = renderPageHtml({
     title: post.seoTitle,

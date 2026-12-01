@@ -4,39 +4,59 @@ import { useRouter } from '../context/RouterContext';
 import { ProductCard } from '../components/common/ProductCard';
 import { Breadcrumbs } from '../components/common/Breadcrumbs';
 import { updatePageSEO } from '../utils/seo';
+import { getCanonicalUrl } from '../config/seoConfig';
 import {
   PRODUCT_CATEGORY_DEFINITIONS,
+  PRODUCT_SIZE_DEFINITIONS,
   ProductTypeCategoryId,
+  ProductSizeBucketId,
   getProductTypeCategory,
+  getProductSizeBucket,
 } from '../utils/productCategories';
-import { Sparkles, Search, X, Info } from 'lucide-react';
+import { Search, X, Info, BookOpen, ArrowRight } from 'lucide-react';
 
-function parseCategoryFromPath(path: string): ProductTypeCategoryId {
+function parseFiltersFromPath(path: string): {
+  category: ProductTypeCategoryId;
+  size: ProductSizeBucketId;
+} {
   const qIndex = path.indexOf('?');
-  if (qIndex === -1) return 'all';
+  if (qIndex === -1) return { category: 'all', size: 'all' };
   const params = new URLSearchParams(path.slice(qIndex));
   const cat = (params.get('category') || '').toLowerCase();
-  if (
+  const sz = (params.get('size') || '').toLowerCase();
+
+  const category: ProductTypeCategoryId =
     cat === 'shivling-jaladhari' ||
     cat === 'akhand-shivling' ||
     cat === 'brass-puja-sets' ||
     cat === 'nandi-murti'
-  ) {
-    return cat;
-  }
-  return 'all';
+      ? cat
+      : 'all';
+
+  const size: ProductSizeBucketId =
+    sz === 'compact-home' || sz === 'family-altar' || sz === 'temple-ashram'
+      ? sz
+      : 'all';
+
+  return { category, size };
 }
 
 export const ProductsPage: React.FC = () => {
   const { products } = useProducts();
-  const { currentPath } = useRouter();
-  const [selectedCategory, setSelectedCategory] = useState<ProductTypeCategoryId>(() =>
-    parseCategoryFromPath(currentPath)
+  const { currentPath, navigate } = useRouter();
+  const initialFilters = parseFiltersFromPath(currentPath);
+  const [selectedCategory, setSelectedCategory] = useState<ProductTypeCategoryId>(
+    initialFilters.category
+  );
+  const [selectedSize, setSelectedSize] = useState<ProductSizeBucketId>(
+    initialFilters.size
   );
   const [searchQuery, setSearchQuery] = useState<string>('');
 
   useEffect(() => {
-    setSelectedCategory(parseCategoryFromPath(currentPath));
+    const parsed = parseFiltersFromPath(currentPath);
+    setSelectedCategory(parsed.category);
+    setSelectedSize(parsed.size);
   }, [currentPath]);
 
   useEffect(() => {
@@ -87,12 +107,23 @@ export const ProductsPage: React.FC = () => {
     return counts;
   }, [products]);
 
+  const sizeCounts = useMemo(() => {
+    const counts: Record<string, number> = { all: products.length };
+    PRODUCT_SIZE_DEFINITIONS.forEach((def) => {
+      counts[def.id] = products.filter((p) => getProductSizeBucket(p) === def.id).length;
+    });
+    return counts;
+  }, [products]);
+
   const filteredProducts = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     return products.filter((product) => {
       const matchesCat =
         selectedCategory === 'all' || getProductTypeCategory(product) === selectedCategory;
       if (!matchesCat) return false;
+      const matchesSize =
+        selectedSize === 'all' || getProductSizeBucket(product) === selectedSize;
+      if (!matchesSize) return false;
       if (!q) return true;
       return (
         product.name.toLowerCase().includes(q) ||
@@ -103,14 +134,27 @@ export const ProductsPage: React.FC = () => {
         product.shortDescription.toLowerCase().includes(q)
       );
     });
-  }, [products, selectedCategory, searchQuery]);
+  }, [products, selectedCategory, selectedSize, searchQuery]);
 
-  const handleCategoryChange = (catId: ProductTypeCategoryId) => {
-    setSelectedCategory(catId);
-    const nextUrl = catId === 'all' ? '/products' : `/products?category=${catId}`;
+  const syncUrlParams = (nextCategory: ProductTypeCategoryId, nextSize: ProductSizeBucketId) => {
+    const params = new URLSearchParams();
+    if (nextCategory !== 'all') params.set('category', nextCategory);
+    if (nextSize !== 'all') params.set('size', nextSize);
+    const qs = params.toString();
+    const nextUrl = qs ? `/products?${qs}` : '/products';
     if (window.location.pathname + window.location.search !== nextUrl) {
       window.history.replaceState({}, '', nextUrl);
     }
+  };
+
+  const handleCategoryChange = (catId: ProductTypeCategoryId) => {
+    setSelectedCategory(catId);
+    syncUrlParams(catId, selectedSize);
+  };
+
+  const handleSizeChange = (sizeId: ProductSizeBucketId) => {
+    setSelectedSize(sizeId);
+    syncUrlParams(selectedCategory, sizeId);
   };
 
   return (
@@ -119,35 +163,23 @@ export const ProductsPage: React.FC = () => {
 
       {/* Page Header */}
       <section className="bg-[#1A1A1A] text-white py-12 sm:py-14 border-b-2 border-[#C5A059]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#2D2D2D] border border-[#C5A059]/40 text-[#C5A059] text-xs font-bold uppercase tracking-wider">
-            <Sparkles className="w-4 h-4 text-[#C5A059]" />
-            <span>प्राकृतिक नर्मदेश्वर शिवलिंग संग्रह • बकावां</span>
-          </div>
-          <h1 className="text-3xl sm:text-5xl font-serif font-bold tracking-tight text-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-3.5">
+          <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#C5A059]">
+            प्राकृतिक नर्मदेश्वर शिवलिंग संग्रह · बकावां, मध्य प्रदेश
+          </p>
+          <h1 className="text-3xl sm:text-5xl font-serif font-bold tracking-tight text-white text-balance">
             Narmadeshwar Shivling Collection (नर्मदेश्वर शिवलिंग)
           </h1>
           <p className="text-[#F3EFE9] text-xs sm:text-sm max-w-3xl mx-auto leading-relaxed font-light">
-            Explore authentic, naturally formed Narmadeshwar Shivlings directly from the sacred Narmada River in Bakawan, Madhya Pradesh. All 38 natural pieces come with listed dimensions, measured weight, and matching Jaladhari options.
+            Explore authentic, naturally formed Narmadeshwar Shivlings directly from the sacred Narmada River in Bakawan, Madhya Pradesh. All 38 natural pieces come with listed Shivling dimensions, measured weight, and matching Jaladhari details.
           </p>
-          <div className="flex flex-wrap items-center justify-center gap-2 pt-2 text-[11px] text-stone-300">
-            <span className="bg-[#2D2D2D] px-3 py-1 rounded-full border border-stone-700">
-              Natural Narmada River Stone
-            </span>
-            <span className="bg-[#2D2D2D] px-3 py-1 rounded-full border border-stone-700">
-              Sourced from Bakawan (MP)
-            </span>
-            <span className="bg-[#2D2D2D] px-3 py-1 rounded-full border border-stone-700">
-              Wooden Box Packaging
-            </span>
-            <span className="bg-[#2D2D2D] px-3 py-1 rounded-full border border-stone-700">
-              Worldwide Delivery (Where Supported)
-            </span>
-          </div>
+          <p className="text-[11px] text-stone-300 pt-1">
+            Natural Narmada River Stone · Bakawan Artisan Selection · Cushioned Wooden Box Packing · Worldwide Delivery
+          </p>
         </div>
       </section>
 
-      {/* Search & Category Tabs (No Size Filter UI) */}
+      {/* Search, Category Tabs & Size Filter Tabs */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
         <div className="bg-white rounded-2xl border border-[#C5A059]/25 p-4 sm:p-5 shadow-xs space-y-4">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
@@ -174,39 +206,78 @@ export const ProductsPage: React.FC = () => {
               )}
             </div>
 
-            <div className="text-xs font-medium text-stone-600">
+            <div className="text-xs font-medium text-stone-600 tabular-nums">
               Showing <strong className="text-[#1A1A1A]">{filteredProducts.length}</strong> of{' '}
               <strong className="text-[#1A1A1A]">{products.length}</strong> natural pieces
             </div>
           </div>
 
           {/* Product-Type Category Tabs */}
-          <div className="flex flex-wrap items-center gap-2 pt-1">
-            <button
-              type="button"
-              onClick={() => handleCategoryChange('all')}
-              className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-                selectedCategory === 'all'
-                  ? 'bg-[#1A1A1A] text-[#C5A059] shadow-xs'
-                  : 'bg-[#FCFAF7] text-stone-700 border border-stone-200 hover:border-[#C5A059]'
-              }`}
-            >
-              All Products ({categoryCounts.all || 0})
-            </button>
-            {PRODUCT_CATEGORY_DEFINITIONS.map((cat) => (
+          <div className="space-y-2">
+            <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-stone-500">
+              Filter by Category
+            </p>
+            <div className="flex flex-wrap items-center gap-2">
               <button
-                key={cat.id}
                 type="button"
-                onClick={() => handleCategoryChange(cat.id)}
-                className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-                  selectedCategory === cat.id
+                onClick={() => handleCategoryChange('all')}
+                className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${
+                  selectedCategory === 'all'
                     ? 'bg-[#1A1A1A] text-[#C5A059] shadow-xs'
                     : 'bg-[#FCFAF7] text-stone-700 border border-stone-200 hover:border-[#C5A059]'
                 }`}
               >
-                {cat.name} ({categoryCounts[cat.id] || 0})
+                All Categories ({categoryCounts.all || 0})
               </button>
-            ))}
+              {PRODUCT_CATEGORY_DEFINITIONS.map((cat) => (
+                <button
+                  key={cat.id}
+                  type="button"
+                  onClick={() => handleCategoryChange(cat.id)}
+                  className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${
+                    selectedCategory === cat.id
+                      ? 'bg-[#1A1A1A] text-[#C5A059] shadow-xs'
+                      : 'bg-[#FCFAF7] text-stone-700 border border-stone-200 hover:border-[#C5A059]'
+                  }`}
+                >
+                  {cat.name} ({categoryCounts[cat.id] || 0})
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* Size Filter Tabs */}
+          <div className="space-y-2 pt-2 border-t border-stone-100">
+            <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-stone-500">
+              Filter by Shivling Size
+            </p>
+            <div className="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onClick={() => handleSizeChange('all')}
+                className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${
+                  selectedSize === 'all'
+                    ? 'bg-[#8B6508] text-white shadow-xs'
+                    : 'bg-[#FCFAF7] text-stone-700 border border-stone-200 hover:border-[#C5A059]'
+                }`}
+              >
+                All Sizes ({sizeCounts.all || 0})
+              </button>
+              {PRODUCT_SIZE_DEFINITIONS.map((sz) => (
+                <button
+                  key={sz.id}
+                  type="button"
+                  onClick={() => handleSizeChange(sz.id)}
+                  className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${
+                    selectedSize === sz.id
+                      ? 'bg-[#8B6508] text-white shadow-xs'
+                      : 'bg-[#FCFAF7] text-stone-700 border border-stone-200 hover:border-[#C5A059]'
+                  }`}
+                >
+                  {sz.name} · {sz.sizeRangeLabel} ({sizeCounts[sz.id] || 0})
+                </button>
+              ))}
+            </div>
           </div>
         </div>
       </section>
@@ -222,7 +293,7 @@ export const ProductsPage: React.FC = () => {
         ) : (
           <div className="bg-white rounded-2xl border border-[#C5A059]/25 p-10 text-center space-y-4">
             <p className="text-base font-serif font-bold text-[#1A1A1A]">
-              No matching natural pieces found for your search.
+              No matching natural pieces found for your selected filters.
             </p>
             <p className="text-xs sm:text-sm text-stone-600">
               Reset filters to browse all {products.length} authentic Narmadeshwar Shivling pieces.
@@ -231,7 +302,9 @@ export const ProductsPage: React.FC = () => {
               type="button"
               onClick={() => {
                 setSearchQuery('');
-                handleCategoryChange('all');
+                setSelectedCategory('all');
+                setSelectedSize('all');
+                syncUrlParams('all', 'all');
               }}
               className="px-5 py-2.5 rounded-xl bg-[#1A1A1A] text-white text-xs font-bold hover:bg-black cursor-pointer"
             >
@@ -250,6 +323,82 @@ export const ProductsPage: React.FC = () => {
             </p>
           </div>
         </div>
+
+        {/* Related Articles */}
+        <section className="mt-10 bg-white rounded-2xl border border-[#C5A059]/25 p-6 sm:p-8 shadow-xs">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5 border-b border-stone-100 pb-4">
+            <div className="space-y-1">
+              <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#8B6508]">
+                <BookOpen className="w-3.5 h-3.5 text-[#C5A059]" />
+                <span>Sacred Knowledge</span>
+              </span>
+              <h2 className="text-xl sm:text-2xl font-serif font-bold text-[#1A1A1A]">
+                Related Articles
+              </h2>
+            </div>
+            <a
+              href={getCanonicalUrl('/blog')}
+              onClick={(e) => {
+                e.preventDefault();
+                navigate('/blog');
+              }}
+              className="text-xs font-bold text-[#8B6508] hover:underline inline-flex items-center gap-1"
+            >
+              <span>View All Guides</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </a>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <a
+              href={getCanonicalUrl('/blog/what-is-narmadeshwar-shivling')}
+              onClick={(e) => {
+                e.preventDefault();
+                navigate('/blog/what-is-narmadeshwar-shivling');
+              }}
+              className="p-4 rounded-xl bg-[#FCFAF7] border border-[#C5A059]/25 hover:border-[#C5A059] transition-all block group"
+            >
+              <h3 className="text-sm font-serif font-bold text-[#1A1A1A] group-hover:text-[#8B6508] mb-1">
+                Original Narmadeshwar Shivling: Complete Guide →
+              </h3>
+              <p className="text-xs text-stone-600 leading-relaxed">
+                Understand how Natural Narmada Shivling stones form in Bakawan, stone traits, Jaladhari pairing, and care.
+              </p>
+            </a>
+
+            <a
+              href={getCanonicalUrl('/blog/how-to-identify-original-narmadeshwar-shivling')}
+              onClick={(e) => {
+                e.preventDefault();
+                navigate('/blog/how-to-identify-original-narmadeshwar-shivling');
+              }}
+              className="p-4 rounded-xl bg-[#FCFAF7] border border-[#C5A059]/25 hover:border-[#C5A059] transition-all block group"
+            >
+              <h3 className="text-sm font-serif font-bold text-[#1A1A1A] group-hover:text-[#8B6508] mb-1">
+                How to Identify an Original Narmadeshwar Shivling →
+              </h3>
+              <p className="text-xs text-stone-600 leading-relaxed">
+                7 things to inspect before ordering: real photos, weight, dimensions, Jaladhari compatibility &amp; Bakawan origin.
+              </p>
+            </a>
+
+            <a
+              href={getCanonicalUrl('/blog/narmadeshwar-shivling-size-for-home')}
+              onClick={(e) => {
+                e.preventDefault();
+                navigate('/blog/narmadeshwar-shivling-size-for-home');
+              }}
+              className="p-4 rounded-xl bg-[#FCFAF7] border border-[#C5A059]/25 hover:border-[#C5A059] transition-all block group"
+            >
+              <h3 className="text-sm font-serif font-bold text-[#1A1A1A] group-hover:text-[#8B6508] mb-1">
+                Narmadeshwar Shivling from Bakawan Size Guide →
+              </h3>
+              <p className="text-xs text-stone-600 leading-relaxed">
+                Compare 1.5 inch, 2 inch, 4 inch Akhand, and 6 inch home &amp; temple Shivling sizes with Jaladhari proportions.
+              </p>
+            </a>
+          </div>
+        </section>
       </section>
     </main>
   );

@@ -1,5 +1,5 @@
 /**
- * Sagar Narmadeshwar Shivling - 30-Day Search-Intent & Bilingual Content Plan
+ * Authentic Narmadeshwar - 30-Day Search-Intent & Bilingual Content Plan
  * Targets: English, Hindi (Devanagari), Hinglish / Roman-Hindi, Commercial, Informational, Transactional & GEO AI prompts.
  * Prioritizes high-intent commercial queries, authentic river heritage, and practical home devotional questions.
  */

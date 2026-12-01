@@ -4,7 +4,6 @@ import {
   PackageCheck, 
   Globe2, 
   MessageCircle, 
-  ShieldCheck, 
   CheckCircle2,
   FileText,
   MapPin
@@ -65,12 +64,11 @@ export const WhyChooseUs: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-12 space-y-3">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F3EFE9] border border-[#C5A059]/30 text-[#8B6508] text-xs font-bold uppercase tracking-wider">
-            <ShieldCheck className="w-4 h-4 text-[#C5A059]" />
-            <span>सत्यता एवं प्रामाणिकता</span>
-          </div>
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-serif font-bold text-[#1A1A1A] tracking-tight">
+        <div className="text-center max-w-3xl mx-auto mb-12 space-y-2.5">
+          <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#8B6508]">
+            सत्यता एवं प्रामाणिकता · Genuine Craft &amp; Provenance
+          </p>
+          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-serif font-bold text-[#1A1A1A] tracking-tight text-balance">
             Why Choose Authentic Narmadeshwar
           </h2>
           <p className="text-stone-600 text-xs sm:text-sm max-w-2xl mx-auto leading-relaxed">

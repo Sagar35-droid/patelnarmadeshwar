@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Video, Image as ImageIcon, Maximize2, MapPin, Package, Quote, Star, Globe } from 'lucide-react';
 import type { CustomerReviewItem } from '../../data/reviewsData';
 import { getPurchaseWebsiteLabel } from '../../../shared/reviewsValidation';
+import { getPlayableVideoUrl } from '../../utils/reviewsApi';
 
 interface ReviewCardProps {
   review: CustomerReviewItem;
@@ -12,8 +13,9 @@ export const ReviewCard: React.FC<ReviewCardProps> = ({ review, onOpenMedia }) =
   const cardRef = useRef<HTMLDivElement | null>(null);
   const [isNearViewport, setIsNearViewport] = useState(false);
 
-  const photoSrc = review.photoUrl || review.image;
-  const hasVideo = Boolean(review.videoUrl);
+  const photoSrc = review.photoUrl || review.image || review.remoteImage;
+  const playableVideoUrl = getPlayableVideoUrl(review.videoUrl);
+  const hasVideo = Boolean(playableVideoUrl);
   const hasPhoto = Boolean(photoSrc);
   const hasBoth = hasVideo && hasPhoto;
   const rating = Math.min(5, Math.max(1, Math.round(review.rating || 5)));
@@ -24,6 +26,11 @@ export const ReviewCard: React.FC<ReviewCardProps> = ({ review, onOpenMedia }) =
       setIsNearViewport(true);
       return;
     }
+    const rect = el.getBoundingClientRect();
+    if (typeof window !== 'undefined' && rect.top <= window.innerHeight + 300) {
+      setIsNearViewport(true);
+      return;
+    }
     const observer = new IntersectionObserver(
       (entries) => {
         if (entries.some((entry) => entry.isIntersecting)) {
@@ -31,7 +38,7 @@ export const ReviewCard: React.FC<ReviewCardProps> = ({ review, onOpenMedia }) =
           observer.disconnect();
         }
       },
-      { rootMargin: '220px 0px' }
+      { rootMargin: '300px 0px' }
     );
     observer.observe(el);
     return () => observer.disconnect();
@@ -45,11 +52,11 @@ export const ReviewCard: React.FC<ReviewCardProps> = ({ review, onOpenMedia }) =
       {/* Media Container (Lazy-loaded Video & Thumbnail) */}
       {(hasVideo || hasPhoto) ? (
         <div className="relative aspect-[4/3] bg-black overflow-hidden border-b border-[#C5A059]/20 flex items-center justify-center">
-          {hasVideo && review.videoUrl ? (
+          {hasVideo && playableVideoUrl ? (
             <div className="w-full h-full relative bg-black flex items-center justify-center">
               {isNearViewport ? (
                 <video
-                  src={review.videoUrl}
+                  src={playableVideoUrl}
                   poster={photoSrc || undefined}
                   controls
                   playsInline
@@ -102,17 +109,13 @@ export const ReviewCard: React.FC<ReviewCardProps> = ({ review, onOpenMedia }) =
               className="w-full h-full relative overflow-hidden flex items-center justify-center bg-black cursor-pointer group/img"
               aria-label={`View photo uploaded by ${review.customerName}`}
             >
-              {isNearViewport ? (
-                <img
-                  src={photoSrc}
-                  alt={review.imageAlt || `${review.customerName} — ${review.productName || 'Authentic Narmadeshwar Shivling'}`}
-                  loading="lazy"
-                  decoding="async"
-                  className="max-h-full max-w-full w-auto h-auto object-contain group-hover/img:scale-105 transition-transform duration-500"
-                />
-              ) : (
-                <div className="w-full h-full bg-[#121212]" />
-              )}
+              <img
+                src={photoSrc}
+                alt={review.imageAlt || `${review.customerName} — ${review.productName || 'Authentic Narmadeshwar Shivling'}`}
+                loading="lazy"
+                decoding="async"
+                className="max-h-full max-w-full w-auto h-auto object-contain group-hover/img:scale-105 transition-transform duration-500"
+              />
               <span className="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-md bg-[#1A1A1A]/90 text-[#C5A059] text-[10px] font-bold uppercase tracking-wider flex items-center gap-1 border border-[#C5A059]/40">
                 <ImageIcon className="w-3 h-3" />
                 <span>Photo</span>

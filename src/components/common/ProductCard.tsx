@@ -2,9 +2,10 @@ import React, { useState } from 'react';
 import { Product } from '../../types';
 import { useRouter } from '../../context/RouterContext';
 import { useCart } from '../../context/CartContext';
+import { getCanonicalUrl } from '../../config/seoConfig';
 import { getPricingDetails, formatPrice } from '../../utils/pricing';
 import { getProductWhatsAppLink, trackWhatsAppConversion } from '../../utils/whatsapp';
-import { MessageCircle, ArrowRight, Tag, ShoppingBag, Check } from 'lucide-react';
+import { MessageCircle, ArrowRight, ShoppingBag, Check } from 'lucide-react';
 
 interface ProductCardProps {
   product: Product;
@@ -36,18 +37,10 @@ export const ProductCard: React.FC<ProductCardProps> = ({
   };
 
   return (
-    <div className="group bg-white rounded-2xl border border-[#C5A059]/20 hover:border-[#C5A059] shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col overflow-hidden relative">
-      {/* Top Badge for Natural Marking - hidden when hideTitle is true */}
-      {!hideTitle && (
-        <div className="absolute top-3 left-3 z-10 flex items-center gap-1.5 bg-[#1A1A1A]/90 border border-[#C5A059]/40 backdrop-blur-md text-[#C5A059] text-xs font-semibold px-3 py-1 rounded-full shadow-md">
-          <Tag className="w-3 h-3 text-[#C5A059]" />
-          <span>Piece #{pieceNum}</span>
-        </div>
-      )}
-
+    <div className="group bg-white rounded-2xl border border-[#C5A059]/25 hover:border-[#C5A059] shadow-2xs hover:shadow-md transition-all duration-300 flex flex-col overflow-hidden relative">
       {/* Image Container */}
       <a
-        href={`/products/${product.id}`}
+        href={getCanonicalUrl(`/products/${product.id}`)}
         onClick={(e) => {
           e.preventDefault();
           navigate(`/products/${product.id}`);
@@ -70,9 +63,9 @@ export const ProductCard: React.FC<ProductCardProps> = ({
             hideTitle ? 'object-contain' : 'object-cover'
           } group-hover:scale-105 transition-transform duration-500`}
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#1A1A1A]/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
-          <span className="text-white text-xs font-bold flex items-center gap-1 bg-[#8B6508] px-3.5 py-1.5 rounded-full shadow-md">
-            View Details <ArrowRight className="w-3.5 h-3.5" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#1A1A1A]/65 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-3.5">
+          <span className="text-white text-xs font-bold flex items-center gap-1 bg-[#1A1A1A] border border-[#C5A059]/60 px-3 py-1.5 rounded-lg shadow-sm">
+            View Details <ArrowRight className="w-3.5 h-3.5 text-[#C5A059]" />
           </span>
         </div>
       </a>
@@ -80,11 +73,18 @@ export const ProductCard: React.FC<ProductCardProps> = ({
       {/* Card Body */}
       <div className="p-3.5 sm:p-5 flex-1 flex flex-col justify-between">
         <div>
+          {/* Clean Unboxed Metadata Line */}
+          {!hideTitle && (
+            <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#8B6508] mb-1 truncate tabular-nums">
+              Piece #{pieceNum} · {product.markingType}
+            </p>
+          )}
+
           {/* Title and Hindi Name */}
           <div className="mb-2">
             <h3 className="text-sm sm:text-base font-serif font-bold text-[#1A1A1A] hover:text-[#8B6508] transition-colors line-clamp-1">
               <a
-                href={`/products/${product.id}`}
+                href={getCanonicalUrl(`/products/${product.id}`)}
                 onClick={(e) => {
                   e.preventDefault();
                   navigate(`/products/${product.id}`);
@@ -101,21 +101,23 @@ export const ProductCard: React.FC<ProductCardProps> = ({
             )}
           </div>
 
-          {/* Details & Specifications */}
-          <div className="grid grid-cols-2 gap-1.5 sm:gap-2 text-[11px] sm:text-xs text-stone-600 bg-[#F3EFE9] p-2 sm:p-2.5 rounded-xl my-2.5 sm:my-3 border border-[#C5A059]/10">
+          {/* Size & Weight Grid */}
+          <div className="grid grid-cols-2 gap-1.5 sm:gap-2 text-[11px] sm:text-xs text-stone-600 bg-[#FCFAF7] p-2 sm:p-2.5 rounded-xl my-2.5 border border-[#C5A059]/15">
             <div>
               <span className="text-stone-500 block text-[9px] sm:text-[10px] uppercase tracking-wider font-semibold">
-                Size
+                Dimensions
               </span>
               <span className="font-bold text-[#1A1A1A] truncate block">
-                {product.size.split('+')[0]}
+                {product.size.split('+')[0].trim()}
               </span>
             </div>
             <div>
               <span className="text-stone-500 block text-[9px] sm:text-[10px] uppercase tracking-wider font-semibold">
                 Weight
               </span>
-              <span className="font-bold text-[#1A1A1A] truncate block">{product.weight}</span>
+              <span className="font-bold text-[#1A1A1A] truncate block tabular-nums">
+                {product.weight}
+              </span>
             </div>
           </div>
 
@@ -128,59 +130,51 @@ export const ProductCard: React.FC<ProductCardProps> = ({
 
         {/* Price & Action Buttons */}
         <div className="pt-2.5 sm:pt-3 border-t border-[#C5A059]/15 flex flex-col gap-2 sm:gap-2.5">
-          <div className="flex items-center justify-between gap-2">
+          <div className="flex items-end justify-between gap-2">
             <div>
-              <span className="text-[9px] sm:text-[10px] uppercase text-stone-500 font-bold block">
-                Sacred Offering
-              </span>
-              <div className="flex items-baseline gap-1 sm:gap-1.5 flex-wrap">
+              <div className="flex items-baseline gap-1.5 flex-wrap tabular-nums">
+                <span className="text-sm sm:text-base font-serif font-bold text-[#1A1A1A]">
+                  {formatPrice(pricing.sellingPrice)}
+                </span>
                 {pricing.mrp > pricing.sellingPrice && (
                   <span className="text-[11px] sm:text-xs text-stone-500 line-through font-medium">
                     {formatPrice(pricing.mrp)}
                   </span>
                 )}
-                {pricing.discountPercentage > 0 && (
-                  <span className="text-[9px] sm:text-[10px] font-bold text-emerald-700 bg-emerald-50 px-1 py-0.5 rounded border border-emerald-200">
-                    {pricing.discountPercentage}% OFF
-                  </span>
-                )}
-                <span className="text-sm sm:text-base font-serif font-bold text-[#1A1A1A]">
-                  {formatPrice(pricing.sellingPrice)}
-                </span>
               </div>
             </div>
 
             <div className="text-right shrink-0">
               {pricing.stock !== undefined && pricing.stock !== null ? (
                 pricing.stock > 5 ? (
-                  <span className="text-[9px] sm:text-[10px] bg-emerald-50 text-emerald-700 font-bold px-1.5 sm:px-2 py-0.5 rounded-full border border-emerald-200 block">
+                  <span className="text-[10px] sm:text-[11px] text-emerald-700 font-bold">
                     In Stock
                   </span>
                 ) : pricing.stock > 0 ? (
-                  <span className="text-[9px] sm:text-[10px] bg-amber-50 text-amber-800 font-bold px-1.5 sm:px-2 py-0.5 rounded-full border border-amber-200 block">
-                    Only {pricing.stock} left!
+                  <span className="text-[10px] sm:text-[11px] text-amber-800 font-bold tabular-nums">
+                    Only {pricing.stock} left
                   </span>
                 ) : (
-                  <span className="text-[9px] sm:text-[10px] bg-rose-50 text-rose-700 font-bold px-1.5 sm:px-2 py-0.5 rounded-full border border-rose-200 block">
+                  <span className="text-[10px] sm:text-[11px] text-rose-700 font-bold">
                     Out of Stock
                   </span>
                 )
               ) : (
-                <span className="text-[9px] sm:text-[10px] bg-emerald-50 text-emerald-700 font-bold px-1.5 sm:px-2 py-0.5 rounded-full border border-emerald-200 block">
+                <span className="text-[10px] sm:text-[11px] text-emerald-700 font-bold">
                   Available
                 </span>
               )}
             </div>
           </div>
 
-          <div className="flex items-center gap-1.5 pt-1">
+          <div className="flex items-center gap-1.5 pt-0.5">
             <a
-              href={`/products/${product.id}`}
+              href={getCanonicalUrl(`/products/${product.id}`)}
               onClick={(e) => {
                 e.preventDefault();
                 navigate(`/products/${product.id}`);
               }}
-              className="flex-1 py-2 px-2 text-[11px] sm:text-xs font-bold rounded-xl bg-[#F3EFE9] hover:bg-[#1A1A1A] text-[#1A1A1A] hover:text-white transition-all flex items-center justify-center gap-1 shadow-xs cursor-pointer"
+              className="flex-1 py-2 px-2 text-[11px] sm:text-xs font-bold rounded-xl bg-[#F3EFE9] hover:bg-[#1A1A1A] text-[#1A1A1A] hover:text-white transition-colors flex items-center justify-center gap-1 cursor-pointer whitespace-nowrap"
             >
               <span>Details</span>
               <ArrowRight className="w-3 h-3 shrink-0" />
@@ -207,7 +201,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
               onClick={() => trackWhatsAppConversion()}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex-1 py-2 px-2 text-[11px] sm:text-xs font-bold text-white bg-[#25D366] hover:bg-[#128C7E] rounded-xl transition-colors flex items-center justify-center gap-1 shadow-xs"
+              className="flex-1 py-2 px-2 text-[11px] sm:text-xs font-bold text-white bg-[#25D366] hover:bg-[#128C7E] rounded-xl transition-colors flex items-center justify-center gap-1 whitespace-nowrap"
               title="WhatsApp par Order Karein"
             >
               <MessageCircle className="w-3.5 h-3.5 fill-white shrink-0" />

@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useRouter } from '../../context/RouterContext';
 import { getGeneralWhatsAppLink, trackWhatsAppConversion } from '../../utils/whatsapp';
-import { HelpCircle, ChevronDown, ChevronUp, ArrowRight, MessageCircle, BookOpen } from 'lucide-react';
+import { ChevronDown, ChevronUp, ArrowRight, MessageCircle } from 'lucide-react';
 import { BUSINESS_CONFIG } from '../../config/businessConfig';
 
 export interface HomeFAQItem {
@@ -78,12 +78,11 @@ export const HomeFAQSection: React.FC = () => {
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-12 space-y-3">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F3EFE9] border border-[#C5A059]/30 text-[#C5A059] text-xs font-bold uppercase tracking-wider">
-            <BookOpen className="w-4 h-4 text-[#C5A059]" />
-            <span>पवित्र ज्ञान एवं मार्गदर्शन</span>
-          </div>
-          <h2 className="text-2xl sm:text-4xl font-serif font-bold text-[#1A1A1A] tracking-tight">
+        <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-12 space-y-2.5">
+          <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#8B6508]">
+            पवित्र ज्ञान एवं मार्गदर्शन · Devotee Guide &amp; FAQs
+          </p>
+          <h2 className="text-2xl sm:text-4xl font-serif font-bold text-[#1A1A1A] tracking-tight text-balance">
             Frequently Asked Questions about Narmadeshwar Shivling
           </h2>
           <p className="text-xs sm:text-sm text-stone-600 max-w-2xl mx-auto leading-relaxed">
@@ -137,10 +136,11 @@ export const HomeFAQSection: React.FC = () => {
         {/* Action Links */}
         <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
           <button
+            type="button"
             onClick={() => navigate('/faq')}
-            className="w-full sm:w-auto px-6 py-2.5 rounded-full bg-[#1A1A1A] hover:bg-black text-white text-xs sm:text-sm font-bold shadow-xs transition-all inline-flex items-center justify-center gap-2 cursor-pointer border border-[#C5A059]/40"
+            className="w-full sm:w-auto px-6 py-3 rounded-xl bg-[#1A1A1A] hover:bg-black text-white text-xs sm:text-sm font-bold shadow-xs transition-all inline-flex items-center justify-center gap-2 cursor-pointer border border-[#C5A059]/40 whitespace-nowrap"
           >
-            <span>View All FAQs (Packaging, COD & Delivery)</span>
+            <span>View All FAQs (Packaging, Shipping &amp; Payment Guide)</span>
             <ArrowRight className="w-4 h-4 text-[#C5A059]" />
           </button>
 
@@ -149,7 +149,7 @@ export const HomeFAQSection: React.FC = () => {
             onClick={() => trackWhatsAppConversion()}
             target="_blank"
             rel="noopener noreferrer"
-            className="w-full sm:w-auto px-6 py-2.5 rounded-full bg-[#25D366] hover:bg-[#128C7E] text-white text-xs sm:text-sm font-bold shadow-xs transition-all inline-flex items-center justify-center gap-2"
+            className="w-full sm:w-auto px-6 py-3 rounded-xl bg-[#25D366] hover:bg-[#128C7E] text-white text-xs sm:text-sm font-bold shadow-xs transition-all inline-flex items-center justify-center gap-2 whitespace-nowrap"
           >
             <MessageCircle className="w-4 h-4 fill-white" />
             <span>Ask Direct on WhatsApp</span>

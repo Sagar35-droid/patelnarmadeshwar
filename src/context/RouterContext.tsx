@@ -1,4 +1,5 @@
 import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
+import { toInternalPath } from '../config/seoConfig';
 
 interface RouterContextType {
   currentPath: string;
@@ -31,12 +32,13 @@ export const RouterProvider: React.FC<RouterProviderProps> = ({ children }) => {
   });
 
   const navigate = (path: string) => {
-    const [pathPart, queryPart] = path.split('?');
+    const resolved = toInternalPath(path) || path;
+    const [pathPart, queryPart] = resolved.split('?');
     const newSearch = queryPart ? `?${queryPart}` : '';
     const targetPath = pathPart || '/';
 
     if (window.location.pathname !== targetPath || window.location.search !== newSearch) {
-      window.history.pushState({}, '', path);
+      window.history.pushState({}, '', resolved);
       setCurrentPath(targetPath);
       setSearch(newSearch);
       window.scrollTo({ top: 0, behavior: 'smooth' });

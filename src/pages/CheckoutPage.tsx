@@ -8,6 +8,7 @@ import { getOrderWhatsAppLink, trackWhatsAppConversion } from '../utils/whatsapp
 import { BUSINESS_CONFIG } from '../config/businessConfig';
 import { CartItem, CustomerDetails } from '../types';
 import { Breadcrumbs } from '../components/common/Breadcrumbs';
+import { getCanonicalUrl } from '../config/seoConfig';
 import {
   ShieldCheck,
   Truck,
@@ -470,9 +471,9 @@ export const CheckoutPage: React.FC = () => {
                 <ShieldCheck className="w-3.5 h-3.5 text-[#C5A059] shrink-0" />
                 <span>
                   Review our{' '}
-                  <a href="/shipping-policy" onClick={(e) => { e.preventDefault(); navigate('/shipping-policy'); }} className="underline text-[#8B6508]">Shipping</a>,{' '}
-                  <a href="/return-policy" onClick={(e) => { e.preventDefault(); navigate('/return-policy'); }} className="underline text-[#8B6508]">Return</a> &amp;{' '}
-                  <a href="/cancellation-policy" onClick={(e) => { e.preventDefault(); navigate('/cancellation-policy'); }} className="underline text-[#8B6508]">Cancellation</a> policies.
+                  <a href={getCanonicalUrl('/shipping-policy')} onClick={(e) => { e.preventDefault(); navigate('/shipping-policy'); }} className="underline text-[#8B6508]">Shipping</a>,{' '}
+                  <a href={getCanonicalUrl('/return-policy')} onClick={(e) => { e.preventDefault(); navigate('/return-policy'); }} className="underline text-[#8B6508]">Return</a> &amp;{' '}
+                  <a href={getCanonicalUrl('/cancellation-policy')} onClick={(e) => { e.preventDefault(); navigate('/cancellation-policy'); }} className="underline text-[#8B6508]">Cancellation</a> policies.
                 </span>
               </p>
             </div>

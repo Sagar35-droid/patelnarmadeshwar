@@ -39,13 +39,12 @@ export const BakawanLocationSection: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-12">
         
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto space-y-3">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#1A1A1A] border border-[#C5A059]/40 text-[#C5A059] text-xs font-bold uppercase tracking-wider shadow-xs">
-            <MapPin className="w-4 h-4 text-[#C5A059]" />
-            <span>Visit Our Location • बकावां, मध्य प्रदेश</span>
-          </div>
+        <div className="text-center max-w-3xl mx-auto space-y-2.5">
+          <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#8B6508]">
+            Visit Our Location · बकावां, मध्य प्रदेश
+          </p>
 
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-bold text-[#1A1A1A] tracking-tight">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-bold text-[#1A1A1A] tracking-tight text-balance">
             From Bakawan, Narmada
           </h2>
 

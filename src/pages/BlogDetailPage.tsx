@@ -26,7 +26,7 @@ import {
   Globe,
   ListOrdered
 } from 'lucide-react';
-import { SITE_URL } from '../config/seoConfig';
+import { SITE_URL, getCanonicalUrl, toInternalPath } from '../config/seoConfig';
 
 interface BlogDetailPageProps {
   slug: string;
@@ -140,14 +140,16 @@ export const BlogDetailPage: React.FC<BlogDetailPageProps> = ({ slug }) => {
         if (linkMatch) {
           const linkText = linkMatch[1];
           const href = linkMatch[2];
+          const internalPath = toInternalPath(href);
+          const resolvedHref = internalPath ? getCanonicalUrl(href) : href;
           nodes.push(
             <a
               key={key}
-              href={href}
+              href={resolvedHref}
               onClick={(e) => {
-                if (href.startsWith('/')) {
+                if (internalPath) {
                   e.preventDefault();
-                  navigate(href);
+                  navigate(internalPath);
                 }
               }}
               className="text-[#C5A059] font-semibold underline underline-offset-4 hover:text-[#E5C885] transition-colors"
@@ -299,7 +301,7 @@ export const BlogDetailPage: React.FC<BlogDetailPageProps> = ({ slug }) => {
               </div>
               <div className="inline-flex items-center p-1 bg-[#1A1A1A] rounded-lg border border-[#C5A059]/25 gap-1">
                 <a
-                  href={post.language === 'en' ? post.canonicalUrlPath : post.alternateUrlPath}
+                  href={getCanonicalUrl(post.language === 'en' ? (post.canonicalUrlPath || `/blog/${post.slug}`) : (post.alternateUrlPath || '/blog'))}
                   onClick={(e) => {
                     e.preventDefault();
                     if (post.language !== 'en') {
@@ -318,7 +320,7 @@ export const BlogDetailPage: React.FC<BlogDetailPageProps> = ({ slug }) => {
                   English
                 </a>
                 <a
-                  href={post.language === 'hi' ? post.canonicalUrlPath : post.alternateUrlPath}
+                  href={getCanonicalUrl(post.language === 'hi' ? (post.canonicalUrlPath || `/blog/${post.slug}`) : (post.alternateUrlPath || '/hi/blog'))}
                   onClick={(e) => {
                     e.preventDefault();
                     if (post.language !== 'hi') {
@@ -348,14 +350,14 @@ export const BlogDetailPage: React.FC<BlogDetailPageProps> = ({ slug }) => {
                 Part of our Sacred Knowledge Guide on Natural Narmadeshwar Shivling
               </span>
               <a
-                href="/blog/what-is-narmadeshwar-shivling"
+                href={getCanonicalUrl('/blog/what-is-narmadeshwar-shivling')}
                 onClick={(e) => {
                   e.preventDefault();
                   navigate('/blog/what-is-narmadeshwar-shivling');
                 }}
                 className="font-bold text-[#C5A059] hover:underline shrink-0 inline-flex items-center gap-1"
               >
-                Read Main Guide <ArrowRight className="w-3 h-3" />
+                Original Narmadeshwar Shivling Guide <ArrowRight className="w-3 h-3" />
               </a>
             </div>
           )}
@@ -474,7 +476,7 @@ export const BlogDetailPage: React.FC<BlogDetailPageProps> = ({ slug }) => {
                     {post.geoAnswer.learnMoreSlug && (
                       <div className="pt-1">
                         <a
-                          href={`/blog/${post.geoAnswer.learnMoreSlug}`}
+                          href={getCanonicalUrl(`/blog/${post.geoAnswer.learnMoreSlug}`)}
                           onClick={(e) => {
                             e.preventDefault();
                             navigate(`/blog/${post.geoAnswer!.learnMoreSlug}`);
@@ -673,7 +675,7 @@ export const BlogDetailPage: React.FC<BlogDetailPageProps> = ({ slug }) => {
             </div>
             <div className="pt-2 flex flex-wrap items-center gap-3">
               <a
-                href={post.productCta.link || '/products'}
+                href={getCanonicalUrl(post.productCta.link || '/products')}
                 onClick={(e) => {
                   e.preventDefault();
                   navigate(post.productCta?.link || '/products');
@@ -708,7 +710,7 @@ export const BlogDetailPage: React.FC<BlogDetailPageProps> = ({ slug }) => {
                 </h2>
               </div>
               <a
-                href="/products"
+                href={getCanonicalUrl('/products')}
                 onClick={(e) => {
                   e.preventDefault();
                   navigate('/products');
@@ -727,7 +729,7 @@ export const BlogDetailPage: React.FC<BlogDetailPageProps> = ({ slug }) => {
               {relatedProductsList.map((prod) => (
                 <a
                   key={prod.id}
-                  href={`/products/${prod.id}`}
+                  href={getCanonicalUrl(`/products/${prod.id}`)}
                   onClick={(e) => {
                     e.preventDefault();
                     navigate(`/products/${prod.id}`);
@@ -799,7 +801,7 @@ export const BlogDetailPage: React.FC<BlogDetailPageProps> = ({ slug }) => {
         {relatedPosts.length > 0 && (
           <section className="my-10 pt-6 border-t border-[#C5A059]/20">
             <h2 className="text-xl font-serif font-bold text-[#F5F2EB] mb-4">
-              Related Sacred Guides
+              Related Articles
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {relatedPosts.map((rel) => {
@@ -807,7 +809,7 @@ export const BlogDetailPage: React.FC<BlogDetailPageProps> = ({ slug }) => {
                 return (
                   <a
                     key={rel.slug}
-                    href={relHref}
+                    href={getCanonicalUrl(relHref)}
                     onClick={(e) => {
                       e.preventDefault();
                       navigate(relHref);
@@ -836,7 +838,7 @@ export const BlogDetailPage: React.FC<BlogDetailPageProps> = ({ slug }) => {
         {/* Bottom Navigation Links */}
         <div className="pt-6 border-t border-[#C5A059]/20 flex items-center justify-between">
           <a
-            href="/blog"
+            href={getCanonicalUrl('/blog')}
             onClick={(e) => {
               e.preventDefault();
               navigate('/blog');
@@ -847,7 +849,7 @@ export const BlogDetailPage: React.FC<BlogDetailPageProps> = ({ slug }) => {
             <span>Back to All Articles</span>
           </a>
           <a
-            href="/products"
+            href={getCanonicalUrl('/products')}
             onClick={(e) => {
               e.preventDefault();
               navigate('/products');

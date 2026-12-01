@@ -12,9 +12,12 @@ import {
   Truck, 
   Banknote, 
   ShieldCheck,
-  Search
+  Search,
+  BookOpen,
+  ArrowRight
 } from 'lucide-react';
 import { useRouter } from '../context/RouterContext';
+import { getCanonicalUrl } from '../config/seoConfig';
 import { Breadcrumbs } from '../components/common/Breadcrumbs';
 
 interface FAQItem {
@@ -281,8 +284,76 @@ export const FAQPage: React.FC = () => {
           })}
         </div>
 
+        {/* Related Articles */}
+        <section className="mt-10 bg-white rounded-3xl p-6 sm:p-8 border border-[#C5A059]/25 shadow-xs">
+          <div className="flex items-center justify-between gap-2 mb-4 border-b border-stone-100 pb-3">
+            <h2 className="text-lg sm:text-xl font-serif font-bold text-[#1A1A1A] flex items-center gap-2">
+              <BookOpen className="w-5 h-5 text-[#C5A059]" />
+              <span>Related Articles</span>
+            </h2>
+            <a
+              href={getCanonicalUrl('/blog')}
+              onClick={(e) => {
+                e.preventDefault();
+                navigate('/blog');
+              }}
+              className="text-xs font-bold text-[#8B6508] hover:underline inline-flex items-center gap-1"
+            >
+              <span>All Guides</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </a>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <a
+              href={getCanonicalUrl('/blog/what-is-narmadeshwar-shivling')}
+              onClick={(e) => {
+                e.preventDefault();
+                navigate('/blog/what-is-narmadeshwar-shivling');
+              }}
+              className="p-4 rounded-xl bg-[#FCFAF7] border border-[#C5A059]/25 hover:border-[#C5A059] transition-all block group"
+            >
+              <h3 className="text-sm font-serif font-bold text-[#1A1A1A] group-hover:text-[#8B6508] mb-1">
+                Original Narmadeshwar Shivling Guide →
+              </h3>
+              <p className="text-xs text-stone-600 leading-relaxed">
+                Learn how Natural Narmada Shivling stones form, sizing, Jaladhari pairing, and care.
+              </p>
+            </a>
+            <a
+              href={getCanonicalUrl('/blog/how-to-identify-original-narmadeshwar-shivling')}
+              onClick={(e) => {
+                e.preventDefault();
+                navigate('/blog/how-to-identify-original-narmadeshwar-shivling');
+              }}
+              className="p-4 rounded-xl bg-[#FCFAF7] border border-[#C5A059]/25 hover:border-[#C5A059] transition-all block group"
+            >
+              <h3 className="text-sm font-serif font-bold text-[#1A1A1A] group-hover:text-[#8B6508] mb-1">
+                How to Identify Original Shivling →
+              </h3>
+              <p className="text-xs text-stone-600 leading-relaxed">
+                7 checks for real photos, weight, dimensions, and Narmadeshwar Shivling from Bakawan.
+              </p>
+            </a>
+            <a
+              href={getCanonicalUrl('/blog/narmadeshwar-shivling-puja-vidhi-at-home')}
+              onClick={(e) => {
+                e.preventDefault();
+                navigate('/blog/narmadeshwar-shivling-puja-vidhi-at-home');
+              }}
+              className="p-4 rounded-xl bg-[#FCFAF7] border border-[#C5A059]/25 hover:border-[#C5A059] transition-all block group"
+            >
+              <h3 className="text-sm font-serif font-bold text-[#1A1A1A] group-hover:text-[#8B6508] mb-1">
+                Daily Puja Vidhi at Home →
+              </h3>
+              <p className="text-xs text-stone-600 leading-relaxed">
+                Step-by-step Jal Abhishek rituals, mantras, and direction guidelines.
+              </p>
+            </a>
+          </div>
+        </section>
+
         {/* Still Have Questions Box */}
-        <div className="mt-12 bg-white rounded-3xl p-6 sm:p-8 border border-[#C5A059]/30 text-center space-y-4 shadow-sm">
+        <div className="mt-10 bg-white rounded-3xl p-6 sm:p-8 border border-[#C5A059]/30 text-center space-y-4 shadow-sm">
           <div className="w-12 h-12 rounded-2xl bg-[#F3EFE9] border border-[#C5A059]/30 text-[#C5A059] flex items-center justify-center mx-auto">
             <MessageCircle className="w-6 h-6 text-[#C5A059]" />
           </div>
@@ -307,13 +378,17 @@ export const FAQPage: React.FC = () => {
               <span>Ask on WhatsApp: {BUSINESS_CONFIG.whatsappDisplay}</span>
             </a>
 
-            <button
-              onClick={() => navigate('/products')}
+            <a
+              href={getCanonicalUrl('/products')}
+              onClick={(e) => {
+                e.preventDefault();
+                navigate('/products');
+              }}
               className="py-3 px-6 bg-[#1A1A1A] hover:bg-[#C5A059] text-white font-bold text-xs rounded-xl shadow-xs transition-all flex items-center justify-center gap-2 cursor-pointer"
             >
               <Search className="w-4 h-4" />
               <span>Explore Shivling Collection</span>
-            </button>
+            </a>
           </div>
         </div>
 

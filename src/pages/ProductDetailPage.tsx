@@ -4,6 +4,7 @@ import { useProducts } from '../context/ProductContext';
 import { useCart } from '../context/CartContext';
 import { updatePageSEO } from '../utils/seo';
 import { getPricingDetails, formatPrice } from '../utils/pricing';
+import { parseProductDimensions } from '../utils/productCategories';
 import { getProductWhatsAppLink, getProductWhatsAppOrderLink, trackWhatsAppConversion } from '../utils/whatsapp';
 import {
   MessageCircle,
@@ -14,7 +15,6 @@ import {
   Truck,
   AlertCircle,
   PhoneCall,
-  Sparkles,
   ShoppingBag,
   Zap,
   ZoomIn,
@@ -24,6 +24,7 @@ import {
   RotateCcw,
 } from 'lucide-react';
 import { BUSINESS_CONFIG } from '../config/businessConfig';
+import { getCanonicalUrl } from '../config/seoConfig';
 import { CustomerReviewsSection } from '../components/common/CustomerReviewsSection';
 import { Breadcrumbs } from '../components/common/Breadcrumbs';
 import { AuthorTrustCard } from '../components/common/AuthorTrustCard';
@@ -248,11 +249,10 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({ productId 
           {/* Right Column: Details, Specs, Cart/Buy Now & WhatsApp Ordering */}
           <div className="w-full min-w-0 flex flex-col space-y-4 sm:space-y-5">
             {/* Product Title (H1) */}
-            <div className="space-y-1">
-              <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#C5A059]/15 text-[#8B6508] text-[11px] font-bold uppercase tracking-wider border border-[#C5A059]/30">
-                <Sparkles className="w-3 h-3 text-[#8B6508]" />
-                <span>Natural Narmada River Stone • Piece #{pieceNumber}</span>
-              </div>
+            <div className="space-y-1.5">
+              <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#8B6508] tabular-nums">
+                Natural Narmada River Stone · Piece #{pieceNumber}
+              </p>
               <h1 className="text-xl sm:text-2xl lg:text-3xl font-serif font-bold text-[#1A1A1A] leading-snug">
                 {product.name}
               </h1>
@@ -368,7 +368,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({ productId 
                     <div className="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-between text-xs text-emerald-900">
                       <span className="font-medium">Added {quantity} piece(s) to cart.</span>
                       <a
-                        href="/cart"
+                        href={getCanonicalUrl('/cart')}
                         onClick={(e) => {
                           e.preventDefault();
                           navigate('/cart');
@@ -437,50 +437,65 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({ productId 
                 </h2>
               </div>
               <dl className="divide-y divide-[#C5A059]/15 text-xs sm:text-sm">
-                <div className="grid grid-cols-3 gap-2 px-4 py-2.5">
-                  <dt className="text-stone-600 font-medium">Piece ID</dt>
-                  <dd className="col-span-2 font-bold text-[#1A1A1A]">#{pieceNumber} ({product.id.toUpperCase()})</dd>
-                </div>
-                <div className="grid grid-cols-3 gap-2 px-4 py-2.5">
-                  <dt className="text-stone-600 font-medium">Type</dt>
-                  <dd className="col-span-2 font-bold text-[#1A1A1A]">{productType}</dd>
-                </div>
-                <div className="grid grid-cols-3 gap-2 px-4 py-2.5">
-                  <dt className="text-stone-600 font-medium">Dimensions</dt>
-                  <dd className="col-span-2 font-bold text-[#1A1A1A]">{product.size}</dd>
-                </div>
-                <div className="grid grid-cols-3 gap-2 px-4 py-2.5">
-                  <dt className="text-stone-600 font-medium">Weight</dt>
-                  <dd className="col-span-2 font-bold text-[#1A1A1A]">{product.weight}</dd>
-                </div>
-                <div className="grid grid-cols-3 gap-2 px-4 py-2.5">
-                  <dt className="text-stone-600 font-medium">Stone &amp; Pattern</dt>
-                  <dd className="col-span-2 font-bold text-[#1A1A1A]">{product.markingType}</dd>
-                </div>
-                <div className="grid grid-cols-3 gap-2 px-4 py-2.5">
-                  <dt className="text-stone-600 font-medium">Jaladhari</dt>
-                  <dd className="col-span-2 font-bold text-[#1A1A1A]">
-                    {product.jaladhariIncluded ? 'Included' : 'Not Included'}
-                  </dd>
-                </div>
-                <div className="grid grid-cols-3 gap-2 px-4 py-2.5">
-                  <dt className="text-stone-600 font-medium">Packaging</dt>
-                  <dd className="col-span-2 font-bold text-[#1A1A1A]">
-                    Cushioned Wooden Box with Protective Wrapping
-                  </dd>
-                </div>
-                <div className="grid grid-cols-3 gap-2 px-4 py-2.5">
-                  <dt className="text-stone-600 font-medium">Origin</dt>
-                  <dd className="col-span-2 font-bold text-[#1A1A1A]">
-                    Narmada River, Bakawan, MP, India
-                  </dd>
-                </div>
-                {product.recommendedFor && (
-                  <div className="grid grid-cols-3 gap-2 px-4 py-2.5">
-                    <dt className="text-stone-600 font-medium">Recommended For</dt>
-                    <dd className="col-span-2 font-semibold text-[#1A1A1A]">{product.recommendedFor}</dd>
-                  </div>
-                )}
+                {(() => {
+                  const dims = parseProductDimensions(product);
+                  return (
+                    <>
+                      <div className="grid grid-cols-3 gap-2 px-4 py-2.5">
+                        <dt className="text-stone-600 font-medium">Piece ID</dt>
+                        <dd className="col-span-2 font-bold text-[#1A1A1A] tabular-nums">
+                          #{pieceNumber} ({product.id.toUpperCase()})
+                        </dd>
+                      </div>
+                      <div className="grid grid-cols-3 gap-2 px-4 py-2.5">
+                        <dt className="text-stone-600 font-medium">Category</dt>
+                        <dd className="col-span-2 font-bold text-[#1A1A1A]">{productType}</dd>
+                      </div>
+                      <div className="grid grid-cols-3 gap-2 px-4 py-2.5">
+                        <dt className="text-stone-600 font-medium">Shivling Size</dt>
+                        <dd className="col-span-2 font-bold text-[#1A1A1A] tabular-nums">
+                          {dims.shivlingDimension}
+                        </dd>
+                      </div>
+                      <div className="grid grid-cols-3 gap-2 px-4 py-2.5">
+                        <dt className="text-stone-600 font-medium">Jaladhari Dimensions</dt>
+                        <dd className="col-span-2 font-bold text-[#1A1A1A] tabular-nums">
+                          {dims.jaladhariDimension}
+                        </dd>
+                      </div>
+                      <div className="grid grid-cols-3 gap-2 px-4 py-2.5">
+                        <dt className="text-stone-600 font-medium">Measured Weight</dt>
+                        <dd className="col-span-2 font-bold text-[#1A1A1A] tabular-nums">
+                          {product.weight}
+                        </dd>
+                      </div>
+                      <div className="grid grid-cols-3 gap-2 px-4 py-2.5">
+                        <dt className="text-stone-600 font-medium">Stone &amp; Pattern</dt>
+                        <dd className="col-span-2 font-bold text-[#1A1A1A]">{product.markingType}</dd>
+                      </div>
+                      <div className="grid grid-cols-3 gap-2 px-4 py-2.5">
+                        <dt className="text-stone-600 font-medium">Packaging</dt>
+                        <dd className="col-span-2 font-bold text-[#1A1A1A]">
+                          Cushioned Wooden Box with Protective Foam &amp; Cloth
+                        </dd>
+                      </div>
+                      <div className="grid grid-cols-3 gap-2 px-4 py-2.5">
+                        <dt className="text-stone-600 font-medium">Origin</dt>
+                        <dd className="col-span-2 font-bold text-[#1A1A1A]">
+                          Narmada River, Bakawan, Barwaha, MP (451113), India
+                        </dd>
+                      </div>
+                      {product.recommendedFor && (
+                        <div className="grid grid-cols-3 gap-2 px-4 py-2.5">
+                          <dt className="text-stone-600 font-medium">Recommended For</dt>
+                          <dd className="col-span-2 font-semibold text-[#1A1A1A]">
+                            {product.recommendedFor}
+                          </dd>
+                        </div>
+                      )}
+                    </>
+                  );
+                })()}
               </dl>
             </div>
 
@@ -509,12 +524,39 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({ productId 
               )}
             </div>
 
-            {/* Natural Stone Variation Required Disclosure */}
+            {/* Natural Stone Variation Required Disclosure + Contextual Guide Link */}
             <div className="bg-amber-50/70 p-4 rounded-2xl border border-[#C5A059]/30 space-y-2 text-xs text-stone-700 leading-relaxed">
               <p className="font-bold text-[#1A1A1A]">Natural Stone Variation Disclosure</p>
               <p>
                 Every Narmadeshwar Shivling is naturally formed in the Narmada River. Each stone has its own unique shape, colour tone, natural markings, surface texture, and appearance — no two natural pieces are exactly identical. You can request live photos or video of the exact piece on WhatsApp before dispatch.
               </p>
+              {productType === 'Natural Narmadeshwar Shivling' && (
+                <p className="pt-1 border-t border-[#C5A059]/20">
+                  New to natural river stones? Read our complete guide on{' '}
+                  <a
+                    href={getCanonicalUrl('/blog/what-is-narmadeshwar-shivling')}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      navigate('/blog/what-is-narmadeshwar-shivling');
+                    }}
+                    className="text-[#8B6508] font-bold underline underline-offset-2 hover:text-[#5C4205]"
+                  >
+                    Original Narmadeshwar Shivling
+                  </a>{' '}
+                  formation, sizing, and daily care at{' '}
+                  <a
+                    href={getCanonicalUrl('/')}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      navigate('/');
+                    }}
+                    className="text-[#8B6508] font-bold underline underline-offset-2 hover:text-[#5C4205]"
+                  >
+                    Authentic Narmadeshwar
+                  </a>
+                  .
+                </p>
+              )}
             </div>
 
             {/* WhatsApp Ordering & Policy Links */}
@@ -528,7 +570,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({ productId 
               </p>
               <div className="flex flex-wrap gap-3 text-xs font-bold text-[#8B6508]">
                 <a
-                  href="/shipping-policy"
+                  href={getCanonicalUrl('/shipping-policy')}
                   onClick={(e) => {
                     e.preventDefault();
                     navigate('/shipping-policy');
@@ -538,7 +580,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({ productId 
                   <Truck className="w-3.5 h-3.5" /> Shipping Policy
                 </a>
                 <a
-                  href="/return-policy"
+                  href={getCanonicalUrl('/return-policy')}
                   onClick={(e) => {
                     e.preventDefault();
                     navigate('/return-policy');
@@ -548,7 +590,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({ productId 
                   <RotateCcw className="w-3.5 h-3.5" /> Return &amp; Replacement
                 </a>
                 <a
-                  href="/cancellation-policy"
+                  href={getCanonicalUrl('/cancellation-policy')}
                   onClick={(e) => {
                     e.preventDefault();
                     navigate('/cancellation-policy');
@@ -563,20 +605,20 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({ productId 
         </div>
       </section>
 
-      {/* Sacred Guides & Internal Linking for Product */}
+      {/* Related Articles & Devotional Guides */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-10">
         <div className="bg-white rounded-2xl border border-stone-200/80 p-6 sm:p-8 shadow-xs">
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 mb-6 border-b border-stone-100 pb-4">
             <div>
               <span className="text-[10px] uppercase font-bold text-[#8B6508] tracking-wider">
-                Devotional Learning
+                Related Articles • Devotional Learning
               </span>
               <h2 className="text-xl sm:text-2xl font-serif font-bold text-[#1A1A1A]">
-                Sacred Guides for Your Narmadeshwar Shivling
+                Related Articles for Natural Narmadeshwar Shivling
               </h2>
             </div>
             <a
-              href="/blog"
+              href={getCanonicalUrl('/blog')}
               onClick={(e) => {
                 e.preventDefault();
                 navigate('/blog');
@@ -590,7 +632,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({ productId 
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
             <a
-              href="/blog/what-is-narmadeshwar-shivling"
+              href={getCanonicalUrl('/blog/what-is-narmadeshwar-shivling')}
               onClick={(e) => {
                 e.preventDefault();
                 navigate('/blog/what-is-narmadeshwar-shivling');
@@ -598,15 +640,15 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({ productId 
               className="p-4 rounded-xl bg-[#FDFCF9] border border-stone-200 hover:border-[#C5A059] hover:shadow-xs transition-all cursor-pointer group block"
             >
               <h3 className="text-sm font-serif font-bold text-[#1A1A1A] group-hover:text-[#8B6508] transition-colors mb-1">
-                What Is an Original Shivling? →
+                Original Narmadeshwar Shivling Guide →
               </h3>
               <p className="text-xs text-stone-600 leading-relaxed">
-                Complete guide to natural Narmada stone formation, mineral traits, and care.
+                Complete guide to Natural Narmada Shivling formation in Bakawan, mineral traits, and care.
               </p>
             </a>
 
             <a
-              href="/blog/narmadeshwar-shivling-puja-vidhi-at-home"
+              href={getCanonicalUrl('/blog/narmadeshwar-shivling-puja-vidhi-at-home')}
               onClick={(e) => {
                 e.preventDefault();
                 navigate('/blog/narmadeshwar-shivling-puja-vidhi-at-home');
@@ -622,7 +664,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({ productId 
             </a>
 
             <a
-              href="/blog/how-to-identify-original-narmadeshwar-shivling"
+              href={getCanonicalUrl('/blog/how-to-identify-original-narmadeshwar-shivling')}
               onClick={(e) => {
                 e.preventDefault();
                 navigate('/blog/how-to-identify-original-narmadeshwar-shivling');
@@ -638,7 +680,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({ productId 
             </a>
 
             <a
-              href="/blog/narmadeshwar-shivling-size-for-home"
+              href={getCanonicalUrl('/blog/narmadeshwar-shivling-size-for-home')}
               onClick={(e) => {
                 e.preventDefault();
                 navigate('/blog/narmadeshwar-shivling-size-for-home');
@@ -646,7 +688,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({ productId 
               className="p-4 rounded-xl bg-[#FDFCF9] border border-stone-200 hover:border-[#C5A059] hover:shadow-xs transition-all cursor-pointer group block"
             >
               <h3 className="text-sm font-serif font-bold text-[#1A1A1A] group-hover:text-[#8B6508] transition-colors mb-1">
-                Size &amp; Weight Guide for Mandir →
+                Narmadeshwar Shivling from Bakawan Sizes →
               </h3>
               <p className="text-xs text-stone-600 leading-relaxed">
                 Understanding home mandir dimensions, Jaladhari proportions, and daily care.
@@ -682,7 +724,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({ productId 
                 </h2>
               </div>
               <a
-                href="/products"
+                href={getCanonicalUrl('/products')}
                 onClick={(e) => {
                   e.preventDefault();
                   navigate('/products');

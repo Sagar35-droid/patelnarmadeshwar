@@ -2,6 +2,7 @@ import React from 'react';
 import { X, MapPin, Package, Video, Image as ImageIcon, Star, Globe } from 'lucide-react';
 import type { CustomerReviewItem } from '../../data/reviewsData';
 import { getPurchaseWebsiteLabel } from '../../../shared/reviewsValidation';
+import { getPlayableVideoUrl } from '../../utils/reviewsApi';
 
 interface ReviewMediaModalProps {
   review: CustomerReviewItem | null;
@@ -18,8 +19,9 @@ export const ReviewMediaModal: React.FC<ReviewMediaModalProps> = ({
 }) => {
   if (!review) return null;
 
-  const photoSrc = review.photoUrl || review.image;
-  const hasVideo = Boolean(review.videoUrl);
+  const photoSrc = review.photoUrl || review.image || review.remoteImage;
+  const playableVideoUrl = getPlayableVideoUrl(review.videoUrl);
+  const hasVideo = Boolean(playableVideoUrl);
   const hasPhoto = Boolean(photoSrc);
   const rating = Math.min(5, Math.max(1, Math.round(review.rating || 5)));
 
@@ -104,9 +106,9 @@ export const ReviewMediaModal: React.FC<ReviewMediaModalProps> = ({
         </div>
 
         <div className="p-3 bg-black flex items-center justify-center max-h-[68vh] overflow-hidden">
-          {hasVideo && review.videoUrl && (activeTab === 'video' || !hasPhoto) ? (
+          {hasVideo && playableVideoUrl && (activeTab === 'video' || !hasPhoto) ? (
             <video
-              src={review.videoUrl}
+              src={playableVideoUrl}
               poster={photoSrc || undefined}
               controls
               playsInline

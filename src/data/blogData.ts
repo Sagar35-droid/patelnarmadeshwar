@@ -71,7 +71,7 @@ export const BLOG_POSTS: BlogPost[] = [
           'Cool Surface Touch: True river stone feels naturally cool when held at room temperature and warms slowly in the palm.',
           'Natural Embedded Patterns: Authentic Tilak or Janeyu bands are mineral veins within the stone itself, never sharp painted lines sitting on top of the surface.',
           'Colour Stability in Water: Clean water poured over natural stone deepens its natural sheen without washing off dye or leaving a chemical odour.',
-          'Transparent Provenance: Request exact photos or live video previews of the individual stone from Bakawan before dispatch, as shown in our [Natural Stone Identification Guide](/blog/how-to-identify-original-narmadeshwar-shivling).'
+          'Transparent Provenance: Request exact photos or live video previews of the individual stone from Bakawan before dispatch, as shown in our [Natural Stone Identification Guide](https://authenticnarmadeshwar.com/blog/how-to-identify-original-narmadeshwar-shivling).'
         ]
       },
       {
@@ -79,17 +79,17 @@ export const BLOG_POSTS: BlogPost[] = [
         body:
           'Selecting the right size depends primarily on where the Shivling will be placed and how comfortably you can perform daily Abhishek. Traditional household guidance often favours compact, thumb-sized pieces for home altars while reserving heavier stones for larger rooms or public shrines:',
         bullets: [
-          'Compact Home Sizes (1.5 to 2 Inches): Ideal for small home mandirs, apartments, or personal prayer shelves—such as our [1.5 Inch Shivling with 3 Inch Jaladhari](/products/product-1) (approx. 350 gm) and [2 Inch Shivling with 4 Inch Jaladhari](/products/product-3) (approx. 500 gm).',
-          'Medium Family Altar Sizes (3 to 4 Inches): Well suited for spacious household puja rooms and regular family Abhishek, including options like our [4 Inch Akhand Shivling](/products/product-6) and [4 Inch Shivling with 8 Inch Jaladhari](/products/product-13).',
-          'Larger Temple & Ashram Sizes (6 Inches and Above): Chosen for dedicated mandir halls, community shrines, and outdoor sacred spaces where generous water drainage and sturdy placement are available.'
+          'Compact Home Sizes (1.5 to 2 Inches): Ideal for small home mandirs, apartments, or personal prayer shelves—such as our [1.5 Inch Shivling with 3 Inch Jaladhari](https://authenticnarmadeshwar.com/products/product-1) (approx. 350 gm) and [2 Inch Shivling with 4 Inch Jaladhari](https://authenticnarmadeshwar.com/products/product-3) (approx. 500 gm).',
+          'Medium Family Altar Sizes (3 to 4 Inches): Well suited for spacious household puja rooms and regular family Abhishek, including options like our [4 Inch Akhand Shivling](https://authenticnarmadeshwar.com/products/product-6) and [4 Inch Shivling with 8 Inch Jaladhari](https://authenticnarmadeshwar.com/products/product-13).',
+          'Larger Temple & Ashram Sizes (6 Inches and Above): Chosen for dedicated mandir halls, community shrines, and outdoor sacred spaces where generous water drainage and sturdy placement are available—including our [6 Inch Shivling with 12 Inch Jaladhari](https://authenticnarmadeshwar.com/products/product-17) and [1 Foot Shivling with 2 Feet Brass Jaladhari Set](https://authenticnarmadeshwar.com/products/product-28).'
         ],
         callout:
-          'Measurements and weights vary naturally from piece to piece, so reviewing the listed dimensions of each individual item on our [Products Collection](/products) helps you match your altar shelf accurately.'
+          'Measurements and weights vary naturally from piece to piece, so reviewing the listed dimensions of each individual item on our [Original Narmadeshwar Shivling Collection](https://authenticnarmadeshwar.com/products) helps you match your altar shelf accurately.'
       },
       {
         heading: 'Shivling with Jaladhari',
         body:
-          'A Shivling is traditionally placed on a **Jaladhari** (also known as a Jalhari, Argha, or Peetham)—the channeled base platform that holds the stone upright and guides water and milk safely during Abhishek. Together, the Shivling and Jaladhari represent the harmonious union of Shiva and Shakti.\n\nWhen selecting a set, a practical proportion is choosing a Jaladhari whose length is roughly twice the height of the Shivling (for example, a 2-inch Shivling paired with a 4-inch Jaladhari). Depending on your preference, you can choose either a solid handcrafted brass base, a matching stone base, or an **Akhand Shivling** carved continuously from one unbroken piece of Narmada stone. In traditional Vastu practice, devotees typically orient the Jaladhari spout toward the North or East; you can read more in our [Jaladhari Placement Guide](/blog/shivling-with-jaladhari-importance-placement).'
+          'A Shivling is traditionally placed on a **Jaladhari** (also known as a Jalhari, Argha, or Peetham)—the channeled base platform that holds the stone upright and guides water and milk safely during Abhishek. Together, the Shivling and Jaladhari represent the harmonious union of Shiva and Shakti.\n\nWhen selecting a set, a practical proportion is choosing a Jaladhari whose length is roughly twice the height of the Shivling (for example, a 2-inch Shivling paired with a 4-inch Jaladhari). Depending on your preference, you can choose either a solid handcrafted brass base like our [3 Inch Shivling Set with Brass Jaladhari](https://authenticnarmadeshwar.com/products/product-35), a matching stone base, or an **Akhand Shivling** carved continuously from one unbroken piece of Narmada stone. In traditional Vastu practice, devotees typically orient the Jaladhari spout toward the North or East; you can read more in our [Jaladhari Placement Guide](https://authenticnarmadeshwar.com/blog/shivling-with-jaladhari-importance-placement).'
       },
       {
         heading: 'How to Care for and Clean a Natural Stone Shivling',
@@ -105,7 +105,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         heading: 'Why Devotees Explore Narmadeshwar Shivling from Bakawan',
         body:
-          'Located near Barwaha and roughly 65 km from Indore along the Narmada belt, **Bakawan** in Khargone district, Madhya Pradesh is widely known among pilgrims and temple committees for its long-standing connection with natural Narmada stones. Visiting or sourcing directly from Bakawan offers transparency regarding stone origin, weight, and size rather than buying anonymous mass-market listings.\n\nAt **Authentic Narmadeshwar**, founded by **Keshrilal Patel** in Bakawan (Madhya Pradesh – 451113), each stone is individually photographed, weighed, and packed in cushioned wooden boxes for safe delivery across India and worldwide destinations where courier service is available. Devotees can request live stone photos or videos on WhatsApp before confirming an order—learn more on our [About Bakawan](/about) and [Contact](/contact) pages.'
+          'Located near Barwaha and roughly 65 km from Indore along the Narmada belt, **Bakawan** in Khargone district, Madhya Pradesh is widely known among pilgrims and temple committees for its long-standing connection with natural Narmada stones. Visiting or sourcing directly from Bakawan offers transparency regarding stone origin, weight, and size rather than buying anonymous mass-market listings.\n\nAt [Authentic Narmadeshwar](https://authenticnarmadeshwar.com/), founded by **Keshrilal Patel** in Bakawan (Madhya Pradesh – 451113), each stone is individually photographed, weighed, and packed in cushioned wooden boxes for safe delivery across India and worldwide destinations where courier service is available. Devotees can request live stone photos or videos on WhatsApp before confirming an order—learn more on our [About Bakawan](https://authenticnarmadeshwar.com/about) and [Contact](https://authenticnarmadeshwar.com/contact) pages.'
       }
     ],
     faqs: [
@@ -143,7 +143,7 @@ export const BLOG_POSTS: BlogPost[] = [
       }
     ],
     conclusion:
-      'Choosing a **Narmadeshwar Shivling from Bakawan** begins with understanding its natural Narmada River formation, appreciating the unique character of each stone, and selecting a size and Jaladhari that suit your daily worship space.\n\nIf you are looking to **Buy Original Narmadeshwar Shivling** pieces with clearly stated dimensions, measured weights, and cushioned wooden box packaging, we invite you to browse our [Authentic Narmadeshwar Product Collection](/products). For personal guidance, size suggestions, or live stone photos and videos, reach out directly to **Keshrilal Patel** on WhatsApp at **+91 9301531448** or visit our [Enquiry Page](/enquiry).',
+      'Choosing a **Narmadeshwar Shivling from Bakawan** begins with understanding its natural Narmada River formation, appreciating the unique character of each stone, and selecting a size and Jaladhari that suit your daily worship space.\n\nIf you are looking to **Buy Original Narmadeshwar Shivling** pieces with clearly stated dimensions, measured weights, and cushioned wooden box packaging, we invite you to browse our [Authentic Narmadeshwar Product Collection](https://authenticnarmadeshwar.com/products). For personal guidance, size suggestions, or live stone photos and videos, reach out directly to **Keshrilal Patel** on WhatsApp at **+91 9301531448** or visit our [Enquiry Page](https://authenticnarmadeshwar.com/enquiry).',
     conclusionHindi:
       'बकावां से प्राप्त प्राकृतिक नर्मदेश्वर शिवलिंग की पहचान, सही आकार और जलहरी चयन की समझ आपके गृह मंदिर के लिए सही चुनाव करने में मदद करती है। अधिक जानकारी या लाइव फोटो के लिए +91 9301531448 पर व्हाट्सएप द्वारा संपर्क करें।',
     productCta: {
@@ -160,7 +160,7 @@ export const BLOG_POSTS: BlogPost[] = [
       'narmadeshwar-shivling-size-for-home',
       'narmada-river-shivling-bakawan-history'
     ],
-    relatedProductIds: ['product-1', 'product-3', 'product-6', 'product-13'],
+    relatedProductIds: ['product-1', 'product-3', 'product-6', 'product-13', 'product-17', 'product-35'],
     keywords: [
       'Original Narmadeshwar Shivling',
       'Natural Narmada Shivling',

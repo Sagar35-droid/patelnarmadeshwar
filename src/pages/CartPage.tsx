@@ -5,6 +5,7 @@ import { updatePageSEO } from '../utils/seo';
 import { formatPrice } from '../utils/pricing';
 import { getOrderWhatsAppLink, trackWhatsAppConversion } from '../utils/whatsapp';
 import { Breadcrumbs } from '../components/common/Breadcrumbs';
+import { getCanonicalUrl } from '../config/seoConfig';
 import {
   ShoppingBag,
   Trash2,
@@ -105,7 +106,7 @@ export const CartPage: React.FC = () => {
                   >
                     <div className="flex items-start sm:items-center gap-4 min-w-0">
                       <a
-                        href={`/products/${item.productId}`}
+                        href={getCanonicalUrl(`/products/${item.productId}`)}
                         onClick={(e) => {
                           e.preventDefault();
                           navigate(`/products/${item.productId}`);
@@ -127,7 +128,7 @@ export const CartPage: React.FC = () => {
 
                       <div className="min-w-0 space-y-1">
                         <a
-                          href={`/products/${item.productId}`}
+                          href={getCanonicalUrl(`/products/${item.productId}`)}
                           onClick={(e) => {
                             e.preventDefault();
                             navigate(`/products/${item.productId}`);
@@ -295,7 +296,7 @@ export const CartPage: React.FC = () => {
 
               <div className="text-[11px] text-center text-stone-500 flex items-center justify-center gap-3 pt-1">
                 <a
-                  href="/shipping-policy"
+                  href={getCanonicalUrl('/shipping-policy')}
                   onClick={(e) => {
                     e.preventDefault();
                     navigate('/shipping-policy');
@@ -306,7 +307,7 @@ export const CartPage: React.FC = () => {
                 </a>
                 <span>•</span>
                 <a
-                  href="/return-policy"
+                  href={getCanonicalUrl('/return-policy')}
                   onClick={(e) => {
                     e.preventDefault();
                     navigate('/return-policy');

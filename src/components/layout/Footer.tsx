@@ -1,6 +1,7 @@
 import React from 'react';
 import { useRouter } from '../../context/RouterContext';
 import { BUSINESS_CONFIG } from '../../config/businessConfig';
+import { getCanonicalUrl } from '../../config/seoConfig';
 import { getGeneralWhatsAppLink, trackWhatsAppConversion } from '../../utils/whatsapp';
 import { MessageCircle, Phone, Mail, MapPin, Clock, ShieldCheck, HeartHandshake } from 'lucide-react';
 
@@ -16,7 +17,7 @@ export const Footer: React.FC = () => {
           {/* Column 1: Brand Info */}
           <div className="space-y-4">
             <a
-              href="/"
+              href={getCanonicalUrl('/')}
               onClick={(e) => {
                 e.preventDefault();
                 navigate('/');
@@ -106,7 +107,7 @@ export const Footer: React.FC = () => {
             <ul className="space-y-2.5 text-xs">
               <li>
                 <a
-                  href="/"
+                  href={getCanonicalUrl('/')}
                   onClick={(e) => {
                     e.preventDefault();
                     navigate('/');
@@ -118,7 +119,7 @@ export const Footer: React.FC = () => {
               </li>
               <li>
                 <a
-                  href="/about"
+                  href={getCanonicalUrl('/about')}
                   onClick={(e) => {
                     e.preventDefault();
                     navigate('/about');
@@ -130,7 +131,7 @@ export const Footer: React.FC = () => {
               </li>
               <li>
                 <a
-                  href="/products"
+                  href={getCanonicalUrl('/products')}
                   onClick={(e) => {
                     e.preventDefault();
                     navigate('/products');
@@ -142,7 +143,7 @@ export const Footer: React.FC = () => {
               </li>
               <li>
                 <a
-                  href="/customer-reviews"
+                  href={getCanonicalUrl('/customer-reviews')}
                   onClick={(e) => {
                     e.preventDefault();
                     navigate('/customer-reviews');
@@ -154,7 +155,7 @@ export const Footer: React.FC = () => {
               </li>
               <li>
                 <a
-                  href="/blog"
+                  href={getCanonicalUrl('/blog')}
                   onClick={(e) => {
                     e.preventDefault();
                     navigate('/blog');
@@ -166,7 +167,7 @@ export const Footer: React.FC = () => {
               </li>
               <li>
                 <a
-                  href="/enquiry"
+                  href={getCanonicalUrl('/enquiry')}
                   onClick={(e) => {
                     e.preventDefault();
                     navigate('/enquiry');
@@ -178,7 +179,7 @@ export const Footer: React.FC = () => {
               </li>
               <li>
                 <a
-                  href="/faq"
+                  href={getCanonicalUrl('/faq')}
                   onClick={(e) => {
                     e.preventDefault();
                     navigate('/faq');
@@ -190,7 +191,7 @@ export const Footer: React.FC = () => {
               </li>
               <li>
                 <a
-                  href="/contact"
+                  href={getCanonicalUrl('/contact')}
                   onClick={(e) => {
                     e.preventDefault();
                     navigate('/contact');
@@ -211,7 +212,7 @@ export const Footer: React.FC = () => {
             <ul className="space-y-2.5 text-xs">
               <li>
                 <a
-                  href="/shipping-policy"
+                  href={getCanonicalUrl('/shipping-policy')}
                   onClick={(e) => {
                     e.preventDefault();
                     navigate('/shipping-policy');
@@ -223,7 +224,7 @@ export const Footer: React.FC = () => {
               </li>
               <li>
                 <a
-                  href="/return-policy"
+                  href={getCanonicalUrl('/return-policy')}
                   onClick={(e) => {
                     e.preventDefault();
                     navigate('/return-policy');
@@ -235,7 +236,7 @@ export const Footer: React.FC = () => {
               </li>
               <li>
                 <a
-                  href="/cancellation-policy"
+                  href={getCanonicalUrl('/cancellation-policy')}
                   onClick={(e) => {
                     e.preventDefault();
                     navigate('/cancellation-policy');
@@ -247,7 +248,7 @@ export const Footer: React.FC = () => {
               </li>
               <li>
                 <a
-                  href="/privacy-policy"
+                  href={getCanonicalUrl('/privacy-policy')}
                   onClick={(e) => {
                     e.preventDefault();
                     navigate('/privacy-policy');
@@ -259,7 +260,7 @@ export const Footer: React.FC = () => {
               </li>
               <li>
                 <a
-                  href="/terms-and-conditions"
+                  href={getCanonicalUrl('/terms-and-conditions')}
                   onClick={(e) => {
                     e.preventDefault();
                     navigate('/terms-and-conditions');
@@ -271,7 +272,7 @@ export const Footer: React.FC = () => {
               </li>
               <li>
                 <a
-                  href="/disclaimer"
+                  href={getCanonicalUrl('/disclaimer')}
                   onClick={(e) => {
                     e.preventDefault();
                     navigate('/disclaimer');

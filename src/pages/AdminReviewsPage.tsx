@@ -490,10 +490,12 @@ export const AdminReviewsPage: React.FC = () => {
   );
 
   const getEffectiveStatus = (r: CustomerReviewItem) => {
-    if (r.status === 'pending' || r.status === 'approved' || r.status === 'rejected') {
+    if (r.status === 'rejected') return 'rejected';
+    if (r.isPublished) return 'approved';
+    if (r.status === 'pending' || r.status === 'approved') {
       return r.status;
     }
-    return r.isPublished ? 'approved' : 'pending';
+    return 'pending';
   };
 
   const filteredReviews = useMemo(() => {

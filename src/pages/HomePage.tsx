@@ -4,17 +4,19 @@ import { HeroSection } from '../components/home/HeroSection';
 import { HomeCategorySection } from '../components/home/HomeCategorySection';
 import { FeaturedProducts } from '../components/home/FeaturedProducts';
 import { WhyChooseUs } from '../components/home/WhyChooseUs';
+import { WorkshopPackagingSection } from '../components/home/WorkshopPackagingSection';
 import { CustomerReviewsSection } from '../components/common/CustomerReviewsSection';
+import { CustomerSupportAssuranceSection } from '../components/common/CustomerSupportAssuranceSection';
 import { AssociatedWebsiteSection } from '../components/common/AssociatedWebsiteSection';
 import { HomeBlogPreviewSection } from '../components/home/HomeBlogPreviewSection';
 import { CustomSizeEnquirySection } from '../components/home/CustomSizeEnquirySection';
 import { AboutPreviewSection } from '../components/home/AboutPreviewSection';
 import { BakawanLocationSection } from '../components/home/BakawanLocationSection';
-import { AboutSagarSection } from '../components/home/AboutSagarSection';
+import { AboutFounderSection } from '../components/home/AboutSagarSection';
 import { HomeFAQSection, HOME_FAQS } from '../components/home/HomeFAQSection';
 import { useRouter } from '../context/RouterContext';
 import { getGeneralWhatsAppLink, trackWhatsAppConversion } from '../utils/whatsapp';
-import { MessageCircle, Sparkles, PhoneCall } from 'lucide-react';
+import { MessageCircle, PhoneCall } from 'lucide-react';
 import { PRODUCTS } from '../data/products';
 
 export const HomePage: React.FC = () => {
@@ -35,15 +37,15 @@ export const HomePage: React.FC = () => {
       description: 'Explore natural Narmadeshwar Shivlings, Jaladhari bases and puja sets from Bakawan, Madhya Pradesh. Measured weights, wooden packing & worldwide delivery.',
       keywords: [
         'Narmadeshwar Shivling',
-        'Original Narmada Shivling',
-        'Natural Narmadeshwar Shivling',
-        'Narmada River Shivling',
-        'Shivling with Jaladhari',
+        'Original Narmadeshwar Shivling',
+        'Natural Narmada Shivling',
+        'Narmadeshwar Shivling from Bakawan',
+        'Buy Original Narmadeshwar Shivling Online',
+        'Narmadeshwar Shivling with Jaladhari',
+        'Natural Narmada Stone Shivling',
         'Narmadeshwar Shivling for home temple',
-        'Narmada stone Shivling',
         'Narmadeshwar Shivling price',
         'Bakawan Shivling',
-        'Shivling online India',
         'शिवलिंग',
         'नर्मदेश्वर शिवलिंग',
         'नर्मदा शिवलिंग',
@@ -51,6 +53,7 @@ export const HomePage: React.FC = () => {
         'घर के लिए नर्मदेश्वर शिवलिंग'
       ],
       canonicalPath: '/',
+      ogImage: '/images/showcase/hero-shivling.jpg',
       itemListData: featuredItems,
       faqList: HOME_FAQS.map((faq) => ({
         question: faq.question,
@@ -63,56 +66,61 @@ export const HomePage: React.FC = () => {
 
   return (
     <main className="min-h-screen bg-white">
-      {/* 1. Hero Section with Exact Approved Headline & Verified Trust Highlights */}
+      {/* 1. Editorial Hero Showcase with Bakawan Origin & Trust Highlights */}
       <HeroSection />
 
-      {/* 2. Verified Product-Type Categories */}
+      {/* 2. Shop by Shivling Size & Product Category */}
       <HomeCategorySection />
 
-      {/* 3. Featured Products Collection */}
+      {/* 3. Featured Natural Shivling Collection */}
       <FeaturedProducts />
 
-      {/* 4. Why Choose Authentic Narmadeshwar (Strictly Verified Business Facts) */}
+      {/* 4. Why Choose Authentic Narmadeshwar */}
       <WhyChooseUs />
 
-      {/* 5. Customer Reviews Section with Genuine Devotee Testimonials */}
+      {/* 5. Bakawan Workshop Selection & Cushioned Wooden Box Packaging */}
+      <WorkshopPackagingSection />
+
+      {/* 6. Real Customer Reviews & Videos */}
       <CustomerReviewsSection />
 
-      {/* 5b. Our Associated Website (Keshrilal Patel's Official Websites Disclosure) */}
+      {/* 7. Customer Support & After-Sales Assurance */}
+      <CustomerSupportAssuranceSection variant="ivory" />
+
+      {/* 8. Our Associated Website (Keshrilal Patel Disclosure) */}
       <AssociatedWebsiteSection variant="light" />
 
-      {/* 6. Sacred Knowledge & Devotee Guides (Blog Preview with English & Hindi links) */}
+      {/* 8. Related Articles & Sacred Knowledge */}
       <HomeBlogPreviewSection />
 
-      {/* 7. Custom Size Enquiry Section */}
+      {/* 9. Custom Size Enquiry Callout */}
       <CustomSizeEnquirySection />
 
-      {/* 8. Narmadeshwar Shivling Characteristics & Sacred Origin */}
+      {/* 10. Original Narmadeshwar Characteristics & Importance */}
       <AboutPreviewSection />
 
-      {/* 9. Bakawan Location & Map Section */}
+      {/* 11. About Founder Keshrilal Patel & Bakawan Heritage */}
+      <AboutFounderSection />
+
+      {/* 12. Bakawan Location & Map */}
       <BakawanLocationSection />
 
-      {/* 10. About Authentic Narmadeshwar (Artisan Background & Heritage) */}
-      <AboutSagarSection />
-
-      {/* 11. Sacred Knowledge & FAQ Section */}
+      {/* 13. Sacred Knowledge & FAQ Section */}
       <HomeFAQSection />
 
-      {/* 12. Final Devotional Call to Action */}
-      <section className="py-16 bg-gradient-to-br from-[#2D241E] via-[#1A1A1A] to-[#2D241E] text-white relative overflow-hidden border-t-2 border-[#C5A059]">
-        <div className="max-w-5xl mx-auto px-4 text-center space-y-6 relative z-10">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#C5A059]/20 border border-[#C5A059]/40 text-[#C5A059] text-xs font-semibold">
-            <Sparkles className="w-4 h-4 text-[#C5A059]" />
-            <span>हर हर महादेव • बकावां, मध्य प्रदेश</span>
-          </div>
+      {/* 14. Final Devotional WhatsApp Call to Action */}
+      <section className="py-16 bg-[#1A1A1A] text-white relative overflow-hidden border-t-2 border-[#C5A059]">
+        <div className="max-w-5xl mx-auto px-4 text-center space-y-5 relative z-10">
+          <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#C5A059]">
+            हर हर महादेव · बकावां, मध्य प्रदेश
+          </p>
 
-          <h2 className="text-3xl sm:text-5xl font-serif font-extrabold tracking-tight">
+          <h2 className="text-3xl sm:text-5xl font-serif font-bold tracking-tight text-balance">
             आज ही अपने घर के लिए पवित्र नर्मदेश्वर शिवलिंग चुनें
           </h2>
 
           <p className="text-stone-300 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
-            Explore our authentic collection of natural Narmada River stone Shivlings from Bakawan, Madhya Pradesh. Direct consultation, video preview, and guidance available on WhatsApp.
+            Explore our authentic collection of natural Narmada River stone Shivlings from Bakawan, Madhya Pradesh. Direct consultation, live photo/video inspection, and payment options discussed on WhatsApp.
           </p>
 
           <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-4">
@@ -121,15 +129,16 @@ export const HomePage: React.FC = () => {
               onClick={() => trackWhatsAppConversion()}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full sm:w-auto px-8 py-4 rounded-xl bg-[#25D366] hover:bg-[#1ebd59] text-white font-bold text-sm sm:text-base shadow-xl transition-all flex items-center justify-center gap-2"
+              className="w-full sm:w-auto px-8 py-4 rounded-xl bg-[#25D366] hover:bg-[#128C7E] text-white font-bold text-sm sm:text-base shadow-lg transition-colors flex items-center justify-center gap-2 whitespace-nowrap"
             >
               <MessageCircle className="w-5 h-5 fill-white" />
               <span>WhatsApp पर सीधे बात करें</span>
             </a>
 
             <button
+              type="button"
               onClick={() => navigate('/enquiry')}
-              className="w-full sm:w-auto px-8 py-4 rounded-xl bg-white hover:bg-[#F3EFE9] text-[#1A1A1A] font-bold text-sm sm:text-base shadow-lg transition-all flex items-center justify-center gap-2 cursor-pointer border border-[#C5A059]"
+              className="w-full sm:w-auto px-8 py-4 rounded-xl bg-white hover:bg-[#F3EFE9] text-[#1A1A1A] font-bold text-sm sm:text-base shadow-md transition-colors flex items-center justify-center gap-2 cursor-pointer border border-[#C5A059] whitespace-nowrap"
             >
               <PhoneCall className="w-4 h-4 text-[#8B6508]" />
               <span>Enquiry Form भरें</span>

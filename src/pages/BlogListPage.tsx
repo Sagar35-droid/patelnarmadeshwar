@@ -4,7 +4,7 @@ import { BLOG_POSTS } from '../data/blogData';
 import { updatePageSEO } from '../utils/seo';
 import { Breadcrumbs } from '../components/common/Breadcrumbs';
 import { AuthorTrustCard } from '../components/common/AuthorTrustCard';
-import { SITE_URL } from '../config/seoConfig';
+import { SITE_URL, getCanonicalUrl } from '../config/seoConfig';
 import { getGeneralWhatsAppLink, trackWhatsAppConversion } from '../utils/whatsapp';
 import {
   Clock,
@@ -107,7 +107,7 @@ export const BlogListPage: React.FC = () => {
           </p>
           <div className="pt-2 flex items-center justify-center gap-2.5 flex-wrap">
             <a
-              href="/blog"
+              href={getCanonicalUrl('/blog')}
               onClick={(e) => {
                 e.preventDefault();
                 navigate('/blog');
@@ -121,7 +121,7 @@ export const BlogListPage: React.FC = () => {
               English Guides
             </a>
             <a
-              href="/hi/blog"
+              href={getCanonicalUrl('/hi/blog')}
               onClick={(e) => {
                 e.preventDefault();
                 navigate('/hi/blog');
@@ -144,7 +144,7 @@ export const BlogListPage: React.FC = () => {
         <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10">
           <div className="bg-[#242424] rounded-2xl p-6 sm:p-8 border border-[#C5A059]/35 flex flex-col lg:flex-row items-center gap-6 sm:gap-8">
             <a
-              href={pillarPost.canonicalUrlPath || `/blog/${pillarPost.slug}`}
+              href={getCanonicalUrl(pillarPost.canonicalUrlPath || `/blog/${pillarPost.slug}`)}
               onClick={(e) => {
                 e.preventDefault();
                 navigate(pillarPost.canonicalUrlPath || `/blog/${pillarPost.slug}`);
@@ -182,7 +182,7 @@ export const BlogListPage: React.FC = () => {
               </div>
               <h2 className="text-2xl sm:text-3xl font-serif font-bold text-[#F5F2EB] leading-tight">
                 <a
-                  href={pillarPost.canonicalUrlPath || `/blog/${pillarPost.slug}`}
+                  href={getCanonicalUrl(pillarPost.canonicalUrlPath || `/blog/${pillarPost.slug}`)}
                   onClick={(e) => {
                     e.preventDefault();
                     navigate(pillarPost.canonicalUrlPath || `/blog/${pillarPost.slug}`);
@@ -209,7 +209,7 @@ export const BlogListPage: React.FC = () => {
                 </span>
                 <div className="flex flex-wrap items-center gap-3">
                   <a
-                    href={pillarPost.canonicalUrlPath || `/blog/${pillarPost.slug}`}
+                    href={getCanonicalUrl(pillarPost.canonicalUrlPath || `/blog/${pillarPost.slug}`)}
                     onClick={(e) => {
                       e.preventDefault();
                       navigate(pillarPost.canonicalUrlPath || `/blog/${pillarPost.slug}`);
@@ -220,7 +220,7 @@ export const BlogListPage: React.FC = () => {
                     <ArrowRight className="w-4 h-4" />
                   </a>
                   <a
-                    href="/products"
+                    href={getCanonicalUrl('/products')}
                     onClick={(e) => {
                       e.preventDefault();
                       navigate('/products');
@@ -276,7 +276,7 @@ export const BlogListPage: React.FC = () => {
                 className="bg-[#242424] rounded-2xl border border-[#C5A059]/20 hover:border-[#C5A059]/60 transition-all duration-300 flex flex-col overflow-hidden group"
               >
                 <a
-                  href={postHref}
+                  href={getCanonicalUrl(postHref)}
                   onClick={(e) => {
                     e.preventDefault();
                     navigate(postHref);
@@ -324,7 +324,7 @@ export const BlogListPage: React.FC = () => {
 
                     <h2 className="text-lg sm:text-xl font-serif font-bold text-[#F5F2EB] group-hover:text-[#C5A059] transition-colors leading-snug line-clamp-2">
                       <a
-                        href={postHref}
+                        href={getCanonicalUrl(postHref)}
                         onClick={(e) => {
                           e.preventDefault();
                           navigate(postHref);
@@ -344,7 +344,7 @@ export const BlogListPage: React.FC = () => {
                       By {post.author.name.split('—')[0].trim()}
                     </span>
                     <a
-                      href={postHref}
+                      href={getCanonicalUrl(postHref)}
                       onClick={(e) => {
                         e.preventDefault();
                         navigate(postHref);
@@ -373,7 +373,7 @@ export const BlogListPage: React.FC = () => {
           </div>
           <div className="flex flex-wrap items-center gap-3 shrink-0">
             <a
-              href="/products"
+              href={getCanonicalUrl('/products')}
               onClick={(e) => {
                 e.preventDefault();
                 navigate('/products');

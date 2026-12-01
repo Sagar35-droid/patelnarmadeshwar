@@ -94,11 +94,33 @@ async function parseJsonSafe(res: Response): Promise<Record<string, unknown>> {
   }
 }
 
+export function getPlayableVideoUrl(url?: string | null): string | undefined {
+  if (!url || !url.trim()) return undefined;
+  const trimmed = url.trim();
+  try {
+    const parsed = new URL(trimmed);
+    if (
+      (parsed.hostname === 'ik.imagekit.io' || parsed.hostname.endsWith('.imagekit.io')) &&
+      !parsed.searchParams.has('tr')
+    ) {
+      parsed.searchParams.set('tr', 'orig-true');
+      return parsed.toString();
+    }
+  } catch {
+    // Keep non-URL/relative paths as-is
+  }
+  return trimmed;
+}
+
 export async function fetchPublishedReviews(): Promise<{
   reviews: CustomerReviewItem[];
   configured: boolean;
 }> {
   const res = await fetch('/api/reviews', { credentials: 'same-origin' });
+  const ct = res.headers.get('content-type') || '';
+  if (!ct.includes('application/json')) {
+    throw new Error(`Reviews API returned unexpected content (${res.status}).`);
+  }
   const data = await parseJsonSafe(res);
   if (!res.ok) {
     throw new Error(String(data.error || 'Failed to load customer reviews.'));

@@ -7,6 +7,7 @@ import { useRouter } from '../context/RouterContext';
 import { BUSINESS_CONFIG } from '../config/businessConfig';
 import { trackWhatsAppConversion } from '../utils/whatsapp';
 import { Breadcrumbs } from '../components/common/Breadcrumbs';
+import { CustomerSupportAssuranceSection } from '../components/common/CustomerSupportAssuranceSection';
 import { AssociatedWebsiteSection } from '../components/common/AssociatedWebsiteSection';
 import { ReviewCard } from '../components/reviews/ReviewCard';
 import { ReviewMediaModal } from '../components/reviews/ReviewMediaModal';
@@ -60,7 +61,7 @@ export const CustomerReviewsPage: React.FC = () => {
     const q = searchQuery.trim().toLowerCase();
     return reviews.filter((r) => {
       const hasVideo = Boolean(r.videoUrl);
-      const hasPhoto = Boolean(r.photoUrl || r.image);
+      const hasPhoto = Boolean(r.photoUrl || r.image || r.remoteImage);
       if (filter === 'video' && !hasVideo) return false;
       if (filter === 'photo' && !hasPhoto) return false;
       if (q) {
@@ -72,7 +73,7 @@ export const CustomerReviewsPage: React.FC = () => {
   }, [reviews, filter, searchQuery]);
 
   const videoCount = useMemo(() => reviews.filter((r) => Boolean(r.videoUrl)).length, [reviews]);
-  const photoCount = useMemo(() => reviews.filter((r) => Boolean(r.photoUrl || r.image)).length, [reviews]);
+  const photoCount = useMemo(() => reviews.filter((r) => Boolean(r.photoUrl || r.image || r.remoteImage)).length, [reviews]);
 
   return (
     <main className="min-h-screen bg-[#1A1A1A] text-white pb-20">
@@ -289,8 +290,11 @@ export const CustomerReviewsPage: React.FC = () => {
         </div>
       </section>
 
+      {/* Customer Support & After-Sales Assurance */}
+      <CustomerSupportAssuranceSection variant="dark" className="mt-12" />
+
       {/* Our Associated Website Section */}
-      <AssociatedWebsiteSection variant="dark" className="mt-12" />
+      <AssociatedWebsiteSection variant="dark" />
 
       <ReviewMediaModal
         review={selectedReview}

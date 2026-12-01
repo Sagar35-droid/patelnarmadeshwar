@@ -1,5 +1,5 @@
 /**
- * Sagar Narmadeshwar Shivling - Comprehensive SEO & Bilingual Keyword Strategy
+ * Authentic Narmadeshwar - Comprehensive SEO & Bilingual Keyword Strategy
  * Covers: English Commercial, Hindi (Devanagari), Hinglish / Roman Hindi, Long-tail & Search Intent Mappings.
  * Aligned with authentic sourcing from Bakawan, Khargone, Madhya Pradesh.
  */
@@ -172,7 +172,7 @@ export const KEYWORD_MAPPINGS: KeywordMapping[] = [
       { text: 'Size Guide for Home', textHindi: 'घर के लिए सही आकार गाइड', targetUrl: '/blog/narmadeshwar-shivling-size-for-home' },
       { text: 'Safe Online Buying Guide', textHindi: 'ऑनलाइन खरीदारी गाइड', targetUrl: '/blog/buy-narmadeshwar-shivling-online-buying-guide' }
     ],
-    contentSummary: 'Catalog of 40 authentic Narmadeshwar Shivlings with transparent pricing, weights, dimensions, and brass Jaladhari sets.'
+    contentSummary: 'Catalog of 38 authentic Narmadeshwar Shivlings with transparent pricing, weights, dimensions, and brass Jaladhari sets.'
   },
 
   // 3. Blog Index Page
@@ -458,7 +458,7 @@ export const KEYWORD_MAPPINGS: KeywordMapping[] = [
     internalLinks: [
       { text: 'Size Guide for Home', textHindi: 'घर के लिए सही आकार', targetUrl: '/blog/narmadeshwar-shivling-size-for-home' },
       { text: 'Safe Online Buying Guide', textHindi: 'ऑनलाइन खरीद मार्गदर्शिका', targetUrl: '/blog/buy-narmadeshwar-shivling-online-buying-guide' },
-      { text: 'Explore All 40 Varieties', textHindi: 'सभी 40 किस्में देखें', targetUrl: '/products' }
+      { text: 'Explore All 38 Varieties', textHindi: 'सभी 38 किस्में देखें', targetUrl: '/products' }
     ],
     contentSummary: 'Objective breakdown of natural price drivers: stone weight, clarity of natural Janeyu/Tilak markings, and brass Jaladhari weight.'
   },

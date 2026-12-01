@@ -1,6 +1,7 @@
 import React from 'react';
 import { useRouter } from '../../context/RouterContext';
-import { BookOpen, CheckCircle2, ArrowRight } from 'lucide-react';
+import { getCanonicalUrl } from '../../config/seoConfig';
+import { CheckCircle2, ArrowRight } from 'lucide-react';
 
 export const AboutPreviewSection: React.FC = () => {
   const { navigate } = useRouter();
@@ -13,12 +14,11 @@ export const AboutPreviewSection: React.FC = () => {
           
           {/* Left Text Intro */}
           <div className="lg:col-span-7 space-y-5">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F3EFE9] border border-[#C5A059]/30 text-[#C5A059] text-xs font-bold uppercase tracking-wider">
-              <BookOpen className="w-4 h-4 text-[#C5A059]" />
-              <span>नर्मदेश्वर शिवलिंग की पूरी जानकारी</span>
-            </div>
+            <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#8B6508]">
+              नर्मदेश्वर शिवलिंग की पूरी जानकारी · Sacred Geology
+            </p>
 
-            <h2 className="text-3xl sm:text-4xl font-serif font-bold text-[#1A1A1A] leading-tight">
+            <h2 className="text-3xl sm:text-4xl font-serif font-bold text-[#1A1A1A] leading-tight text-balance">
               नर्मदेश्वर शिवलिंग क्या है और इसका महत्व
             </h2>
 
@@ -45,14 +45,29 @@ export const AboutPreviewSection: React.FC = () => {
               ))}
             </div>
 
-            <div className="pt-3">
-              <button
-                onClick={() => navigate('/about')}
+            <div className="pt-3 flex flex-wrap items-center gap-3">
+              <a
+                href={getCanonicalUrl('/blog/what-is-narmadeshwar-shivling')}
+                onClick={(e) => {
+                  e.preventDefault();
+                  navigate('/blog/what-is-narmadeshwar-shivling');
+                }}
                 className="px-6 py-3.5 rounded-lg bg-[#1A1A1A] hover:bg-black text-white font-bold text-xs sm:text-sm shadow-md transition-all inline-flex items-center gap-2 cursor-pointer"
               >
-                <span>संपूर्ण विस्तृत जानकारी पढ़ें (Read Full Guide)</span>
-                <ArrowRight className="w-4 h-4" />
-              </button>
+                <span>Original Narmadeshwar Shivling — Complete Guide</span>
+                <ArrowRight className="w-4 h-4 text-[#C5A059]" />
+              </a>
+              <a
+                href={getCanonicalUrl('/about')}
+                onClick={(e) => {
+                  e.preventDefault();
+                  navigate('/about');
+                }}
+                className="px-5 py-3.5 rounded-lg bg-[#F3EFE9] hover:bg-[#EAE1D3] text-[#1A1A1A] border border-[#C5A059]/40 font-bold text-xs sm:text-sm transition-all inline-flex items-center gap-2 cursor-pointer"
+              >
+                <span>बकावां परिचय (About Us)</span>
+                <ArrowRight className="w-4 h-4 text-[#8B6508]" />
+              </a>
             </div>
 
           </div>

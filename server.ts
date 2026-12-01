@@ -411,15 +411,55 @@ async function startServer() {
     });
   });
 
-  app.get('/api/reviews', (_req: Request, res: Response) => {
+  const LIVE_PUBLIC_REVIEWS_URL = 'https://authenticnarmadeshwar.com/api/reviews';
+  const LIVE_CACHE_TTL_MS = 5 * 60 * 1000;
+  let liveReviewsCache: { fetchedAt: number; reviews: ReturnType<typeof serializePublicReview>[] } | null = null;
+
+  async function fetchLivePublishedReviewsReadOnly(): Promise<ReturnType<typeof serializePublicReview>[]> {
+    const now = Date.now();
+    if (liveReviewsCache && now - liveReviewsCache.fetchedAt < LIVE_CACHE_TTL_MS) {
+      return liveReviewsCache.reviews;
+    }
+    try {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 3500);
+      const res = await fetch(LIVE_PUBLIC_REVIEWS_URL, {
+        method: 'GET',
+        headers: { Accept: 'application/json' },
+        signal: controller.signal,
+      }).finally(() => clearTimeout(timer));
+      if (!res.ok) return liveReviewsCache?.reviews || [];
+      const data = (await res.json()) as { reviews?: ReturnType<typeof serializePublicReview>[] };
+      const list = Array.isArray(data.reviews) ? data.reviews : [];
+      liveReviewsCache = { fetchedAt: now, reviews: list };
+      return list;
+    } catch {
+      return liveReviewsCache?.reviews || [];
+    }
+  }
+
+  app.get('/api/reviews', async (_req: Request, res: Response) => {
     const store = readLocalStore();
-    const published = store.reviews
-      .filter((r) => r.isPublished && resolveStatus(r) === 'approved')
-      .sort((a, b) => a.displayOrder - b.displayOrder || b.createdAt.localeCompare(a.createdAt));
+    const localPublished = store.reviews
+      .filter((r) => Boolean(r.isPublished) && resolveStatus(r) !== 'rejected')
+      .sort(
+        (a, b) =>
+          (Number(a.displayOrder) || 0) - (Number(b.displayOrder) || 0) ||
+          String(b.createdAt || '').localeCompare(String(a.createdAt || ''))
+      )
+      .map(serializePublicReview);
+
+    const localIds = new Set(localPublished.map((r) => r.id));
+    const livePublished = await fetchLivePublishedReviewsReadOnly();
+    const merged = [
+      ...localPublished,
+      ...livePublished.filter((r) => r && r.id && !localIds.has(r.id)),
+    ];
+
     res.json({
-      reviews: published.map(serializePublicReview),
+      reviews: merged,
       configured: true,
-      storageProvider: 'local-d1-imagekit',
+      storageProvider: merged.length > localPublished.length ? 'live-d1-readonly-preview' : 'local-d1-imagekit',
     });
   });
 

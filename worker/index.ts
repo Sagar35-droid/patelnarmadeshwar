@@ -357,7 +357,11 @@ async function handleImageKitUpload(request: Request, url: URL, env: Env): Promi
   });
 }
 
+let schemaInitialized = false;
+
 async function ensureSchema(db: D1Database): Promise<void> {
+  if (schemaInitialized) return;
+
   await db
     .prepare(
       `CREATE TABLE IF NOT EXISTS customer_reviews (
@@ -391,57 +395,59 @@ async function ensureSchema(db: D1Database): Promise<void> {
     )
     .run();
 
-  // Safely add columns to pre-existing D1 databases without deleting existing rows
-  const cols = await db.prepare(`PRAGMA table_info(customer_reviews)`).all<{ name: string }>();
-  const colNames = new Set((cols.results || []).map((c) => c.name));
+  // Safely add columns to pre-existing D1 databases without deleting or overwriting existing rows
+  try {
+    const cols = await db.prepare(`PRAGMA table_info(customer_reviews)`).all<{ name: string }>();
+    const colNames = new Set((cols.results || []).map((c) => c.name));
 
-  if (!colNames.has('status')) {
-    await db
-      .prepare(`ALTER TABLE customer_reviews ADD COLUMN status TEXT NOT NULL DEFAULT 'approved'`)
-      .run();
-  }
-  if (!colNames.has('source')) {
-    await db
-      .prepare(`ALTER TABLE customer_reviews ADD COLUMN source TEXT NOT NULL DEFAULT 'admin'`)
-      .run();
-  }
-  if (!colNames.has('video_url')) {
-    await db.prepare(`ALTER TABLE customer_reviews ADD COLUMN video_url TEXT`).run();
-  }
-  if (!colNames.has('photo_url')) {
-    await db.prepare(`ALTER TABLE customer_reviews ADD COLUMN photo_url TEXT`).run();
-  }
-  if (!colNames.has('video_file_id')) {
-    await db.prepare(`ALTER TABLE customer_reviews ADD COLUMN video_file_id TEXT`).run();
-  }
-  if (!colNames.has('photo_file_id')) {
-    await db.prepare(`ALTER TABLE customer_reviews ADD COLUMN photo_file_id TEXT`).run();
-  }
-  if (!colNames.has('purchase_website')) {
-    await db
-      .prepare(
-        `ALTER TABLE customer_reviews ADD COLUMN purchase_website TEXT NOT NULL DEFAULT 'authentic_narmadeshwar'`
-      )
-      .run();
-  }
-  if (!colNames.has('website_verified')) {
-    await db
-      .prepare(`ALTER TABLE customer_reviews ADD COLUMN website_verified INTEGER NOT NULL DEFAULT 0`)
-      .run();
-    // Preserve publishability of pre-existing admin/published reviews on upgrade
-    await db
-      .prepare(
-        `UPDATE customer_reviews SET website_verified = 1 WHERE source = 'admin' OR is_published = 1`
-      )
-      .run();
+    if (!colNames.has('status')) {
+      await db
+        .prepare(`ALTER TABLE customer_reviews ADD COLUMN status TEXT NOT NULL DEFAULT 'approved'`)
+        .run();
+    }
+    if (!colNames.has('source')) {
+      await db
+        .prepare(`ALTER TABLE customer_reviews ADD COLUMN source TEXT NOT NULL DEFAULT 'admin'`)
+        .run();
+    }
+    if (!colNames.has('video_url')) {
+      await db.prepare(`ALTER TABLE customer_reviews ADD COLUMN video_url TEXT`).run();
+    }
+    if (!colNames.has('photo_url')) {
+      await db.prepare(`ALTER TABLE customer_reviews ADD COLUMN photo_url TEXT`).run();
+    }
+    if (!colNames.has('video_file_id')) {
+      await db.prepare(`ALTER TABLE customer_reviews ADD COLUMN video_file_id TEXT`).run();
+    }
+    if (!colNames.has('photo_file_id')) {
+      await db.prepare(`ALTER TABLE customer_reviews ADD COLUMN photo_file_id TEXT`).run();
+    }
+    if (!colNames.has('purchase_website')) {
+      await db
+        .prepare(
+          `ALTER TABLE customer_reviews ADD COLUMN purchase_website TEXT NOT NULL DEFAULT 'authentic_narmadeshwar'`
+        )
+        .run();
+    }
+    if (!colNames.has('website_verified')) {
+      await db
+        .prepare(`ALTER TABLE customer_reviews ADD COLUMN website_verified INTEGER NOT NULL DEFAULT 0`)
+        .run();
+    }
+  } catch (err) {
+    console.warn('Non-fatal schema column check warning:', err);
   }
 
-  await db
-    .prepare(
-      `CREATE INDEX IF NOT EXISTS idx_customer_reviews_published_order
-       ON customer_reviews (is_published, status, display_order, created_at DESC)`
-    )
-    .run();
+  try {
+    await db
+      .prepare(
+        `CREATE INDEX IF NOT EXISTS idx_customer_reviews_published_order
+         ON customer_reviews (is_published, status, display_order, created_at DESC)`
+      )
+      .run();
+  } catch (err) {
+    console.warn('Non-fatal index creation warning:', err);
+  }
 
   await db
     .prepare(
@@ -452,24 +458,35 @@ async function ensureSchema(db: D1Database): Promise<void> {
       )`
     )
     .run();
+
+  schemaInitialized = true;
 }
 
 function resolvePurchaseWebsite(val?: string | null): PurchaseWebsite {
   return isValidPurchaseWebsite(val) ? val : 'authentic_narmadeshwar';
 }
 
+function resolveMediaUrl(primary?: string | null, legacyKey?: string | null): string | undefined {
+  if (primary && primary.trim()) return primary.trim();
+  const legacy = legacyKey?.trim();
+  if (legacy && (/^https?:\/\//i.test(legacy) || legacy.startsWith('/'))) {
+    return legacy;
+  }
+  return undefined;
+}
+
 function serializeReviewRow(row: ReviewRow, includeAdminFields: boolean) {
-  const videoUrl = row.video_url && row.video_url.trim() ? row.video_url.trim() : undefined;
-  const photoUrl = row.photo_url && row.photo_url.trim() ? row.photo_url.trim() : undefined;
+  const videoUrl = resolveMediaUrl(row.video_url, row.video_key);
+  const photoUrl = resolveMediaUrl(row.photo_url, row.photo_key);
   const purchaseWebsite = resolvePurchaseWebsite(row.purchase_website);
 
   const base = {
     id: row.id,
     customerName: row.customer_name,
     productName: row.product_name,
-    location: row.location,
-    reviewText: row.review_text,
-    rating: row.rating,
+    location: row.location || '',
+    reviewText: row.review_text || '',
+    rating: Number.isFinite(Number(row.rating)) ? Number(row.rating) : 5,
     mediaType: row.media_type,
     videoUrl,
     image: photoUrl,
@@ -481,10 +498,11 @@ function serializeReviewRow(row: ReviewRow, includeAdminFields: boolean) {
 
   if (!includeAdminFields) return base;
 
+  const rawStatus = typeof row.status === 'string' ? row.status.trim().toLowerCase() : '';
   const resolvedStatus =
-    row.status === 'pending' || row.status === 'approved' || row.status === 'rejected'
-      ? row.status
-      : row.is_published === 1
+    rawStatus === 'rejected'
+      ? 'rejected'
+      : row.is_published === 1 || rawStatus === 'approved' || rawStatus === 'published'
         ? 'approved'
         : 'pending';
 
@@ -496,12 +514,12 @@ function serializeReviewRow(row: ReviewRow, includeAdminFields: boolean) {
     photoMime: row.photo_mime,
     videoSize: row.video_size,
     photoSize: row.photo_size,
-    websiteVerified: row.website_verified === 1,
+    websiteVerified: row.website_verified === 1 || row.is_published === 1,
     status: resolvedStatus,
     source: row.source === 'customer' ? 'customer' : 'admin',
     isPublished: row.is_published === 1,
     permissionConfirmed: row.permission_confirmed === 1,
-    displayOrder: row.display_order,
+    displayOrder: row.display_order ?? 0,
     updatedAt: row.updated_at,
   };
 }
@@ -517,7 +535,7 @@ async function isAdminAuthorized(request: Request, env: Env): Promise<boolean> {
 export default {
   async fetch(request: Request, env: Env, _ctx: ExecutionContext): Promise<Response> {
     const url = new URL(request.url);
-    const { pathname } = url;
+    const pathname = url.pathname.length > 1 ? url.pathname.replace(/\/+$/, '') : url.pathname;
 
     // 1. Backend API Routes
     if (pathname.startsWith('/api/')) {
@@ -544,8 +562,9 @@ export default {
           await ensureSchema(env.DB);
           const result = await env.DB.prepare(
             `SELECT * FROM customer_reviews
-             WHERE is_published = 1 AND status = 'approved'
-             ORDER BY display_order ASC, created_at DESC`
+             WHERE is_published = 1
+               AND (status IS NULL OR TRIM(status) = '' OR LOWER(TRIM(status)) != 'rejected')
+             ORDER BY COALESCE(display_order, 0) ASC, created_at DESC`
           ).all<ReviewRow>();
           const rows = result.results || [];
           return jsonResponse({
@@ -817,7 +836,7 @@ export default {
           return jsonResponse({ review: created ? serializeReviewRow(created, true) : null }, 201);
         }
 
-        const reviewIdMatch = pathname.match(/^\/api\/admin\/reviews\/([a-f0-9-]{36})$/i);
+        const reviewIdMatch = pathname.match(/^\/api\/admin\/reviews\/([A-Za-z0-9_-]{1,128})$/);
         if (reviewIdMatch) {
           const id = reviewIdMatch[1];
           const existing = await env.DB.prepare('SELECT * FROM customer_reviews WHERE id = ?')
@@ -895,7 +914,7 @@ export default {
           }
         }
 
-        const moderateMatch = pathname.match(/^\/api\/admin\/reviews\/([a-f0-9-]{36})\/moderate$/i);
+        const moderateMatch = pathname.match(/^\/api\/admin\/reviews\/([A-Za-z0-9_-]{1,128})\/moderate$/);
         if (moderateMatch && request.method === 'PATCH') {
           const id = moderateMatch[1];
           const existing = await env.DB.prepare('SELECT * FROM customer_reviews WHERE id = ?')
@@ -970,7 +989,7 @@ export default {
           return jsonResponse({ review: updated ? serializeReviewRow(updated, true) : null });
         }
 
-        const publishMatch = pathname.match(/^\/api\/admin\/reviews\/([a-f0-9-]{36})\/publish$/i);
+        const publishMatch = pathname.match(/^\/api\/admin\/reviews\/([A-Za-z0-9_-]{1,128})\/publish$/);
         if (publishMatch && request.method === 'PATCH') {
           const id = publishMatch[1];
           const existing = await env.DB.prepare('SELECT * FROM customer_reviews WHERE id = ?')

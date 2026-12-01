@@ -1,5 +1,6 @@
 import React from 'react';
 import { useRouter } from '../../context/RouterContext';
+import { getCanonicalUrl } from '../../config/seoConfig';
 import { ChevronRight, Home } from 'lucide-react';
 
 export interface BreadcrumbItem {
@@ -48,7 +49,7 @@ export const Breadcrumbs: React.FC<BreadcrumbsProps> = ({
               <li key={idx} className="inline-flex items-center gap-1.5">
                 {idx === 0 ? (
                   <a
-                    href="/"
+                    href={getCanonicalUrl('/')}
                     onClick={(e) => {
                       e.preventDefault();
                       navigate('/');
@@ -76,7 +77,7 @@ export const Breadcrumbs: React.FC<BreadcrumbsProps> = ({
                   </span>
                 ) : (
                   <a
-                    href={item.path}
+                    href={getCanonicalUrl(item.path)}
                     onClick={(e) => {
                       e.preventDefault();
                       navigate(item.path!);
