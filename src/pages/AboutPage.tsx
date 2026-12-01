@@ -724,6 +724,21 @@ export const AboutPage: React.FC = () => {
               </p>
             </a>
             <a
+              href={getCanonicalUrl('/hi/blog/narmada-nadi-ka-shivling-bakawan-mahatva')}
+              onClick={(e) => {
+                e.preventDefault();
+                navigate('/hi/blog/narmada-nadi-ka-shivling-bakawan-mahatva');
+              }}
+              className="p-4 rounded-xl bg-[#FCFAF7] border border-[#C5A059]/25 hover:border-[#C5A059] transition-all block group"
+            >
+              <h3 className="text-sm font-serif font-bold text-[#1A1A1A] group-hover:text-[#8B6508] mb-1">
+                नर्मदा नदी का शिवलिंग व बकावां परंपरा →
+              </h3>
+              <p className="text-xs text-stone-600 leading-relaxed">
+                असली नर्मदा शिवलिंग की नदी उत्पत्ति, बकावां परंपरा और घर में पूजा-देखभाल की संपूर्ण जानकारी।
+              </p>
+            </a>
+            <a
               href={getCanonicalUrl('/blog/how-to-identify-original-narmadeshwar-shivling')}
               onClick={(e) => {
                 e.preventDefault();

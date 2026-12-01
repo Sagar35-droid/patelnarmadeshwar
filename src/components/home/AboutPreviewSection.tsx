@@ -19,7 +19,7 @@ export const AboutPreviewSection: React.FC = () => {
             </p>
 
             <h2 className="text-3xl sm:text-4xl font-serif font-bold text-[#1A1A1A] leading-tight text-balance">
-              नर्मदेश्वर शिवलिंग क्या है और इसका महत्व
+              नर्मदेश्वर शिवलिंग क्या है? Natural Narmada River Stone &amp; Significance
             </h2>
 
             <p className="text-[#2D2D2D] text-sm sm:text-base leading-relaxed">
@@ -27,14 +27,14 @@ export const AboutPreviewSection: React.FC = () => {
             </p>
 
             <p className="text-gray-600 text-sm leading-relaxed">
-              हिंदू धार्मिक परंपरा में शिवलिंग को भगवान शिव के प्रतीकात्मक स्वरूप के रूप में पूजा जाता है। प्राकृतिक रूप से बनने के कारण प्रत्येक शिवलिंग का आकार, रंग, बनावट और प्राकृतिक रेखाएं अनूठी होती हैं।
+              हिंदू धार्मिक परंपरा में शिवलिंग को भगवान शिव के प्रतीकात्मक स्वरूप के रूप में पूजा जाता है। प्राकृतिक रूप से बनने के कारण प्रत्येक असली नर्मदा शिवलिंग का आकार, रंग, बनावट और प्राकृतिक रेखाएं अनूठी होती हैं।
             </p>
 
             {/* Bullet Points */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
               {[
                 'प्राकृतिक रूप से प्राप्त नर्मदा पाषाण',
-                'चिकनी एवं प्राकृतिक चिकनी सतह',
+                'चिकनी एवं प्राकृतिक सतह',
                 'जनेऊ, तिलक व सूर्य रेखा निशान',
                 'दैनिक पूजा व गृह मंदिर हेतु आदर्श',
               ].map((item, idx) => (
@@ -56,6 +56,17 @@ export const AboutPreviewSection: React.FC = () => {
               >
                 <span>Original Narmadeshwar Shivling — Complete Guide</span>
                 <ArrowRight className="w-4 h-4 text-[#C5A059]" />
+              </a>
+              <a
+                href={getCanonicalUrl('/hi/blog/narmada-nadi-ka-shivling-bakawan-mahatva')}
+                onClick={(e) => {
+                  e.preventDefault();
+                  navigate('/hi/blog/narmada-nadi-ka-shivling-bakawan-mahatva');
+                }}
+                className="px-5 py-3.5 rounded-lg bg-[#F3EFE9] hover:bg-[#EAE1D3] text-[#1A1A1A] border border-[#C5A059]/40 font-bold text-xs sm:text-sm transition-all inline-flex items-center gap-2 cursor-pointer"
+              >
+                <span>नर्मदा नदी का शिवलिंग (हिंदी)</span>
+                <ArrowRight className="w-4 h-4 text-[#8B6508]" />
               </a>
               <a
                 href={getCanonicalUrl('/about')}

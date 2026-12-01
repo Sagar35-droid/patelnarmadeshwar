@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { updatePageSEO } from '../utils/seo';
 import { getEnquiryFormWhatsAppLink, trackWhatsAppConversion } from '../utils/whatsapp';
+import { Breadcrumbs } from '../components/common/Breadcrumbs';
 import { MessageCircle, Send, CheckCircle2, Sparkles, ShieldCheck } from 'lucide-react';
 
 export const EnquiryPage: React.FC = () => {
@@ -45,6 +46,7 @@ export const EnquiryPage: React.FC = () => {
 
   return (
     <main className="min-h-screen bg-[#FCFAF7] pb-20">
+      <Breadcrumbs items={[{ label: 'Enquiry Form', isCurrent: true }]} />
       
       {/* Header */}
       <section className="bg-[#1A1A1A] text-white py-14 border-b-2 border-[#C5A059]">

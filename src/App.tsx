@@ -44,8 +44,10 @@ function MainContent() {
     PageComponent = <HomePage />;
   } else if (normalizedPath === '/about') {
     PageComponent = <AboutPage />;
-  } else if (normalizedPath === '/products' || normalizedPath === '/product') {
+  } else if (normalizedPath === '/products') {
     PageComponent = <ProductsPage />;
+  } else if (normalizedPath === '/product') {
+    PageComponent = <ProductsPage noindex />;
   } else if (productId) {
     PageComponent = <ProductDetailPage productId={productId} />;
   } else if (normalizedPath === '/blog' || normalizedPath === '/hi/blog') {
@@ -68,7 +70,7 @@ function MainContent() {
     normalizedPath === '/my-orders' ||
     normalizedPath === '/track-order'
   ) {
-    PageComponent = <ProductsPage />;
+    PageComponent = <ProductsPage noindex />;
   } else if (normalizedPath === '/enquiry') {
     PageComponent = <EnquiryPage />;
   } else if (normalizedPath === '/contact') {

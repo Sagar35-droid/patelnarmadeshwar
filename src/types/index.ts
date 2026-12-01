@@ -69,6 +69,12 @@ export interface Product {
   inStock: boolean;
   recommendedFor?: string;
   pujaBenefits?: string[];
+  h1Title?: string;
+  seoTitle?: string;
+  seoDescription?: string;
+  imageAlt?: string;
+  recommendedBlogSlug?: string;
+  recommendedBlogTitle?: string;
   createdAt?: string;
   updatedAt?: string;
 }

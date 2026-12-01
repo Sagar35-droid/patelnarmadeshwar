@@ -99,7 +99,8 @@ export function getProductTypeCategory(product: Product): Exclude<ProductTypeCat
 }
 
 export function getProductSizeBucket(product: Product): Exclude<ProductSizeBucketId, 'all'> {
-  const s = (product.size || '').toLowerCase();
+  const { shivlingDimension } = parseProductDimensions(product);
+  const s = (shivlingDimension || product.size || '').toLowerCase();
   if (
     s.includes('6 inch') ||
     s.includes('9 inch') ||
@@ -110,6 +111,9 @@ export function getProductSizeBucket(product: Product): Exclude<ProductSizeBucke
     s.includes('1 ft')
   ) {
     return 'temple-ashram';
+  }
+  if (s.includes('1.5 inch') || s.includes('2 inch') || s.includes('1 inch')) {
+    return 'compact-home';
   }
   if (s.includes('3 inch') || s.includes('4 inch')) {
     return 'family-altar';

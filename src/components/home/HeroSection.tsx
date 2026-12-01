@@ -61,15 +61,15 @@ export const HeroSection: React.FC = () => {
             </p>
 
             <h1 className="text-3xl sm:text-5xl font-serif font-bold text-[#1A1A1A] leading-[1.14] tracking-tight text-balance max-w-2xl">
-              Original Narmadeshwar Shivling from the Sacred Narmada River
+              Original &amp; Natural Narmadeshwar Shivling from the Narmada River
             </h1>
 
             <p className="text-base sm:text-xl font-serif text-[#8B6508] font-medium max-w-2xl leading-relaxed">
-              Authentic Natural Narmada Stone Shivlings, crafted with hand-fitted Jaladharis by hereditary artisans at Bakawan, Madhya Pradesh.
+              Authentic Natural Narmada River Stone Shivling &amp; Narmadeshwar Shivling with Jaladhari sets, carefully selected by Keshrilal Patel in Bakawan, Madhya Pradesh.
             </p>
 
             <p className="text-stone-600 text-xs sm:text-sm max-w-2xl leading-relaxed">
-              माँ नर्मदा के पावन प्रवाह से प्राप्त बकावां (बकावा) के प्राकृतिक नर्मदेश्वर शिवलिंग, जिन पर प्राकृतिक जनेऊ एवं तिलक रेखाएं सुशोभित हैं। प्रत्येक शिवलिंग का सटीक आकार, ग्राम में वजन और जलाधारी माप स्पष्ट रूप से अंकित है।
+              माँ नर्मदा के पावन प्रवाह से प्राप्त बकावां (बकावा) के असली व प्राकृतिक नर्मदेश्वर शिवलिंग, जिन पर प्राकृतिक जनेऊ एवं तिलक रेखाएं सुशोभित हैं। प्रत्येक शिवलिंग का सटीक आकार, ग्राम में वजन और जलाधारी माप स्पष्ट रूप से अंकित है।
             </p>
 
             {/* Primary CTAs */}
@@ -106,7 +106,7 @@ export const HeroSection: React.FC = () => {
               {!heroImgError ? (
                 <img
                   src="/images/showcase/hero-shivling.jpg"
-                  alt="Original Narmadeshwar Shivling with stone Jaladhari from Narmada River at Bakawan"
+                  alt="Original and Natural Narmadeshwar Shivling with stone Jaladhari from Bakawan, Madhya Pradesh"
                   width={800}
                   height={600}
                   fetchPriority="high"

@@ -53,7 +53,12 @@ export const ProductCard: React.FC<ProductCardProps> = ({
       >
         <img
           src={product.mainImage}
-          alt={`${product.name} (#${pieceNum}) - ${product.markingType} Natural Narmadeshwar Shivling (${product.size}, ${product.weight}) from Bakawan`}
+          alt={
+            product.id === 'product-11'
+              ? '4 Inch Akhand Narmadeshwar Shivling made from natural Narmada River stone from Bakawan, Madhya Pradesh.'
+              : product.imageAlt ||
+                `${product.name} (#${pieceNum}) - ${product.markingType} Natural Narmadeshwar Shivling (${product.size}, ${product.weight}) from Bakawan`
+          }
           width={400}
           height={hideTitle ? 400 : 300}
           loading={priority ? 'eager' : 'lazy'}

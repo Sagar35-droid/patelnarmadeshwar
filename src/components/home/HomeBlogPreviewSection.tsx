@@ -216,8 +216,13 @@ export const HomeBlogPreviewSection: React.FC = () => {
               <ArrowRight className="w-3.5 h-3.5" />
             </a>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
             {[
+              {
+                path: '/hi/blog/narmada-nadi-ka-shivling-bakawan-mahatva',
+                title: 'नर्मदा नदी का शिवलिंग व बकावां परंपरा',
+                sub: 'असली नर्मदा शिवलिंग, बकावां उत्पत्ति, प्राकृतिक बनावट और देखभाल की जानकारी'
+              },
               {
                 path: '/hi/blog/asli-narmadeshwar-shivling-ki-pahchan-kaise-kare',
                 title: 'असली नर्मदेश्वर शिवलिंग की पहचान कैसे करें?',

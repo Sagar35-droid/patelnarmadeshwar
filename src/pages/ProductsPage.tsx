@@ -41,7 +41,11 @@ function parseFiltersFromPath(path: string): {
   return { category, size };
 }
 
-export const ProductsPage: React.FC = () => {
+interface ProductsPageProps {
+  noindex?: boolean;
+}
+
+export const ProductsPage: React.FC<ProductsPageProps> = ({ noindex = false }) => {
   const { products } = useProducts();
   const { currentPath, navigate } = useRouter();
   const initialFilters = parseFiltersFromPath(currentPath);
@@ -85,6 +89,7 @@ export const ProductsPage: React.FC = () => {
         'नर्मदेश्वर शिवलिंग संग्रह',
       ],
       canonicalPath: '/products',
+      noindex,
       webPageType: 'CollectionPage',
       breadcrumbs: [
         { name: 'Home', url: '/' },
@@ -98,7 +103,7 @@ export const ProductsPage: React.FC = () => {
         price: product.price,
       })),
     });
-  }, [products]);
+  }, [products, noindex]);
 
   const categoryCounts = useMemo(() => {
     const counts: Record<string, number> = { all: products.length };

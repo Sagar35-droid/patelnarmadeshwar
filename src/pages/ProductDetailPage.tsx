@@ -71,21 +71,41 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({ productId 
     setQuantity(1);
     setAddedToCart(false);
 
+    const isProduct11 = product.id === 'product-11';
     const itemNum = product.id.replace('product-', '');
     const pieceLabel = `#${itemNum}`;
     const dims = parseProductDimensions(product);
 
-    const cleanTitle = `${product.name} (${pieceLabel}, ${product.weight}) | Authentic Narmadeshwar`;
-    const cleanDesc = dims.jaladhariDimension.startsWith('Not Included')
-      ? `Natural Narmada Stone ${product.name} (${pieceLabel}): Size ${dims.shivlingDimension}, Weight ${product.weight}, ₹${pricing.sellingPrice}. Handcrafted in Bakawan, MP.`
-      : dims.jaladhariDimension.includes('Akhand')
-      ? `Original Bakawan Shivling ${pieceLabel}: ${dims.shivlingDimension} with single-piece stone Jaladhari, ${product.weight}, ₹${pricing.sellingPrice}. Natural Narmada stone.`
-      : `Original Bakawan Shivling ${pieceLabel}: ${dims.shivlingDimension}, Jaladhari: ${dims.jaladhariDimension}, Weight ${product.weight}, ₹${pricing.sellingPrice}. Natural Narmada stone.`;
+    const cleanTitle = isProduct11
+      ? '4 Inch Akhand Narmadeshwar Shivling | Natural Narmada Stone'
+      : product.seoTitle || `${product.name} (${pieceLabel}, ${product.weight}) | Authentic Narmadeshwar`;
+    const cleanDesc = isProduct11
+      ? 'Buy 4 Inch Akhand Narmadeshwar Shivling, a 2 kg natural Narmada River stone Shivling from Bakawan, Madhya Pradesh. Single-piece integrated stone design from Authentic Narmadeshwar.'
+      : product.seoDescription ||
+        (dims.jaladhariDimension.startsWith('Not Included')
+          ? `Natural Narmada Stone ${product.name} (${pieceLabel}): Size ${dims.shivlingDimension}, Weight ${product.weight}, ₹${pricing.sellingPrice}. Handcrafted in Bakawan, MP.`
+          : dims.jaladhariDimension.includes('Akhand')
+          ? `Original Bakawan Shivling ${pieceLabel}: ${dims.shivlingDimension} with single-piece stone Jaladhari, ${product.weight}, ₹${pricing.sellingPrice}. Natural Narmada stone.`
+          : `Original Bakawan Shivling ${pieceLabel}: ${dims.shivlingDimension}, Jaladhari: ${dims.jaladhariDimension}, Weight ${product.weight}, ₹${pricing.sellingPrice}. Natural Narmada stone.`);
+
+    const productImageAlt = isProduct11
+      ? '4 Inch Akhand Narmadeshwar Shivling made from natural Narmada River stone from Bakawan, Madhya Pradesh.'
+      : product.imageAlt ||
+        `${product.name} (${pieceLabel}) - ${productType} (Shivling: ${dims.shivlingDimension}; Jaladhari: ${dims.jaladhariDimension}; Weight: ${product.weight}) from Bakawan, MP`;
 
     updatePageSEO({
       title: cleanTitle,
       description: cleanDesc,
       keywords: [
+        ...(isProduct11
+          ? [
+              'Akhand Narmadeshwar Shivling',
+              'Natural Narmada Stone Shivling',
+              '4 Inch Akhand Shivling',
+              'Bakawan Madhya Pradesh',
+            ]
+          : []),
+        product.h1Title || product.name,
         product.name,
         `${product.name} ${pieceLabel}`,
         product.nameHindi,
@@ -107,7 +127,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({ productId 
       ],
       canonicalPath: `/products/${product.id}`,
       ogImage: product.mainImage,
-      imageAlt: `${product.name} (${pieceLabel}) - ${productType} (Shivling: ${dims.shivlingDimension}; Jaladhari: ${dims.jaladhariDimension}; Weight: ${product.weight}) from Bakawan, MP`,
+      imageAlt: productImageAlt,
       ogType: 'product',
       webPageType: 'ItemPage',
       breadcrumbs: [
@@ -117,7 +137,9 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({ productId 
       ],
       productData: {
         id: product.id,
-        name: `${product.name} (${pieceLabel})`,
+        name: isProduct11
+          ? '4 Inch Akhand Narmadeshwar Shivling – Natural Narmada Stone'
+          : product.h1Title || `${product.name} (${pieceLabel})`,
         description: cleanDesc,
         image: product.mainImage,
         images: product.galleryImages,
@@ -199,7 +221,12 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({ productId 
               >
                 <img
                   src={selectedImage}
-                  alt={`${product.name} (#${pieceNumber}) - ${productType} (${product.size}, ${product.weight}) from Bakawan, Madhya Pradesh`}
+                  alt={
+                    product.id === 'product-11'
+                      ? '4 Inch Akhand Narmadeshwar Shivling made from natural Narmada River stone from Bakawan, Madhya Pradesh.'
+                      : product.imageAlt ||
+                        `${product.name} (#${pieceNumber}) - ${productType} (${product.size}, ${product.weight}) from Bakawan, Madhya Pradesh`
+                  }
                   width={600}
                   height={600}
                   fetchPriority="high"
@@ -234,7 +261,11 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({ productId 
                   >
                     <img
                       src={img}
-                      alt={`${product.name} - ${productType} view ${idx + 1}, ${product.size}, ${product.weight}`}
+                      alt={
+                        product.id === 'product-11'
+                          ? '4 Inch Akhand Narmadeshwar Shivling made from natural Narmada River stone from Bakawan, Madhya Pradesh.'
+                          : `${product.name} - ${productType} view ${idx + 1}, ${product.size}, ${product.weight}`
+                      }
                       width={80}
                       height={80}
                       loading="lazy"
@@ -264,7 +295,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({ productId 
                 Natural Narmada River Stone · Piece #{pieceNumber}
               </p>
               <h1 className="text-xl sm:text-2xl lg:text-3xl font-serif font-bold text-[#1A1A1A] leading-snug">
-                {product.name}
+                {product.id === 'product-11' ? product.name : product.h1Title || product.name}
               </h1>
               {product.nameHindi && (
                 <p className="text-sm font-medium text-stone-600 font-serif">{product.nameHindi}</p>
@@ -554,29 +585,70 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({ productId 
               </p>
               {productType === 'Natural Narmadeshwar Shivling' && (
                 <p className="pt-1 border-t border-[#C5A059]/20">
-                  New to natural river stones? Read our complete guide on{' '}
-                  <a
-                    href={getCanonicalUrl('/blog/what-is-narmadeshwar-shivling')}
-                    onClick={(e) => {
-                      e.preventDefault();
-                      navigate('/blog/what-is-narmadeshwar-shivling');
-                    }}
-                    className="text-[#8B6508] font-bold underline underline-offset-2 hover:text-[#5C4205]"
-                  >
-                    Original Narmadeshwar Shivling
-                  </a>{' '}
-                  formation, sizing, and daily care at{' '}
-                  <a
-                    href={getCanonicalUrl('/')}
-                    onClick={(e) => {
-                      e.preventDefault();
-                      navigate('/');
-                    }}
-                    className="text-[#8B6508] font-bold underline underline-offset-2 hover:text-[#5C4205]"
-                  >
-                    Authentic Narmadeshwar
-                  </a>
-                  .
+                  {product.recommendedBlogSlug ? (
+                    <>
+                      Helpful reading:{' '}
+                      <a
+                        href={getCanonicalUrl(`/blog/${product.recommendedBlogSlug}`)}
+                        onClick={(e) => {
+                          e.preventDefault();
+                          navigate(`/blog/${product.recommendedBlogSlug}`);
+                        }}
+                        className="text-[#8B6508] font-bold underline underline-offset-2 hover:text-[#5C4205]"
+                      >
+                        {product.recommendedBlogTitle || 'Natural Narmadeshwar Shivling Guide'}
+                      </a>{' '}
+                      or read our{' '}
+                      <a
+                        href={getCanonicalUrl('/blog/what-is-narmadeshwar-shivling')}
+                        onClick={(e) => {
+                          e.preventDefault();
+                          navigate('/blog/what-is-narmadeshwar-shivling');
+                        }}
+                        className="text-[#8B6508] font-bold underline underline-offset-2 hover:text-[#5C4205]"
+                      >
+                        Original Narmadeshwar Shivling Guide
+                      </a>{' '}
+                      at{' '}
+                      <a
+                        href={getCanonicalUrl('/')}
+                        onClick={(e) => {
+                          e.preventDefault();
+                          navigate('/');
+                        }}
+                        className="text-[#8B6508] font-bold underline underline-offset-2 hover:text-[#5C4205]"
+                      >
+                        Authentic Narmadeshwar
+                      </a>
+                      .
+                    </>
+                  ) : (
+                    <>
+                      New to natural river stones? Read our complete guide on{' '}
+                      <a
+                        href={getCanonicalUrl('/blog/what-is-narmadeshwar-shivling')}
+                        onClick={(e) => {
+                          e.preventDefault();
+                          navigate('/blog/what-is-narmadeshwar-shivling');
+                        }}
+                        className="text-[#8B6508] font-bold underline underline-offset-2 hover:text-[#5C4205]"
+                      >
+                        Original Narmadeshwar Shivling
+                      </a>{' '}
+                      formation, sizing, and daily care at{' '}
+                      <a
+                        href={getCanonicalUrl('/')}
+                        onClick={(e) => {
+                          e.preventDefault();
+                          navigate('/');
+                        }}
+                        className="text-[#8B6508] font-bold underline underline-offset-2 hover:text-[#5C4205]"
+                      >
+                        Authentic Narmadeshwar
+                      </a>
+                      .
+                    </>
+                  )}
                 </p>
               )}
             </div>
@@ -803,7 +875,12 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({ productId 
             <div className="bg-[#F3EFE9] p-4 sm:p-6 flex items-center justify-center max-h-[80vh]">
               <img
                 src={selectedImage}
-                alt={`${product.name} (#${pieceNumber}) - ${productType} (${product.size}, ${product.weight}) from Bakawan`}
+                alt={
+                  product.id === 'product-11'
+                    ? '4 Inch Akhand Narmadeshwar Shivling made from natural Narmada River stone from Bakawan, Madhya Pradesh.'
+                    : product.imageAlt ||
+                      `${product.name} (#${pieceNumber}) - ${productType} (${product.size}, ${product.weight}) from Bakawan`
+                }
                 width={600}
                 height={600}
                 className="max-h-[70vh] max-w-full w-auto h-auto object-contain rounded-lg"

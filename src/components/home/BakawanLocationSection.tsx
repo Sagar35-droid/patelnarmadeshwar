@@ -45,7 +45,7 @@ export const BakawanLocationSection: React.FC = () => {
           </p>
 
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-bold text-[#1A1A1A] tracking-tight text-balance">
-            From Bakawan, Narmada
+            Narmadeshwar Shivling from Bakawan, Madhya Pradesh
           </h2>
 
           <p className="text-[#8B6508] text-sm sm:text-base font-serif font-semibold">

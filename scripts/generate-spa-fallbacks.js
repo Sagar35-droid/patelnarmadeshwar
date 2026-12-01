@@ -274,13 +274,13 @@ function wrapRootFallbackHtml(innerHtml, isRawSection = false, canonicalPath = '
     BUSINESS_CONFIG.phoneDisplay
   )}</span></div></div></div><div class="an-nav-wrap"><a href="${escapeAttr(canonicalHref('/'))}" class="an-brand" aria-label="${escapeAttr(
     BUSINESS_CONFIG.name
-  )}"><span class="an-logo-box"><img src="/assets/aistudio/Authentic_Narmadeshwar_Shivling_Emblem_db3ef52f.png" alt="Authentic Narmadeshwar Natural Narmada Shivling Logo" width="84" height="56" class="an-logo-img" /></span><span class="an-brand-name" style="display:none">${escapeHtml(
+  )}"><span class="an-logo-box"><img src="/assets/logo-authentic-narmadeshwar.webp" alt="Authentic Narmadeshwar Natural Narmada Shivling Logo" width="84" height="56" class="an-logo-img" /></span><span class="an-brand-name" style="display:none">${escapeHtml(
     BUSINESS_CONFIG.name
   )}</span></a><nav class="an-links" aria-label="Primary">${navLinksHtml}</nav><div class="an-actions"><a href="${escapeAttr(canonicalHref('/cart'))}" class="an-btn-cart">Cart</a><a href="${escapeAttr(
     waHref
   )}" class="an-btn-wa">WhatsApp Order</a></div></div></header><main class="an-main${
     isDarkBlog ? ' an-blog-main' : ''
-  }">${wrappedMain}</main><footer class="an-footer"><div class="an-footer-in"><p><a href="${escapeAttr(canonicalHref('/'))}" style="display:inline-block;background:#000;border:1px solid rgba(197,160,89,.45);border-radius:10px;padding:6px;margin-bottom:8px"><img src="/assets/aistudio/Authentic_Narmadeshwar_Shivling_Emblem_db3ef52f.png" alt="Authentic Narmadeshwar Natural Narmada Shivling Logo" width="168" height="112" style="width:168px;height:auto;display:block;object-fit:contain" /></a></p><p><strong>${escapeHtml(
+  }">${wrappedMain}</main><footer class="an-footer"><div class="an-footer-in"><p><a href="${escapeAttr(canonicalHref('/'))}" style="display:inline-block;background:#000;border:1px solid rgba(197,160,89,.45);border-radius:10px;padding:6px;margin-bottom:8px"><img src="/assets/logo-authentic-narmadeshwar.webp" alt="Authentic Narmadeshwar Natural Narmada Shivling Logo" width="168" height="112" style="width:168px;height:auto;display:block;object-fit:contain" /></a></p><p><strong>${escapeHtml(
     DEFAULT_SEO.siteName
   )}</strong> — Owner: ${escapeHtml(
     BUSINESS_CONFIG.ownerName
@@ -294,6 +294,7 @@ function wrapRootFallbackHtml(innerHtml, isRawSection = false, canonicalPath = '
 function renderPageHtml({
   title,
   description,
+  keywords,
   canonicalPath,
   ogImage,
   imageAlt,
@@ -318,6 +319,9 @@ function renderPageHtml({
       : `${SITE_URL}${ogImage}`
     : DEFAULT_SEO.defaultImage;
   const altText = imageAlt || `${DEFAULT_SEO.siteName} - Natural Narmadeshwar Shivling from Bakawan, Madhya Pradesh`;
+  const keywordsContent = Array.isArray(keywords)
+    ? keywords.filter(Boolean).join(', ')
+    : keywords || DEFAULT_SEO.defaultKeywords.join(', ');
   const robotsContent = noindex
     ? 'noindex, follow'
     : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
@@ -329,6 +333,10 @@ function renderPageHtml({
   html = html.replace(
     /<meta name="description" content="[^"]*"\s*\/?>/,
     `<meta name="description" content="${escapeAttr(description)}" />`
+  );
+  html = html.replace(
+    /<meta name="keywords" content="[^"]*"\s*\/?>/,
+    `<meta name="keywords" content="${escapeAttr(keywordsContent)}" />`
   );
   html = html.replace(
     /<meta name="robots" content="[^"]*"\s*\/?>/,
@@ -398,6 +406,12 @@ function renderPageHtml({
   }
 
   const injections = [];
+
+  if (cleanPath === '/') {
+    injections.push(
+      `    <link rel="preload" as="image" href="/images/showcase/hero-shivling.jpg" fetchpriority="high" />`
+    );
+  }
 
   for (const alt of alternateLinks) {
     injections.push(
@@ -530,12 +544,17 @@ const homeBodyHtml = `
 )}</a></div>
     </div>
     <p class="an-kicker">हर हर महादेव · बकावां मूल प्रामाणिक संग्रह</p>
-    <h1 class="an-h1">Original Narmadeshwar Shivling from the Sacred Narmada River</h1>
-    <p class="an-sub">Authentic Natural Narmada Stone Shivlings, crafted with hand-fitted Jaladharis by hereditary artisans at Bakawan, Madhya Pradesh.</p>
-    <p class="an-hi">माँ नर्मदा के पावन प्रवाह से प्राप्त बकावां (बकावा) के प्राकृतिक नर्मदेश्वर शिवलिंग, जिन पर प्राकृतिक जनेऊ एवं तिलक रेखाएं सुशोभित हैं। प्रत्येक शिवलिंग का सटीक आकार, ग्राम में वजन और जलाधारी माप स्पष्ट रूप से अंकित है।</p>
+    <h1 class="an-h1">Original &amp; Natural Narmadeshwar Shivling from the Narmada River</h1>
+    <p class="an-sub">Authentic Natural Narmada River Stone Shivling &amp; Narmadeshwar Shivling with Jaladhari sets, carefully selected by ${escapeHtml(
+      BUSINESS_CONFIG.ownerName
+    )} in Bakawan, Madhya Pradesh.</p>
+    <p class="an-hi">माँ नर्मदा के पावन प्रवाह से प्राप्त बकावां (बकावा) के असली व प्राकृतिक नर्मदेश्वर शिवलिंग, जिन पर प्राकृतिक जनेऊ एवं तिलक रेखाएं सुशोभित हैं। प्रत्येक शिवलिंग का सटीक आकार, ग्राम में वजन और जलाधारी माप स्पष्ट रूप से अंकित है।</p>
     <div class="an-cta-row">
       <a href="${escapeAttr(canonicalHref('/products'))}" class="an-btn-dark">Shop Shivlings →</a>
       <a href="${escapeAttr(homeWaHref)}" class="an-btn-green">WhatsApp Enquiry</a>
+    </div>
+    <div style="margin:24px auto 0;max-width:560px">
+      <img src="/images/showcase/hero-shivling.jpg" alt="Original and Natural Narmadeshwar Shivling with stone Jaladhari from Bakawan, Madhya Pradesh" width="800" height="600" fetchpriority="high" decoding="async" style="width:100%;height:auto;border-radius:16px;display:block" />
     </div>
     <div class="an-trust-grid">
       <div class="an-card"><p class="an-card-t">Natural Narmada River Stone</p><p class="an-card-hi">प्राकृतिक नर्मदा नदी पाषाण</p><p class="an-card-d">Naturally formed river stones sourced directly from the sacred Narmada River</p></div>
@@ -570,8 +589,13 @@ const homeBodyHtml = `
 </section>
 <section class="an-sec" style="background:#fff">
   <div class="an-sec-in">
-    <h2 class="an-h2">Bakawan Workshop, Wooden Crate Packaging &amp; Founder Keshrilal Patel</h2>
-    <p style="color:#44403C;font-size:14px;line-height:1.7">Founded by <strong>${escapeHtml(BUSINESS_CONFIG.ownerName)}</strong> in Village Bakawan, Tehsil Barwaha, District Khargone (Madhya Pradesh 451113), our workshop inspects every stone, pairs matching stone or brass Jaladharis, and ships parcels in cushioned wooden boxes. Connect on WhatsApp (${escapeHtml(BUSINESS_CONFIG.phoneDisplay)}) for live stone video previews and personalized order consultation.</p>
+    <h2 class="an-h2">Narmadeshwar Shivling from Bakawan, Madhya Pradesh</h2>
+    <p style="color:#44403C;font-size:14px;line-height:1.7">Founded by <strong>${escapeHtml(BUSINESS_CONFIG.ownerName)}</strong> in Village Bakawan, Tehsil Barwaha, District Khargone (Madhya Pradesh 451113), our workshop inspects every stone, pairs matching stone or brass Jaladharis, and ships parcels in cushioned wooden boxes. Connect on WhatsApp (${escapeHtml(BUSINESS_CONFIG.phoneDisplay)}) for live stone video previews and personalized order consultation. Associated website by ${escapeHtml(BUSINESS_CONFIG.ownerName)}: <a href="https://sagarnarmadeshwarshivling.in/" rel="noopener noreferrer" style="color:#8B6508;font-weight:700">Sagar Narmadeshwar Shivling</a>.</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:16px">
+      <div><img src="/images/showcase/bakawan-river.jpg" alt="Sacred Narmada River stone banks near Bakawan, Madhya Pradesh" width="480" height="360" loading="lazy" decoding="async" style="width:100%;height:auto;border-radius:12px" /></div>
+      <div><img src="/images/showcase/bakawan-workshop.jpg" alt="Artisan workbench in Bakawan with selected Narmada stone Shivlings and stone Jaladharis" width="480" height="360" loading="lazy" decoding="async" style="width:100%;height:auto;border-radius:12px" /></div>
+      <div><img src="/images/showcase/wooden-packaging.jpg" alt="Multi-layer foam cushioning inside reinforced pine wooden shipping box for Narmadeshwar Shivling" width="480" height="360" loading="lazy" decoding="async" style="width:100%;height:auto;border-radius:12px" /></div>
+    </div>
   </div>
 </section>
 <section class="an-sec" style="background:#faf6ee">
@@ -580,8 +604,9 @@ const homeBodyHtml = `
     <p style="margin-bottom:14px;color:#57534E;font-size:14px">Published by <a href="${escapeAttr(canonicalHref('/'))}" style="color:#8B6508;font-weight:700">Authentic Narmadeshwar</a> in Bakawan, Madhya Pradesh.</p>
     <ul>
       <li><a href="${escapeAttr(canonicalHref('/blog/what-is-narmadeshwar-shivling'))}" style="color:#8B6508;font-weight:700">Original Narmadeshwar Shivling: Complete Guide to Natural Narmada Stone</a></li>
-      <li><a href="${escapeAttr(canonicalHref('/blog/how-to-identify-original-narmadeshwar-shivling'))}" style="color:#8B6508;font-weight:700">How to Identify an Original Narmadeshwar Shivling? 7 Important Things to Check</a></li>
+      <li><a href="${escapeAttr(canonicalHref('/blog/how-to-identify-original-narmadeshwar-shivling'))}" style="color:#8B6508;font-weight:700">Real Narmadeshwar Shivling: 7 Authenticity Checks</a></li>
       <li><a href="${escapeAttr(canonicalHref('/blog/narmadeshwar-shivling-puja-vidhi-at-home'))}" style="color:#8B6508;font-weight:700">Narmadeshwar Shivling Puja Vidhi at Home</a></li>
+      <li><a href="${escapeAttr(canonicalHref('/hi/blog/narmada-nadi-ka-shivling-bakawan-mahatva'))}" style="color:#8B6508;font-weight:700">नर्मदा नदी का शिवलिंग व बकावां का महत्व (हिंदी गाइड)</a></li>
       <li><a href="${escapeAttr(canonicalHref('/hi/blog/asli-narmadeshwar-shivling-ki-pahchan-kaise-kare'))}" style="color:#8B6508;font-weight:700">असली नर्मदेश्वर शिवलिंग की पहचान कैसे करें? (हिंदी गाइड)</a></li>
       <li><a href="${escapeAttr(canonicalHref('/hi/blog/ghar-ke-liye-kaun-sa-narmadeshwar-shivling-sahi-hai'))}" style="color:#8B6508;font-weight:700">घर के लिए कौन सा नर्मदेश्वर शिवलिंग सही है? (हिंदी गाइड)</a></li>
       <li><a href="${escapeAttr(canonicalHref('/hi/blog/shivling-ki-jaladhari-kis-disha-mein-rakhen'))}" style="color:#8B6508;font-weight:700">शिवलिंग की जलाधारी किस दिशा में रखें? (हिंदी गाइड)</a></li>
@@ -601,8 +626,10 @@ const homeBodyHtml = `
 const homeHtml = renderPageHtml({
   title: DEFAULT_SEO.defaultTitle,
   description: DEFAULT_SEO.defaultDescription,
+  keywords: DEFAULT_SEO.defaultKeywords,
   canonicalPath: '/',
   ogImage: '/images/showcase/hero-shivling.jpg',
+  imageAlt: 'Original and Natural Narmadeshwar Shivling with stone Jaladhari from Bakawan, Madhya Pradesh',
   bodyHtml: homeBodyHtml,
   isRawSection: true,
   extraSchemas: [
@@ -619,19 +646,37 @@ const staticPages = [
     title: 'About Authentic Narmadeshwar | Bakawan Shivling & Heritage, MP',
     description:
       'Discover the Bakawan Shivling heritage (बकावा शिवलिंग) along the Narmada River in Barwaha, Khargone, MP. Meet founder Keshrilal Patel and explore natural Shivling & Jaladhari sets.',
+    keywords: [
+      'Bakawan Shivling',
+      'बकावा शिवलिंग',
+      'बकावां नर्मदेश्वर शिवलिंग',
+      'Original Narmadeshwar Shivling',
+      'Natural Narmada Shivling',
+      'Narmadeshwar Shivling Jaladhari',
+      'Keshrilal Patel Authentic Narmadeshwar',
+    ],
     canonicalPath: '/about',
     webPageType: 'AboutPage',
     breadcrumbs: [
       { name: 'Home', url: '/' },
       { name: 'About Narmadeshwar Shivling', url: '/about' },
     ],
-    bodyHtml: `<h1>About Authentic Narmadeshwar — Bakawan, Madhya Pradesh</h1><section><h2>Owner &amp; Founder: ${escapeHtml(BUSINESS_CONFIG.ownerName)}</h2><p>${escapeHtml(DEFAULT_SEO.siteName)} is founded and led by ${escapeHtml(BUSINESS_CONFIG.ownerName)} in Village Bakawan, Tehsil Barwaha, District Khargone, Madhya Pradesh (451113), India. Popularly sought as Bakawan Shivling (बकावा शिवलिंग), each natural Narmada River stone Shivling is weighed individually, paired with matching stone or brass Jaladharis, and shipped worldwide in cushioned wooden boxes. Contact: <a href="tel:${escapeAttr(BUSINESS_CONFIG.phoneNumber)}">${escapeHtml(BUSINESS_CONFIG.phoneDisplay)}</a> | <a href="https://wa.me/${escapeAttr(BUSINESS_CONFIG.whatsappNumber)}">WhatsApp</a>.</p></section><section><h2>Explore Natural Narmadeshwar Shivling Categories &amp; Sizes</h2><ul><li><a href="${escapeAttr(canonicalHref('/products?category=shivling-jaladhari'))}">Shivling with Stone Jaladhari</a></li><li><a href="${escapeAttr(canonicalHref('/products?category=akhand-shivling'))}">Akhand Narmadeshwar Shivling</a></li><li><a href="${escapeAttr(canonicalHref('/products?category=brass-puja-sets'))}">Brass Jaladhari &amp; Puja Sets</a></li><li><a href="${escapeAttr(canonicalHref('/products?category=nandi-murti'))}">Nandi Ji &amp; Stone Murtis</a></li><li><a href="${escapeAttr(canonicalHref('/products/product-1'))}">1.5 Inch Shivling with 3 Inch Jaladhari (#1)</a></li><li><a href="${escapeAttr(canonicalHref('/products/product-3'))}">2 Inch Shivling with 4 Inch Jaladhari (#3)</a></li><li><a href="${escapeAttr(canonicalHref('/products/product-6'))}">4 Inch Akhand Shivling (#6)</a></li><li><a href="${escapeAttr(canonicalHref('/products/product-13'))}">4 Inch Shivling with 8 Inch Jaladhari (#13)</a></li><li><a href="${escapeAttr(canonicalHref('/products/product-35'))}">3 Inch Shivling Set with Brass Jaladhari (#35)</a></li><li><a href="${escapeAttr(canonicalHref('/products'))}">Browse All ${PRODUCTS.length} Natural Narmadeshwar Shivlings</a></li></ul></section><section><h2>Related Articles &amp; Hindi Guides</h2><ul><li><a href="${escapeAttr(canonicalHref('/blog/what-is-narmadeshwar-shivling'))}">Original Narmadeshwar Shivling: Complete Guide to Natural Narmada Stone</a></li><li><a href="${escapeAttr(canonicalHref('/hi/blog/asli-narmadeshwar-shivling-ki-pahchan-kaise-kare'))}">असली नर्मदेश्वर शिवलिंग की पहचान कैसे करें?</a></li><li><a href="${escapeAttr(canonicalHref('/hi/blog/ghar-ke-liye-kaun-sa-narmadeshwar-shivling-sahi-hai'))}">घर के लिए कौन सा नर्मदेश्वर शिवलिंग सही है?</a></li><li><a href="${escapeAttr(canonicalHref('/hi/blog/shivling-ki-jaladhari-kis-disha-mein-rakhen'))}">शिवलिंग की जलाधारी किस दिशा में रखें?</a></li><li><a href="${escapeAttr(canonicalHref('/blog/narmada-river-shivling-bakawan-history'))}">Narmadeshwar Shivling from Bakawan Heritage &amp; History</a></li></ul></section>`,
+    bodyHtml: `<h1>About Authentic Narmadeshwar — Bakawan, Madhya Pradesh</h1><section><h2>Owner &amp; Founder: ${escapeHtml(BUSINESS_CONFIG.ownerName)}</h2><p>${escapeHtml(DEFAULT_SEO.siteName)} is founded and led by ${escapeHtml(BUSINESS_CONFIG.ownerName)} in Village Bakawan, Tehsil Barwaha, District Khargone, Madhya Pradesh (451113), India. Popularly sought as Bakawan Shivling (बकावा शिवलिंग), each natural Narmada River stone Shivling is weighed individually, paired with matching stone or brass Jaladharis, and shipped worldwide in cushioned wooden boxes. Contact: <a href="tel:${escapeAttr(BUSINESS_CONFIG.phoneNumber)}">${escapeHtml(BUSINESS_CONFIG.phoneDisplay)}</a> | <a href="https://wa.me/${escapeAttr(BUSINESS_CONFIG.whatsappNumber)}">WhatsApp</a>.</p></section><section><h2>Explore Natural Narmadeshwar Shivling Categories &amp; Sizes</h2><ul><li><a href="${escapeAttr(canonicalHref('/products?category=shivling-jaladhari'))}">Shivling with Stone Jaladhari</a></li><li><a href="${escapeAttr(canonicalHref('/products?category=akhand-shivling'))}">Akhand Narmadeshwar Shivling</a></li><li><a href="${escapeAttr(canonicalHref('/products?category=brass-puja-sets'))}">Brass Jaladhari &amp; Puja Sets</a></li><li><a href="${escapeAttr(canonicalHref('/products?category=nandi-murti'))}">Nandi Ji &amp; Stone Murtis</a></li><li><a href="${escapeAttr(canonicalHref('/products/product-1'))}">1.5 Inch Shivling with 3 Inch Jaladhari (#1)</a></li><li><a href="${escapeAttr(canonicalHref('/products/product-3'))}">2 Inch Shivling with 4 Inch Jaladhari (#3)</a></li><li><a href="${escapeAttr(canonicalHref('/products/product-6'))}">4 Inch Akhand Shivling (#6)</a></li><li><a href="${escapeAttr(canonicalHref('/products/product-13'))}">4 Inch Shivling with 8 Inch Jaladhari (#13)</a></li><li><a href="${escapeAttr(canonicalHref('/products/product-35'))}">3 Inch Shivling Set with Brass Jaladhari (#35)</a></li><li><a href="${escapeAttr(canonicalHref('/products'))}">Browse All ${PRODUCTS.length} Natural Narmadeshwar Shivlings</a></li></ul></section><section><h2>Related Articles &amp; Hindi Guides</h2><ul><li><a href="${escapeAttr(canonicalHref('/blog/what-is-narmadeshwar-shivling'))}">Original Narmadeshwar Shivling: Complete Guide to Natural Narmada Stone</a></li><li><a href="${escapeAttr(canonicalHref('/hi/blog/narmada-nadi-ka-shivling-bakawan-mahatva'))}">नर्मदा नदी का शिवलिंग व बकावां का महत्व (हिंदी गाइड)</a></li><li><a href="${escapeAttr(canonicalHref('/hi/blog/asli-narmadeshwar-shivling-ki-pahchan-kaise-kare'))}">असली नर्मदेश्वर शिवलिंग की पहचान कैसे करें?</a></li><li><a href="${escapeAttr(canonicalHref('/hi/blog/ghar-ke-liye-kaun-sa-narmadeshwar-shivling-sahi-hai'))}">घर के लिए कौन सा नर्मदेश्वर शिवलिंग सही है?</a></li><li><a href="${escapeAttr(canonicalHref('/hi/blog/shivling-ki-jaladhari-kis-disha-mein-rakhen'))}">शिवलिंग की जलाधारी किस दिशा में रखें?</a></li><li><a href="${escapeAttr(canonicalHref('/blog/narmada-river-shivling-bakawan-history'))}">Narmadeshwar Shivling from Bakawan Heritage &amp; History</a></li></ul></section>`,
   },
   {
     route: 'products',
     title: 'Original Narmadeshwar Shivling & Jaladhari Collection | Authentic Narmadeshwar',
     description:
       'Browse 38 natural Narmadeshwar Shivlings, Narmadeshwar Shivling Jaladhari sets, Akhand Shivlings and Nandi Ji from Bakawan, MP (बकावा शिवलिंग) with exact dimensions & weights.',
+    keywords: [
+      'Original Narmadeshwar Shivling',
+      'Natural Narmadeshwar Shivling',
+      'Narmadeshwar Shivling with Jaladhari',
+      'Akhand Narmadeshwar Shivling',
+      'Bakawan Shivling',
+      'बकावा शिवलिंग',
+      'Narmada River Stone Shivling Collection',
+    ],
     canonicalPath: '/products',
     webPageType: 'CollectionPage',
     breadcrumbs: [
@@ -675,6 +720,13 @@ const staticPages = [
     title: 'Sacred Knowledge & Puja Guides | Narmadeshwar Shivling Blog',
     description:
       'Explore authentic guides on Narmadeshwar Shivling identification, daily puja vidhi, Jaladhari placement, Vastu rules, size guide, and Bakawan heritage.',
+    keywords: [
+      'Narmadeshwar Shivling Blog',
+      'Natural Narmada Stone Guides',
+      'Original Narmadeshwar Shivling Identification',
+      'Narmadeshwar Shivling Puja Vidhi',
+      'Bakawan Narmadeshwar Heritage',
+    ],
     canonicalPath: '/blog',
     webPageType: 'CollectionPage',
     isRawSection: true,
@@ -715,6 +767,14 @@ const staticPages = [
     title: 'नर्मदेश्वर शिवलिंग ज्ञान एवं पूजा मार्गदर्शिका | हिंदी लेख',
     description:
       'नर्मदेश्वर शिवलिंग की पहचान, घर के मंदिर हेतु सही आकार, नित्य पूजा विधि, जलाधारी नियम और बकावां (मध्य प्रदेश) की परंपरा की संपूर्ण जानकारी हिंदी में पढ़ें।',
+    keywords: [
+      'असली नर्मदेश्वर शिवलिंग',
+      'प्राकृतिक नर्मदेश्वर शिवलिंग',
+      'नर्मदा नदी का शिवलिंग',
+      'बकावां शिवलिंग',
+      'बकावा शिवलिंग',
+      'नर्मदेश्वर शिवलिंग पूजा विधि',
+    ],
     canonicalPath: '/hi/blog',
     webPageType: 'CollectionPage',
     isRawSection: true,
@@ -757,6 +817,12 @@ const staticPages = [
     title: 'Frequently Asked Questions (FAQ) | Authentic Narmadeshwar Shivling',
     description:
       'Answers on natural Narmadeshwar Shivling identification, Bakawan origin, home temple sizing, Jaladhari placement, wooden crate packing, and worldwide delivery.',
+    keywords: [
+      'Narmadeshwar Shivling FAQ',
+      'Real Narmadeshwar Shivling Identification',
+      'Narmadeshwar Shivling with Jaladhari Placement',
+      'Original Narmada River Stone Shivling Care',
+    ],
     canonicalPath: '/faq',
     webPageType: 'FAQPage',
     breadcrumbs: [
@@ -766,12 +832,18 @@ const staticPages = [
     extraSchemas: [{ id: 'schema-faq', data: homeFaqSchema }],
     bodyHtml: `<h1>Frequently Asked Questions — Authentic Narmadeshwar Shivling</h1>${HOME_CORE_FAQS.map(
       (f) => `<section><h2>${escapeHtml(f.question)}</h2><p>${escapeHtml(f.answer)}</p></section>`
-    ).join('')}<h2>Related Articles</h2><ul><li><a href="${escapeAttr(canonicalHref('/blog/what-is-narmadeshwar-shivling'))}">Original Narmadeshwar Shivling: Complete Guide</a></li><li><a href="${escapeAttr(canonicalHref('/blog/how-to-identify-original-narmadeshwar-shivling'))}">How to Identify an Original Narmadeshwar Shivling</a></li><li><a href="${escapeAttr(canonicalHref('/products'))}">Explore Shivling Collection</a></li></ul>`,
+    ).join('')}<h2>Related Articles</h2><ul><li><a href="${escapeAttr(canonicalHref('/blog/what-is-narmadeshwar-shivling'))}">Original Narmadeshwar Shivling: Complete Guide</a></li><li><a href="${escapeAttr(canonicalHref('/blog/how-to-identify-original-narmadeshwar-shivling'))}">Real Narmadeshwar Shivling: 7 Authenticity Checks</a></li><li><a href="${escapeAttr(canonicalHref('/products'))}">Explore Shivling Collection</a></li></ul>`,
   },
   {
     route: 'contact',
     title: 'Contact Us | Authentic Narmadeshwar — Bakawan, Madhya Pradesh',
     description: `Contact Authentic Narmadeshwar in Bakawan, Barwaha, Madhya Pradesh. Call or WhatsApp ${BUSINESS_CONFIG.phoneDisplay} for Natural Narmadeshwar Shivling enquiries and worldwide delivery.`,
+    keywords: [
+      'Authentic Narmadeshwar Contact',
+      'Keshrilal Patel Bakawan',
+      'Narmadeshwar Shivling Bakawan Address',
+      'Bakawan Madhya Pradesh 451113',
+    ],
     canonicalPath: '/contact',
     webPageType: 'ContactPage',
     breadcrumbs: [
@@ -784,6 +856,11 @@ const staticPages = [
     title: 'Enquiry & Custom Order Form | Authentic Narmadeshwar',
     description:
       'Submit an enquiry for Natural Narmadeshwar Shivlings, Jaladhari bases and custom sizes from Bakawan, Madhya Pradesh. Direct WhatsApp assistance and worldwide delivery.',
+    keywords: [
+      'Narmadeshwar Shivling Custom Size Enquiry',
+      'Temple Narmada Shivling Order Bakawan',
+      'Authentic Narmadeshwar WhatsApp Enquiry',
+    ],
     canonicalPath: '/enquiry',
     breadcrumbs: [
       { name: 'Home', url: '/' },
@@ -795,6 +872,11 @@ const staticPages = [
     title: 'Shipping & Delivery Policy | Authentic Narmadeshwar',
     description:
       'Shipping and Delivery Policy for Authentic Narmadeshwar. Worldwide delivery guidelines where supported, wooden box packaging, transit details, and Cash on Delivery terms.',
+    keywords: [
+      'Authentic Narmadeshwar Shipping Policy',
+      'Narmadeshwar Shivling Wooden Box Packaging',
+      'Worldwide Narmada Shivling Delivery',
+    ],
     canonicalPath: '/shipping-policy',
     breadcrumbs: [
       { name: 'Home', url: '/' },
@@ -806,6 +888,10 @@ const staticPages = [
     title: 'Return & Replacement Policy | Authentic Narmadeshwar',
     description:
       'Official Return and Transit-Damage Replacement Policy for natural Narmadeshwar Shivling orders from Authentic Narmadeshwar, Bakawan, Madhya Pradesh.',
+    keywords: [
+      'Authentic Narmadeshwar Return Policy',
+      'Transit Damage Replacement Narmadeshwar Shivling',
+    ],
     canonicalPath: '/return-policy',
     breadcrumbs: [
       { name: 'Home', url: '/' },
@@ -817,6 +903,7 @@ const staticPages = [
     title: 'Cancellation Policy | Authentic Narmadeshwar',
     description:
       'Official Order Cancellation guidelines for WhatsApp-confirmed orders from Authentic Narmadeshwar, Bakawan, Madhya Pradesh.',
+    keywords: ['Authentic Narmadeshwar Cancellation Policy', 'WhatsApp Order Cancellation Terms'],
     canonicalPath: '/cancellation-policy',
     breadcrumbs: [
       { name: 'Home', url: '/' },
@@ -828,6 +915,7 @@ const staticPages = [
     title: 'Privacy Policy | Authentic Narmadeshwar',
     description:
       'Privacy Policy for Authentic Narmadeshwar. How customer enquiry details are collected and used strictly for support and order communication.',
+    keywords: ['Authentic Narmadeshwar Privacy Policy'],
     canonicalPath: '/privacy-policy',
     breadcrumbs: [
       { name: 'Home', url: '/' },
@@ -839,6 +927,7 @@ const staticPages = [
     title: 'Terms & Conditions | Authentic Narmadeshwar',
     description:
       'Terms and Conditions covering website usage, natural stone variations in Narmadeshwar Shivlings, and customer enquiry guidelines.',
+    keywords: ['Authentic Narmadeshwar Terms and Conditions', 'Natural Stone Variation Notice'],
     canonicalPath: '/terms-and-conditions',
     breadcrumbs: [
       { name: 'Home', url: '/' },
@@ -850,6 +939,7 @@ const staticPages = [
     title: 'Disclaimer (अस्वीकरण) | Authentic Narmadeshwar',
     description:
       'Natural River Stone variation notice and traditional devotional disclaimer for Authentic Narmadeshwar, Bakawan, Madhya Pradesh.',
+    keywords: ['Authentic Narmadeshwar Disclaimer', 'Natural Narmada Stone Variation Disclosure'],
     canonicalPath: '/disclaimer',
     breadcrumbs: [
       { name: 'Home', url: '/' },
@@ -858,6 +948,27 @@ const staticPages = [
   },
   {
     route: 'track-order',
+    title: 'Narmadeshwar Shivling Collection | Authentic Narmadeshwar',
+    description: 'Browse our collection of authentic Narmadeshwar Shivlings from Bakawan, Madhya Pradesh.',
+    canonicalPath: '/products',
+    noindex: true,
+  },
+  {
+    route: 'login',
+    title: 'Narmadeshwar Shivling Collection | Authentic Narmadeshwar',
+    description: 'Browse our collection of authentic Narmadeshwar Shivlings from Bakawan, Madhya Pradesh.',
+    canonicalPath: '/products',
+    noindex: true,
+  },
+  {
+    route: 'signup',
+    title: 'Narmadeshwar Shivling Collection | Authentic Narmadeshwar',
+    description: 'Browse our collection of authentic Narmadeshwar Shivlings from Bakawan, Madhya Pradesh.',
+    canonicalPath: '/products',
+    noindex: true,
+  },
+  {
+    route: 'my-orders',
     title: 'Narmadeshwar Shivling Collection | Authentic Narmadeshwar',
     description: 'Browse our collection of authentic Narmadeshwar Shivlings from Bakawan, Madhya Pradesh.',
     canonicalPath: '/products',
@@ -882,6 +993,11 @@ const staticPages = [
     title: 'Real Customer Reviews & Videos | Authentic Narmadeshwar',
     description:
       'Watch genuine devotee video reviews, unboxing photos, and written experiences for Authentic Narmadeshwar Shivlings from Bakawan, Madhya Pradesh.',
+    keywords: [
+      'Authentic Narmadeshwar Reviews',
+      'Narmadeshwar Shivling Customer Photos & Videos',
+      'Bakawan Shivling Devotee Testimonials',
+    ],
     canonicalPath: '/customer-reviews',
     webPageType: 'CollectionPage',
     isRawSection: true,
@@ -925,6 +1041,7 @@ for (const page of staticPages) {
 
 // 3. Canonical Product Pages (all 38 actual products) + Legacy Aliases (canonical -> real product, noindex)
 function buildProductHtml(product, isAlias = false) {
+  const isProduct11 = product.id === 'product-11';
   const itemNum = product.id.replace('product-', '');
   const pieceLabel = `#${itemNum}`;
   const pricing = getPricingDetails(product);
@@ -936,12 +1053,21 @@ function buildProductHtml(product, isAlias = false) {
     : 'Natural Narmadeshwar Shivling';
 
   const dims = parseProductDimensions(product);
-  const title = `${product.name} (${pieceLabel}, ${product.weight}) | Authentic Narmadeshwar`;
-  const description = dims.jaladhariDimension.startsWith('Not Included')
-    ? `Natural Narmada Stone ${product.name} (${pieceLabel}): Size ${dims.shivlingDimension}, Weight ${product.weight}, ₹${pricing.sellingPrice}. Handcrafted in Bakawan, MP.`
-    : dims.jaladhariDimension.includes('Akhand')
-    ? `Original Bakawan Shivling ${pieceLabel}: ${dims.shivlingDimension} with single-piece stone Jaladhari, ${product.weight}, ₹${pricing.sellingPrice}. Natural Narmada stone.`
-    : `Original Bakawan Shivling ${pieceLabel}: ${dims.shivlingDimension}, Jaladhari: ${dims.jaladhariDimension}, Weight ${product.weight}, ₹${pricing.sellingPrice}. Natural Narmada stone.`;
+  const title = isProduct11
+    ? '4 Inch Akhand Narmadeshwar Shivling | Natural Narmada Stone'
+    : product.seoTitle || `${product.name} (${pieceLabel}, ${product.weight}) | Authentic Narmadeshwar`;
+  const description = isProduct11
+    ? 'Buy 4 Inch Akhand Narmadeshwar Shivling, a 2 kg natural Narmada River stone Shivling from Bakawan, Madhya Pradesh. Single-piece integrated stone design from Authentic Narmadeshwar.'
+    : product.seoDescription ||
+      (dims.jaladhariDimension.startsWith('Not Included')
+        ? `Natural Narmada Stone ${product.name} (${pieceLabel}): Size ${dims.shivlingDimension}, Weight ${product.weight}, ₹${pricing.sellingPrice}. Handcrafted in Bakawan, MP.`
+        : dims.jaladhariDimension.includes('Akhand')
+        ? `Original Bakawan Shivling ${pieceLabel}: ${dims.shivlingDimension} with single-piece stone Jaladhari, ${product.weight}, ₹${pricing.sellingPrice}. Natural Narmada stone.`
+        : `Original Bakawan Shivling ${pieceLabel}: ${dims.shivlingDimension}, Jaladhari: ${dims.jaladhariDimension}, Weight ${product.weight}, ₹${pricing.sellingPrice}. Natural Narmada stone.`);
+  const imageAlt = isProduct11
+    ? '4 Inch Akhand Narmadeshwar Shivling made from natural Narmada River stone from Bakawan, Madhya Pradesh.'
+    : product.imageAlt ||
+      `${product.name} (${pieceLabel}) - ${productType} (Shivling: ${dims.shivlingDimension}; Jaladhari: ${dims.jaladhariDimension}; Weight: ${product.weight}) from Bakawan, MP`;
   const canonicalUrl = `${SITE_URL}/products/${product.id}`;
   const rawImages = [product.mainImage, ...(product.galleryImages || [])].filter(Boolean);
   const uniqueImages = Array.from(
@@ -952,7 +1078,9 @@ function buildProductHtml(product, isAlias = false) {
     '@context': 'https://schema.org',
     '@type': 'Product',
     '@id': `${canonicalUrl}#product`,
-    name: `${product.name} (${pieceLabel})`,
+    name: isProduct11
+      ? '4 Inch Akhand Narmadeshwar Shivling – Natural Narmada Stone'
+      : product.h1Title || `${product.name} (${pieceLabel})`,
     image: uniqueImages.length > 1 ? uniqueImages : uniqueImages[0],
     description,
     sku: product.id.toUpperCase(),
@@ -1001,14 +1129,75 @@ function buildProductHtml(product, isAlias = false) {
     },
   };
 
-  const relatedArticleIntro =
-    productType === 'Natural Narmadeshwar Shivling'
+  const recommendedGuideHtml =
+    productType === 'Natural Narmadeshwar Shivling' && product.recommendedBlogSlug
+      ? `<p>Helpful reading: <a href="${escapeAttr(
+          canonicalHref(`/blog/${product.recommendedBlogSlug}`)
+        )}">${escapeHtml(
+          product.recommendedBlogTitle || 'Natural Narmadeshwar Shivling Guide'
+        )}</a> or read our <a href="${escapeAttr(
+          canonicalHref('/blog/what-is-narmadeshwar-shivling')
+        )}">Original Narmadeshwar Shivling Guide</a> at <a href="${escapeAttr(
+          canonicalHref('/')
+        )}">Authentic Narmadeshwar</a>.</p>`
+      : productType === 'Natural Narmadeshwar Shivling'
       ? `<p>Explore how every <a href="${escapeAttr(canonicalHref('/blog/what-is-narmadeshwar-shivling'))}">Original Narmadeshwar Shivling</a> is naturally formed in the Narmada River at Bakawan, or browse the complete catalog at <a href="${escapeAttr(canonicalHref('/'))}">Authentic Narmadeshwar</a>.</p>`
       : `<p>Learn more about natural Narmada River stone heritage from Bakawan at <a href="${escapeAttr(canonicalHref('/'))}">Authentic Narmadeshwar</a>.</p>`;
 
+  const headingHtml = isProduct11
+    ? `<h1>${escapeHtml(product.name)}</h1>`
+    : `<h1>${escapeHtml(product.h1Title || `${product.name} (${pieceLabel})`)}</h1>`;
+  const productImgHtml = `<p><img src="${escapeAttr(product.mainImage)}" alt="${escapeAttr(
+    imageAlt
+  )}" width="600" height="600" decoding="async" style="max-width:420px;width:100%;height:auto;border-radius:14px" /></p>`;
+
+  const recommendedLi =
+    product.recommendedBlogSlug &&
+    ![
+      'what-is-narmadeshwar-shivling',
+      'how-to-identify-original-narmadeshwar-shivling',
+      'narmadeshwar-shivling-size-for-home',
+      'narmadeshwar-shivling-puja-vidhi-at-home',
+    ].includes(product.recommendedBlogSlug)
+      ? `<li><a href="${escapeAttr(canonicalHref(`/blog/${product.recommendedBlogSlug}`))}">${escapeHtml(
+          product.recommendedBlogTitle || 'Natural Narmadeshwar Shivling Guide'
+        )}</a></li>`
+      : '';
+
+  const productKeywords = [
+    ...(isProduct11
+      ? [
+          'Akhand Narmadeshwar Shivling',
+          'Natural Narmada Stone Shivling',
+          '4 Inch Akhand Shivling',
+          'Bakawan Madhya Pradesh',
+        ]
+      : []),
+    product.h1Title || product.name,
+    product.name,
+    `${product.name} ${pieceLabel}`,
+    product.nameHindi,
+    product.markingType,
+    'Original Narmadeshwar Shivling',
+    'Natural Narmada Shivling',
+    'Bakawan Shivling',
+    'बकावा शिवलिंग',
+    'Narmadeshwar Shivling Jaladhari',
+    'Narmadeshwar Shivling',
+    'Shivling with Jaladhari',
+    'Narmada stone Shivling',
+    'Akhand Shivling',
+    'Shivling for home temple',
+    'Narmadeshwar Shivling price',
+    'शिवलिंग',
+    'नर्मदेश्वर शिवलिंग',
+    'नर्मदा शिवलिंग',
+  ];
+
   const productBodyHtml = `
 <article>
-  <h1>${escapeHtml(product.name)} (${escapeHtml(pieceLabel)})</h1>
+  ${headingHtml}
+  ${productImgHtml}
   <p>${escapeHtml(product.shortDescription || description)}</p>
   <p>${escapeHtml(product.fullDescription || '')}</p>
   <ul>
@@ -1023,15 +1212,17 @@ function buildProductHtml(product, isAlias = false) {
     <li>Availability: ${isInStock ? 'In Stock' : 'Out of Stock'}</li>
   </ul>
   <p><strong>Natural Stone Variation Disclosure:</strong> Every Narmadeshwar Shivling is naturally formed in the Narmada River. Each stone has its own unique shape, colour tone, natural markings, and texture — no two natural pieces are identical.</p>
-  ${relatedArticleIntro}
+  ${recommendedGuideHtml}
   <p>Order or inquire on WhatsApp with ${escapeHtml(BUSINESS_CONFIG.ownerName)}: <a href="https://wa.me/${escapeAttr(BUSINESS_CONFIG.whatsappNumber)}">${escapeHtml(BUSINESS_CONFIG.phoneDisplay)}</a></p>
   <section>
     <h2>Related Articles for Natural Narmadeshwar Shivling</h2>
     <ul>
+      ${recommendedLi}
       <li><a href="${escapeAttr(canonicalHref('/blog/what-is-narmadeshwar-shivling'))}">Original Narmadeshwar Shivling: Complete Guide to Natural Narmada Stone</a></li>
       <li><a href="${escapeAttr(canonicalHref('/blog/how-to-identify-original-narmadeshwar-shivling'))}">How to Identify an Original Narmadeshwar Shivling? 7 Important Things to Check</a></li>
       <li><a href="${escapeAttr(canonicalHref('/blog/narmadeshwar-shivling-size-for-home'))}">Narmadeshwar Shivling from Bakawan Sizes &amp; Selection Guide</a></li>
       <li><a href="${escapeAttr(canonicalHref('/blog/narmadeshwar-shivling-puja-vidhi-at-home'))}">Daily Narmadeshwar Shivling Puja Vidhi at Home</a></li>
+      <li><a href="${escapeAttr(canonicalHref('/hi/blog/narmada-nadi-ka-shivling-bakawan-mahatva'))}">नर्मदा नदी का शिवलिंग व बकावां का महत्व (हिंदी गाइड)</a></li>
       <li><a href="${escapeAttr(canonicalHref('/products'))}">View All ${PRODUCTS.length} Natural Narmadeshwar Shivlings</a></li>
     </ul>
   </section>
@@ -1040,9 +1231,10 @@ function buildProductHtml(product, isAlias = false) {
   return renderPageHtml({
     title,
     description,
+    keywords: productKeywords,
     canonicalPath: `/products/${product.id}`,
     ogImage: product.mainImage,
-    imageAlt: `${product.name} (${pieceLabel}) - ${productType} (Shivling: ${dims.shivlingDimension}; Jaladhari: ${dims.jaladhariDimension}; Weight: ${product.weight}) from Bakawan, MP`,
+    imageAlt,
     ogType: 'website',
     webPageType: 'ItemPage',
     mainEntityId: `${canonicalUrl}#product`,
@@ -1205,6 +1397,7 @@ for (const post of BLOG_POSTS) {
     : '';
 
   const matchedProducts = (post.relatedProductIds || [])
+    .slice(0, 4)
     .map((pid) => PRODUCTS.find((p) => p.id === pid || p.slug === pid))
     .filter(Boolean);
 
@@ -1242,11 +1435,12 @@ for (const post of BLOG_POSTS) {
     post.featuredImage
   )}" alt="${escapeAttr(
     post.featuredImageAlt
-  )}" style="width:100%;max-height:420px;object-fit:cover;border-radius:14px;border:1px solid rgba(197,160,89,.3)" /></p>${tocHtml}${blogSectionsHtml}${blogFaqHtml}${blogConclusionHtml}${relatedProdsHtml}${relatedBlogsHtml}</article>`;
+  )}" width="800" height="420" decoding="async" style="width:100%;max-height:420px;object-fit:cover;border-radius:14px;border:1px solid rgba(197,160,89,.3)" /></p>${tocHtml}${blogSectionsHtml}${blogFaqHtml}${blogConclusionHtml}${relatedProdsHtml}${relatedBlogsHtml}</article>`;
 
   const blogHtml = renderPageHtml({
     title: post.seoTitle,
     description: post.metaDescription,
+    keywords: post.keywords,
     canonicalPath,
     ogImage: post.featuredImage,
     imageAlt: post.featuredImageAlt,

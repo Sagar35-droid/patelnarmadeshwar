@@ -160,7 +160,7 @@ export const BLOG_POSTS: BlogPost[] = [
       'narmadeshwar-shivling-size-for-home',
       'narmada-river-shivling-bakawan-history'
     ],
-    relatedProductIds: ['product-1', 'product-3', 'product-6', 'product-13', 'product-17', 'product-35'],
+    relatedProductIds: ['product-1', 'product-3', 'product-6', 'product-40'],
     keywords: [
       'Original Narmadeshwar Shivling',
       'Natural Narmada Shivling',
@@ -175,11 +175,11 @@ export const BLOG_POSTS: BlogPost[] = [
   // 2. Supporting Article: Identification & Authenticity (7 Checks Guide)
   {
     slug: 'how-to-identify-original-narmadeshwar-shivling',
-    title: 'How to Identify an Original Narmadeshwar Shivling? 7 Important Things to Check',
+    title: 'How to Identify a Real & Original Narmadeshwar Shivling? 7 Practical Checks',
     titleHindi: 'असली नर्मदेश्वर शिवलिंग की पहचान कैसे करें? जांचने के 7 महत्वपूर्ण बिंदु',
-    seoTitle: 'How to Identify Original Narmadeshwar Shivling | 7 Checks',
+    seoTitle: 'Real Narmadeshwar Shivling Check | 7 Physical Tests',
     metaDescription:
-      'Learn how to identify an original Narmadeshwar Shivling online. Check real photos, weight, size, Jaladhari fit, natural variations & Bakawan origin.',
+      'Learn how to verify a Real Narmadeshwar Shivling & Real Narmada River Shivling online: unretouched photos, stone density, weight, dimensions & Bakawan origin.',
     excerpt:
       'A practical 7-point checklist to evaluate an Original Narmadeshwar Shivling online—covering real photos, natural stone variations, size, weight, Jaladhari compatibility, product details, and seller transparency.',
     excerptHindi:
@@ -234,7 +234,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         heading: '2. Examine Natural Stone Appearance and Organic Variation',
         body:
-          'A **Real Narmada Stone Shivling** develops inside flowing riverbeds rather than industrial molds. Because of this natural origin, subtle variety in shade—ranging from honey brown, warm grey, ochre, and russet to darker tones—is completely normal. Natural mineral bands traditionally called *Tilak* or *Janeyu* occur organically within the quartzite layers.\n\nInstead of expecting bright, razor-sharp, painted-looking stripes, look for soft colour transitions that blend naturally into the stone. Keep in mind that two stones from the same river stretch can look quite different in hue and grain, and slight surface textures or gentle asymmetry are ordinary characteristics of natural stone rather than defects.'
+          'A **Real Narmada River Shivling** (**Real Narmadeshwar Shivling**) develops inside flowing riverbeds rather than industrial molds. Because of this natural origin, subtle variety in shade—ranging from honey brown, warm grey, ochre, and russet to darker tones—is completely normal. Natural mineral bands traditionally called *Tilak* or *Janeyu* occur organically within the quartzite layers.\n\nInstead of expecting bright, razor-sharp, painted-looking stripes, look for soft colour transitions that blend naturally into the stone. Keep in mind that two stones from the same river stretch can look quite different in hue and grain, and slight surface textures or gentle asymmetry are ordinary characteristics of natural stone rather than defects.'
       },
       {
         heading: '3. Verify Exact Dimensions Before Choosing a Piece',
@@ -329,14 +329,14 @@ export const BLOG_POSTS: BlogPost[] = [
       'shivling-with-jaladhari-importance-placement',
       'buy-narmadeshwar-shivling-online-buying-guide'
     ],
-    relatedProductIds: ['product-1', 'product-2', 'product-3', 'product-13'],
+    relatedProductIds: ['product-2', 'product-4', 'product-14', 'product-19'],
     keywords: [
+      'Real Narmadeshwar Shivling',
+      'Real Narmada River Shivling',
       'How to Identify Original Narmadeshwar Shivling',
       'Original Narmadeshwar Shivling',
       'Natural Narmada Shivling',
-      'Real Narmada Stone Shivling',
-      'Narmadeshwar Shivling from Bakawan',
-      'Original Shivling Online'
+      'Narmadeshwar Shivling from Bakawan'
     ]
   },
 
@@ -345,8 +345,8 @@ export const BLOG_POSTS: BlogPost[] = [
     slug: 'narmadeshwar-shivling-puja-vidhi-at-home',
     title: 'Narmadeshwar Shivling Puja Vidhi at Home: Simple Daily Rituals & Mantras',
     titleHindi: 'घर पर नर्मदेश्वर शिवलिंग पूजा विधि: सरल दैनिक नियम एवं मंत्र',
-    seoTitle: 'Narmadeshwar Shivling Puja Vidhi at Home | Step-by-Step Daily Rituals',
-    metaDescription: 'Learn the complete step-by-step Narmadeshwar Shivling puja vidhi for home mandirs. Discover Jal Abhishek sequence, auspicious offerings (Belpatra, Chandan), and daily mantras.',
+    seoTitle: 'Narmadeshwar Shivling Puja Vidhi at Home | Daily Guide',
+    metaDescription: 'Simple step-by-step Narmadeshwar Shivling puja vidhi for home mandirs: Jal Abhishek sequence, Bilva leaves, white chandan, and daily Om Namah Shivaya mantra.',
     excerpt: 'Perform sacred daily worship of your Narmadeshwar Shivling at home with pure water, white chandan, Belpatra, and the peaceful chanting of Om Namah Shivaya.',
     excerptHindi: 'घर के मंदिर में नर्मदेश्वर शिवलिंग की दैनिक पूजा का सरल एवं शास्त्रसम्मत विधान, जलाभिषेक के नियम और आवश्यक मंत्र।',
     category: 'Puja Vidhi & Rituals',
@@ -443,7 +443,7 @@ export const BLOG_POSTS: BlogPost[] = [
       'narmadeshwar-shivling-size-for-home',
       'what-is-narmadeshwar-shivling'
     ],
-    relatedProductIds: ['product-1', 'product-3', 'product-5'],
+    relatedProductIds: ['product-5', 'product-7', 'product-8', 'product-11'],
     keywords: [
       'Narmadeshwar Shivling puja vidhi at home',
       'Narmadeshwar Shivling ki puja vidhi',
@@ -458,8 +458,8 @@ export const BLOG_POSTS: BlogPost[] = [
     slug: 'narmadeshwar-shivling-size-for-home',
     title: 'Narmadeshwar Shivling Size for Home: Shastra Rules, Height & Weight Guide',
     titleHindi: 'घर के लिए नर्मदेश्वर शिवलिंग का सही आकार: शास्त्र नियम, ऊंचाई और वजन गाइड',
-    seoTitle: 'Narmadeshwar Shivling Size for Home | Shastra Guidelines & Weight Guide',
-    metaDescription: 'What size Narmadeshwar Shivling is best for home temple? Learn scriptural Angushtha Matra (thumb size) rules, weight recommendations, and why large temple stones are avoided.',
+    seoTitle: 'Narmadeshwar Shivling Size for Home | Height & Weight',
+    metaDescription: 'Which size Narmadeshwar Shivling fits your home temple? Compare 1.5 to 4 inch Angushtha Matra height, weight in grams, and Jaladhari ratios.',
     excerpt: 'Shiva Purana recommends an Angushtha Matra (thumb-sized, 1 to 4 inches) Shivling for householders to ensure peaceful daily abhishek and optimal energy balance.',
     excerptHindi: 'गृहस्थों के लिए शास्त्रों में अंगुष्ठ मात्र (1 से 4 इंच) का शिवलिंग सर्वोत्तम बताया गया है, जो घर के मंदिर के लिए अत्यंत शुभ और शांत ऊर्जा देने वाला होता है।',
     category: 'Vastu & Sizing',
@@ -547,7 +547,7 @@ export const BLOG_POSTS: BlogPost[] = [
       'narmadeshwar-shivling-puja-vidhi-at-home',
       'narmadeshwar-shivling-price-and-varieties'
     ],
-    relatedProductIds: ['product-1', 'product-3', 'product-6', 'product-13'],
+    relatedProductIds: ['product-9', 'product-10', 'product-12', 'product-33'],
     keywords: [
       'Narmadeshwar Shivling size for home',
       'Ghar ke liye shivling kaunsa le',
@@ -560,10 +560,10 @@ export const BLOG_POSTS: BlogPost[] = [
   // 5. Supporting Article: Jaladhari Placement & Vastu
   {
     slug: 'shivling-with-jaladhari-importance-placement',
-    title: 'Shivling with Jaladhari: Spiritual Importance, Vastu Direction & Placement Rules',
+    title: 'Narmadeshwar Shivling with Jaladhari: Spiritual Importance, Vastu Direction & Placement',
     titleHindi: 'जलाधारी सहित शिवलिंग: धार्मिक महत्व, वास्तु दिशा एवं स्थापना नियम',
-    seoTitle: 'Shivling with Jaladhari | Vastu Direction & Placement Rules',
-    metaDescription: 'Why is a Jaladhari essential for Shivling? Learn correct North-facing Som Sutra rules, Vastu placement for home mandirs, and symbolic Shiva-Shakti union.',
+    seoTitle: 'Narmadeshwar Shivling with Jaladhari | Vastu & Placement',
+    metaDescription: 'Why pair a Narmadeshwar Shivling with Jaladhari? Learn North-facing Som Sutra Vastu rules, 1:2 base proportions, brass vs stone bases, and placement.',
     excerpt: 'The Jaladhari (Yoni base) represents Maa Parvati (Shakti), while the Lingam represents Lord Shiva. Learn the correct Vastu direction and Som Sutra placement.',
     excerptHindi: 'शिवलिंग और जलाधारी शिव-शक्ति के शाश्वत मिलन का प्रतीक हैं। जानिए घर के मंदिर में जलहरी का मुख किस दिशा में होना चाहिए।',
     category: 'Vastu & Placement',
@@ -655,23 +655,23 @@ export const BLOG_POSTS: BlogPost[] = [
       'narmadeshwar-shivling-size-for-home',
       'what-is-narmadeshwar-shivling'
     ],
-    relatedProductIds: ['product-1', 'product-3', 'product-5', 'product-13'],
+    relatedProductIds: ['product-13', 'product-20', 'product-28', 'product-35'],
     keywords: [
+      'Narmadeshwar Shivling with Jaladhari',
       'Shivling with jaladhari importance',
       'Shivling jaladhari ki disha',
       'शिवलिंग जलाधारी दिशा वास्तु',
-      'Som sutra direction',
-      'Shiva shakti peetham'
+      'Som sutra direction'
     ]
   },
 
   // 6. Supporting Article: Bakawan Heritage & History
   {
     slug: 'narmada-river-shivling-bakawan-history',
-    title: 'The Sacred Heritage of Bakawan: The Narmada River Artisan Village in Madhya Pradesh',
+    title: 'The Sacred Heritage of Bakawan: Narmadeshwar Shivling from Bakawan, Madhya Pradesh',
     titleHindi: 'बकावां का पावन इतिहास: नर्मदा नदी का प्रसिद्ध शिल्पकार गांव (मध्य प्रदेश)',
-    seoTitle: 'Sacred Heritage of Bakawan Village | Narmada Shivling Artisan Hub',
-    metaDescription: 'Discover the rich history of Village Bakawan, Khargone (MP). Learn how multi-generational artisan families hand-finish authentic Narmada River quartzite stones.',
+    seoTitle: 'Narmadeshwar Shivling from Bakawan | River Stone Heritage',
+    metaDescription: 'Discover Village Bakawan in Khargone, MP, along the Narmada River—home to multi-generational artisans shaping authentic Narmadeshwar Shivlings.',
     excerpt: 'Village Bakawan on the banks of the sacred Narmada River is the global heart of authentic Narmadeshwar Shivling crafting, preserving centuries of traditional stone polishing.',
     excerptHindi: 'मां नर्मदा के तट पर बसा बकावां गांव सदियों से स्वयंभू नर्मदेश्वर शिवलिंग तराशने का मुख्य केंद्र है, जहां पीढ़ी-दर-पीढ़ी शिल्पकार सेवा में लगे हैं।',
     category: 'Heritage & Craftsmanship',
@@ -679,7 +679,11 @@ export const BLOG_POSTS: BlogPost[] = [
     searchIntent: 'Informational',
     readingTime: '6 min read',
     publishDate: '2026-08-15',
-    modifiedDate: '2026-09-01',
+    modifiedDate: '2026-12-01',
+    language: 'en',
+    canonicalUrlPath: '/blog/narmada-river-shivling-bakawan-history',
+    alternateUrlPath: '/hi/blog/narmada-nadi-ka-shivling-bakawan-mahatva',
+    alternateLanguageName: 'हिंदी',
     author: {
       name: 'Keshrilal Patel — Authentic Narmadeshwar',
       role: 'Founder & Owner • Heritage Artisans',
@@ -747,13 +751,13 @@ export const BLOG_POSTS: BlogPost[] = [
       'buy-narmadeshwar-shivling-online-buying-guide',
       'narmadeshwar-shivling-price-and-varieties'
     ],
-    relatedProductIds: ['product-1', 'product-6', 'product-13'],
+    relatedProductIds: ['product-18', 'product-21', 'product-31', 'product-39'],
     keywords: [
+      'Narmadeshwar Shivling from Bakawan',
+      'Bakawan Shivling',
       'Bakawan Narmada Shivling history',
       'Village Bakawan Khargone MP',
-      'बकावां नर्मदा शिवलिंग इतिहास',
-      'Narmada river stone artisans',
-      'Barwah Shivling village'
+      'बकावां नर्मदा शिवलिंग इतिहास'
     ]
   },
 
@@ -762,7 +766,7 @@ export const BLOG_POSTS: BlogPost[] = [
     slug: 'shivling-jal-abhishek-rules-and-mantras',
     title: 'Shivling Jal Abhishek Rules and Mantras: Auspicious Water Offerings for Daily Puja',
     titleHindi: 'शिवलिंग जलाभिषेक के नियम और मंत्र: दैनिक पूजा की सही एवं शुभ विधि',
-    seoTitle: 'Shivling Jal Abhishek Rules & Mantras | Daily Water Offering Guide',
+    seoTitle: 'Shivling Jal Abhishek Rules, Vessels & Vedic Mantras',
     metaDescription: 'Discover the exact rules, correct vessels (copper/brass), and auspicious mantras for performing Jal Abhishek on a Narmadeshwar Shivling in home temples.',
     excerpt: 'Perform sacred Jal Abhishek on your Narmadeshwar Shivling with steady water flow, auspicious mantras, and traditional vessel rules.',
     excerptHindi: 'शिवलिंग पर जल चढ़ाने का सही तरीका, उचित पात्र (तांबा/पीतल), वर्जित चीजें और अभिषेक के चमत्कारी वैदिक मंत्र।',
@@ -851,7 +855,7 @@ export const BLOG_POSTS: BlogPost[] = [
       'how-to-care-clean-and-maintain-narmadeshwar-shivling',
       'what-is-narmadeshwar-shivling'
     ],
-    relatedProductIds: ['product-1', 'product-3', 'product-5'],
+    relatedProductIds: ['product-16', 'product-22', 'product-34', 'product-36'],
     keywords: [
       'Shivling jal abhishek rules and mantras',
       'Shivling par jal abhishek kaise kare',
@@ -866,8 +870,8 @@ export const BLOG_POSTS: BlogPost[] = [
     slug: 'buy-narmadeshwar-shivling-online-buying-guide',
     title: 'How to Buy an Original Narmadeshwar Shivling Online: Safe Buying & Delivery Guide',
     titleHindi: 'ऑनलाइन असली नर्मदेश्वर शिवलिंग कैसे खरीदें: सुरक्षित खरीद और डिलीवरी गाइड',
-    seoTitle: 'Buy Narmadeshwar Shivling Online | Safe Buying & Delivery Checklist',
-    metaDescription: 'A complete guide to buying authentic Narmadeshwar Shivling online in India. Learn how to verify Bakawan origin, request live photos, check COD, and ensure safe wooden packing.',
+    seoTitle: 'Buy Narmadeshwar Shivling Online | Shipping & COD Guide',
+    metaDescription: 'Complete guide to buying an authentic Narmadeshwar Shivling online: check Bakawan MP origin, request WhatsApp video, wooden box packing & COD availability.',
     excerpt: 'Shop for authentic Narmada River Shivlings online with confidence. Learn how to verify genuine artisans, request live photos, and ensure shockproof delivery.',
     excerptHindi: 'इंटरनेट पर असली नर्मदा शिवलिंग खरीदते समय किन बातों का ध्यान रखें? लाइव फोटो चयन, सीओडी विकल्प और सुरक्षित पार्सल पैकिंग की पूरी जानकारी।',
     category: 'Online Buying Guide',
@@ -944,7 +948,7 @@ export const BLOG_POSTS: BlogPost[] = [
       'narmada-river-shivling-bakawan-history',
       'what-is-narmadeshwar-shivling'
     ],
-    relatedProductIds: ['product-1', 'product-2', 'product-3', 'product-13'],
+    relatedProductIds: ['product-17', 'product-23', 'product-26', 'product-29'],
     keywords: [
       'Buy Narmadeshwar Shivling online',
       'Online Narmadeshwar Shivling kaise kharide',
@@ -960,7 +964,7 @@ export const BLOG_POSTS: BlogPost[] = [
     title: 'Narmadeshwar Shivling Price and Varieties: Stone Markings, Weight & Cost Factors',
     titleHindi: 'नर्मदेश्वर शिवलिंग की कीमत और प्रकार: प्राकृतिक चिह्न, वजन एवं मूल्य निर्धारक',
     seoTitle: 'Narmadeshwar Shivling Price & Varieties | Honest Cost Guide',
-    metaDescription: 'Understand what determines Narmadeshwar Shivling prices in India. Explore price ranges by size (2-12 inch), natural markings (Janeyu, Tilak, Ardhanarishwar), and brass bases.',
+    metaDescription: 'Understand Narmadeshwar Shivling price ranges in India (₹699–₹61,000) by size, stone weight, natural mineral markings, and solid brass Jaladhari sets.',
     excerpt: 'Demystifying Narmadeshwar Shivling pricing in India: understand the honest cost drivers based on stone weight, rarity of natural markings, and handcrafted brass Jaladharis.',
     excerptHindi: 'भारत में नर्मदेश्वर शिवलिंग की सही कीमत क्या है? जानिए आकार, वजन, प्राकृतिक जनेऊ-तिलक चिह्न और पीतल जलहरी के आधार पर मूल्य निर्धारण।',
     category: 'Price & Buyer Guide',
@@ -1040,7 +1044,7 @@ export const BLOG_POSTS: BlogPost[] = [
       'how-to-identify-original-narmadeshwar-shivling',
       'what-is-narmadeshwar-shivling'
     ],
-    relatedProductIds: ['product-1', 'product-2', 'product-6', 'product-13'],
+    relatedProductIds: ['product-15', 'product-24', 'product-25', 'product-27'],
     keywords: [
       'Narmadeshwar Shivling price and varieties',
       'Narmadeshwar Shivling price kitna hai',
@@ -1055,8 +1059,8 @@ export const BLOG_POSTS: BlogPost[] = [
     slug: 'how-to-care-clean-and-maintain-narmadeshwar-shivling',
     title: 'How to Care, Clean and Maintain a Narmadeshwar Shivling and Brass Jaladhari',
     titleHindi: 'नर्मदेश्वर शिवलिंग और पीतल जलाधारी की सफाई एवं देखरेख कैसे करें',
-    seoTitle: 'How to Clean & Maintain Narmadeshwar Shivling | Daily Care Guide',
-    metaDescription: 'Keep your Narmadeshwar Shivling and brass Jaladhari radiant and sacred. Learn proper cleaning after milk abhishek, natural oil conditioning, and brass polishing.',
+    seoTitle: 'How to Clean & Maintain Narmadeshwar Shivling & Brass Base',
+    metaDescription: 'Keep your Narmadeshwar Shivling and brass Jaladhari clean and radiant: water rinsing after milk abhishek, cotton drying, Til oil care, and Pitambari.',
     excerpt: 'Maintain the natural divine luster of your Narmada Shivling and brass base with simple, non-chemical daily care and gentle natural oil conditioning.',
     excerptHindi: 'दैनिक जलाभिषेक और दूध चढ़ाने के बाद शिवलिंग और पीतल की जलहरी को कैसे साफ रखें? जानिए प्राकृतिक तेल मालिश और चमक बनाए रखने के सरल उपाय।',
     category: 'Care & Maintenance',
@@ -1136,7 +1140,7 @@ export const BLOG_POSTS: BlogPost[] = [
       'what-is-narmadeshwar-shivling',
       'shivling-with-jaladhari-importance-placement'
     ],
-    relatedProductIds: ['product-1', 'product-3', 'product-5'],
+    relatedProductIds: ['product-1', 'product-5', 'product-35', 'product-37'],
     keywords: [
       'How to care clean and maintain Narmadeshwar Shivling',
       'Shivling ki safai kaise kare',
@@ -1151,8 +1155,8 @@ export const BLOG_POSTS: BlogPost[] = [
     slug: 'how-to-choose-natural-narmadeshwar-shivling-for-home-temple',
     title: 'How to Choose a Natural Narmadeshwar Shivling for Your Home Temple',
     titleHindi: 'घर के मंदिर के लिए प्राकृतिक नर्मदेश्वर शिवलिंग का चयन कैसे करें: संपूर्ण गाइड',
-    seoTitle: 'How to Choose a Natural Narmadeshwar Shivling for Your Home Temple',
-    metaDescription: 'Learn how to choose an authentic natural Narmadeshwar Shivling for your home temple. Practical size guidelines, Jaladhari selection, cleaning tips, and buying checklist.',
+    seoTitle: 'How to Choose Natural Narmadeshwar Shivling for Home Altar',
+    metaDescription: 'Buyer checklist to select a Natural Narmadeshwar Shivling for your home altar: space planning, Akhand vs two-piece sets, stone vs brass base & care.',
     excerpt: 'Selecting a genuine natural Narmadeshwar Shivling for a home temple requires understanding traditional sizing, natural river stone mineral traits, Jaladhari pairing, and daily puja care. Here is a complete, practical buyer\'s guide directly from the hereditary artisans of Bakawan.',
     excerptHindi: 'घर के मंदिर के लिए असली नर्मदेश्वर शिवलिंग कैसे चुनें? जानिए शास्त्रों के अनुसार सही आकार (अंगुष्ठ प्रमाण), पीतल जलहरी का अनुपात, सफाई के नियम और असली पाषाण की पहचान।',
     category: 'Buying Guide',
@@ -1282,7 +1286,7 @@ export const BLOG_POSTS: BlogPost[] = [
       'shivling-with-jaladhari-importance-placement',
       'how-to-care-clean-and-maintain-narmadeshwar-shivling'
     ],
-    relatedProductIds: ['product-1', 'product-3', 'product-5', 'product-13'],
+    relatedProductIds: ['product-6', 'product-12', 'product-32', 'product-37'],
     language: 'en',
     canonicalUrlPath: '/blog/how-to-choose-natural-narmadeshwar-shivling-for-home-temple',
     alternateUrlPath: '/hi/blog/ghar-ke-mandir-ke-liye-prakritik-narmadeshwar-shivling-kaise-chune',
@@ -1305,8 +1309,8 @@ export const BLOG_POSTS: BlogPost[] = [
     slug: 'ghar-ke-mandir-ke-liye-prakritik-narmadeshwar-shivling-kaise-chune',
     title: 'घर के मंदिर के लिए प्राकृतिक नर्मदेश्वर शिवलिंग कैसे चुनें?',
     titleHindi: 'घर के मंदिर के लिए प्राकृतिक नर्मदेश्वर शिवलिंग कैसे चुनें?',
-    seoTitle: 'घर के मंदिर के लिए प्राकृतिक नर्मदेश्वर शिवलिंग कैसे चुनें? संपूर्ण गाइड',
-    metaDescription: 'घर के मंदिर के लिए प्राकृतिक नर्मदेश्वर शिवलिंग कैसे चुनें? जानिए शास्त्रों के अनुसार सही आकार (अंगुष्ठ प्रमाण), पीतल जलहरी अनुपात, शुद्ध नर्मदा पाषाण की पहचान और नित्य पूजा-देखरेख के सरल नियम।',
+    seoTitle: 'घर के मंदिर के लिए प्राकृतिक नर्मदेश्वर शिवलिंग कैसे चुनें?',
+    metaDescription: 'घर के मंदिर हेतु प्राकृतिक नर्मदेश्वर शिवलिंग चुनने की व्यावहारिक गाइड: अखंड बनाम अलग जलाधारी सेट, पीतल आधार, व बकावां पाषाण की मुख्य बातें।',
     excerpt: 'घर के मंदिर हेतु असली प्राकृतिक नर्मदेश्वर शिवलिंग का चयन करते समय शास्त्रों के अनुसार आकार (अंगुष्ठ प्रमाण), बकावां पाषाण के प्राकृतिक लक्षण, उपयुक्त जलहरी का अनुपात और दैनिक जलाभिषेक के नियमों को समझना आवश्यक है। पढ़िए बकावां के वंशानुगत शिल्पकारों की संपूर्ण व्यावहारिक गाइड।',
     excerptHindi: 'घर के मंदिर के लिए प्राकृतिक नर्मदेश्वर शिवलिंग का चयन कैसे करें: आकार, जलहरी, पहचान और पूजा विधि।',
     category: 'खरीदारी एवं चयन गाइड',
@@ -1460,8 +1464,8 @@ export const BLOG_POSTS: BlogPost[] = [
     slug: 'asli-narmadeshwar-shivling-ki-pahchan-kaise-kare',
     title: 'असली नर्मदेश्वर शिवलिंग की पहचान कैसे करें? (बकावां पाषाण जांच गाइड)',
     titleHindi: 'असली नर्मदेश्वर शिवलिंग की पहचान कैसे करें?',
-    seoTitle: 'असली नर्मदेश्वर शिवलिंग की पहचान कैसे करें? | प्रामाणिक बकावां गाइड',
-    metaDescription: 'असली नर्मदेश्वर शिवलिंग की पहचान कैसे करें? जानिए नर्मदा नदी के प्राकृतिक क्वार्टजाइट पाषाण, जनेऊ-तिलक रेखाओं, वजन, शीतल स्पर्श और बकावा शिवलिंग परखने के सही तरीके।',
+    seoTitle: 'असली नर्मदेश्वर शिवलिंग की पहचान कैसे करें? बकावां गाइड',
+    metaDescription: 'असली नर्मदेश्वर शिवलिंग की पहचान कैसे करें? बकावां नर्मदा नदी पाषाण का ठोस वजन, शीतल स्पर्श, जनेऊ-तिलक व लाइव वीडियो जांच के नियम पढ़ें।',
     excerpt: 'बाजार में कृत्रिम रेजिन और रंगे हुए पत्थरों के बीच असली नर्मदेश्वर शिवलिंग की पहचान कैसे करें? जानिए बकावां (म.प्र.) के प्राकृतिक नर्मदा पाषाण को परखने के वैज्ञानिक व व्यावहारिक 7 नियम।',
     excerptHindi: 'बकावां से प्राप्त प्राकृतिक नर्मदेश्वर शिवलिंग के वजन, खनिज संरचना, जनेऊ-तिलक चिन्ह और जलाभिषेक परीक्षण द्वारा असली पाषाण की पहचान।',
     category: 'प्रामाणिकता एवं पहचान',
@@ -1587,7 +1591,7 @@ export const BLOG_POSTS: BlogPost[] = [
       'ghar-ke-mandir-ke-liye-prakritik-narmadeshwar-shivling-kaise-chune',
       'how-to-identify-original-narmadeshwar-shivling'
     ],
-    relatedProductIds: ['product-1', 'product-2', 'product-6', 'product-13'],
+    relatedProductIds: ['product-2', 'product-6', 'product-11', 'product-14'],
     keywords: [
       'असली नर्मदेश्वर शिवलिंग की पहचान कैसे करें',
       'बकावा शिवलिंग',
@@ -1603,8 +1607,8 @@ export const BLOG_POSTS: BlogPost[] = [
     slug: 'ghar-ke-liye-kaun-sa-narmadeshwar-shivling-sahi-hai',
     title: 'घर के लिए कौन सा नर्मदेश्वर शिवलिंग सही है? (आकार, अखंड व जलाधारी तुलना)',
     titleHindi: 'घर के लिए कौन सा नर्मदेश्वर शिवलिंग सही है?',
-    seoTitle: 'घर के लिए कौन सा नर्मदेश्वर शिवलिंग सही है? | आकार व प्रकार गाइड',
-    metaDescription: 'घर के लिए कौन सा नर्मदेश्वर शिवलिंग सही है? जानिए अंगुष्ठ प्रमाण (1.5 से 4 इंच) आकार, अखंड बनाम अलग जलाधारी सेट, पीतल जलहरी व वजन के आधार पर सही चुनाव।',
+    seoTitle: 'घर के लिए कौन सा नर्मदेश्वर शिवलिंग सही है? आकार व तुलना',
+    metaDescription: 'घर के लिए कौन सा नर्मदेश्वर शिवलिंग सही है? जानिए 1.5 से 4 इंच अंगुष्ठ प्रमाण आकार, अखंड व अलग जलाधारी तुलना, और पीतल जलहरी का सही चुनाव।',
     excerpt: 'अपने घर के मंदिर के आकार के अनुसार 1.5 इंच, 2 इंच, 3 इंच या 4 इंच में से कौन सा नर्मदेश्वर शिवलिंग सही रहेगा? जानिए अखंड शिवलिंग, पाषाण जलाधारी और पीतल जलाधारी सेट की स्पष्ट तुलना।',
     excerptHindi: 'फ्लैट व पारिवारिक मंदिर के अनुसार 1.5" से 4" शिवलिंग आकार, जलाधारी प्रकार और अंगुष्ठ प्रमाण नियमों की संपूर्ण तुलना।',
     category: 'आकार एवं चयन गाइड',
@@ -1738,8 +1742,8 @@ export const BLOG_POSTS: BlogPost[] = [
     slug: 'shivling-ki-jaladhari-kis-disha-mein-rakhen',
     title: 'शिवलिंग की जलाधारी किस दिशा में रखें? (वास्तु दिशा, मुख और स्थापना नियम)',
     titleHindi: 'शिवलिंग की जलाधारी किस दिशा में रखें?',
-    seoTitle: 'शिवलिंग की जलाधारी किस दिशा में रखें? | वास्तु एवं पूजा नियम',
-    metaDescription: 'शिवलिंग की जलाधारी किस दिशा में रखें? जानिए शास्त्र व वास्तु अनुसार उत्तर दिशा (सोम सूत्र) का नियम, पूजा करते समय साधक का मुख, 1:2 जलाधारी माप और अभिषेक विधि।',
+    seoTitle: 'शिवलिंग की जलाधारी किस दिशा में रखें? वास्तु व पूजा नियम',
+    metaDescription: 'शिवलिंग की जलाधारी किस दिशा में रखें? उत्तर दिशा (सोम सूत्र) वास्तु नियम, साधक के बैठने की दिशा, और 1:2 जलाधारी अनुपात की संपूर्ण हिंदी जानकारी।',
     excerpt: 'घर के मंदिर में नर्मदेश्वर शिवलिंग स्थापित करते समय जलाधारी (जल निकासी मुख) उत्तर दिशा में रखें या पूर्व में? जानिए शास्त्रोक्त वास्तु दिशा, पूजा दिशा और जलहरी स्थापना के सरल नियम।',
     excerptHindi: 'शिवलिंग की जलाधारी की सही वास्तु दिशा (उत्तर व पूर्व), साधक के बैठने की दिशा और शिव-शक्ति प्रतीकात्मक नियम।',
     category: 'वास्तु एवं स्थापना नियम',
@@ -1854,7 +1858,7 @@ export const BLOG_POSTS: BlogPost[] = [
       'shivling-with-jaladhari-importance-placement',
       'narmadeshwar-shivling-puja-vidhi-at-home'
     ],
-    relatedProductIds: ['product-3', 'product-13', 'product-35', 'product-36'],
+    relatedProductIds: ['product-13', 'product-28', 'product-35', 'product-36'],
     keywords: [
       'शिवलिंग की जलाधारी किस दिशा में रखें',
       'Narmadeshwar Shivling Jaladhari',
@@ -1863,10 +1867,117 @@ export const BLOG_POSTS: BlogPost[] = [
       'बकावा शिवलिंग',
       'Natural Narmada Shivling'
     ]
+  },
+
+  // 16. Hindi Heritage Guide: नर्मदा नदी का शिवलिंग व बकावां की परंपरा
+  {
+    slug: 'narmada-nadi-ka-shivling-bakawan-mahatva',
+    title: 'नर्मदा नदी का शिवलिंग: बकावां परंपरा और असली नर्मदा शिवलिंग का महत्व',
+    titleHindi: 'नर्मदा नदी का शिवलिंग और बकावां (बकावा) की पावन परंपरा',
+    seoTitle: 'नर्मदा नदी का शिवलिंग | बकावां शिवलिंग परंपरा व महत्व',
+    metaDescription: 'नर्मदा नदी का शिवलिंग (बकावां / बकावा शिवलिंग) कैसे प्राकृतिक रूप से बनता है? जानिए बकावां, बड़वाह की परंपरा, असली नर्मदा शिवलिंग और दैनिक पूजा नियम।',
+    excerpt: 'मध्य प्रदेश के खरगोन जिले (तहसील बड़वाह) में स्थित बकावां गांव नर्मदा नदी के प्राकृतिक शिवलिंगों की पारंपरिक शिल्प-धरोहर है। जानिए नर्मदा नदी का शिवलिंग कैसे रूप लेता है, इसकी पहचान और घर में सहज देखभाल के नियम।',
+    excerptHindi: 'बकावां और बकावा क्षेत्र में नर्मदा नदी के जल-प्रवाह से बने प्राकृतिक शिवलिंगों का इतिहास, पहचान और दैनिक पूजन विधि।',
+    category: 'विरासत एवं शिल्प कला',
+    categoryHindi: 'विरासत एवं शिल्प कला',
+    searchIntent: 'Informational',
+    isPillar: false,
+    readingTime: '6 मिनट',
+    publishDate: '2026-12-01',
+    modifiedDate: '2026-12-01',
+    author: {
+      name: 'केसरीलाल पटेल — प्रामाणिक नर्मदेश्वर',
+      role: 'संस्थापक एवं स्वामी • बकावां',
+      location: 'बकावां, बड़वाह, खरगोन, मध्य प्रदेश'
+    },
+    featuredImage: '/images/showcase/bakawan-river.jpg',
+    featuredImageAlt: 'मध्य प्रदेश के बकावां में पावन नर्मदा नदी का तट जहां से प्राकृतिक नर्मदेश्वर शिवलिंग प्राप्त होते हैं',
+    language: 'hi',
+    canonicalUrlPath: '/hi/blog/narmada-nadi-ka-shivling-bakawan-mahatva',
+    alternateUrlPath: '/blog/narmada-river-shivling-bakawan-history',
+    alternateLanguageName: 'English',
+    geoAnswer: {
+      question: 'नर्मदा नदी का शिवलिंग और बकावां शिवलिंग क्यों विशेष माना जाता है?',
+      directAnswer: 'नर्मदा नदी का शिवलिंग मध्य प्रदेश के बकावां (बड़वाह, जिला खरगोन) के पास बहने वाली पवित्र नर्मदा नदी के प्राकृतिक पत्थरों से प्राप्त होता है। नदी की धारा में वर्षों तक तैरने व घिसने से पत्थर स्वाभाविक रूप से अंडाकार व चिकना बनता है, जिसे बकावां के कारीगर केवल जल-घर्षण से निखारते हैं—बिना किसी कृत्रिम ढलाई या रासायनिक रंग के।',
+      learnMoreText: 'असली नर्मदेश्वर शिवलिंग की पहचान पढ़ें',
+      learnMoreSlug: 'asli-narmadeshwar-shivling-ki-pahchan-kaise-kare'
+    },
+    geoAnswerHindi: {
+      question: 'बकावां और बकावा शिवलिंग क्या है?',
+      directAnswer: 'बकावां (लोक बोलचाल में बकावा) मध्य प्रदेश के खरगोन जिले में नर्मदा नदी के किनारे बसा ऐतिहासिक ग्राम है। यहीं से प्राकृतिक नर्मदा शिवलिंग और उनकी संगत जलाधारी पूरे भारत व विश्व में भक्तों तक भेजी जाती हैं।',
+      learnMoreText: 'बकावां संग्रह देखें'
+    },
+    contentSections: [
+      {
+        heading: 'मां नर्मदा के प्रवाह से कैसे बनता है असली नर्मदा शिवलिंग?',
+        body: 'भारत की पवित्र नदियों में मां नर्मदा का विशेष स्थान है। मध्य प्रदेश के ओंकारेश्वर से लगभग 25 किमी और इंदौर से करीब 65 किमी दूर तहसील बड़वाह में पावन ग्राम **बकावां** (जिसे श्रद्धालु **बकावा** भी कहते हैं) नर्मदा तट के समीप स्थित है।\n\nनर्मदा के पथरीले तल में नदी का तेज बहाव और भंवर प्राकृतिक क्वार्टजाइट चट्टानों को धीरे-धीरे घुमाते हैं। वर्षों की इस प्राकृतिक प्रक्रिया से पत्थरों के नुकीले किनारे घिस जाते हैं और वे चिकने अंडाकार स्वरूप में ढल जाते हैं। इसी कारण लोक-श्रद्धा में **नर्मदा नदी का शिवलिंग** *"नर्मदा का हर कंकर, शिव शंकर"* के रूप में स्मरण किया जाता है।',
+        callout: '"नर्मदा का हर कंकर, शिव शंकर" — प्राकृतिक जल-प्रवाह से आकार लेने के कारण ही नर्मदेश्वर शिवलिंग को घर की नित्य पूजा में अत्यंत सम्मान के साथ रखा जाता है।'
+      },
+      {
+        heading: 'बकावां (बकावा) के पारंपरिक कारीगरों की भूमिका',
+        body: 'नदी से प्राप्त प्रत्येक पत्थर सीधे पूजा वेदी में रखने योग्य चिकना या समतल आधार वाला नहीं होता। बकावां की स्थानीय शिल्प परंपरा में कारीगर पाषाण को सावधानीपूर्वक परखकर उसे संतुलित आकार और प्राकृतिक चमक देते हैं:',
+        bullets: [
+          'सघन व मजबूत नदी पाषाण का चुनाव ताकि दैनिक अभिषेक में पत्थर लंबे समय तक टिका रहे',
+          'जल और प्राकृतिक घर्षण पद्धति (water-based buffing) से पत्थर की भीतरी प्राकृतिक आभा व खनिज रेखाएं उभारना',
+          'शिवलिंग की ऊंचाई से दोगुनी लंबाई (1:2 अनुपात) वाली पाषाण या शुद्ध पीतल की जलाधारी तैयार करना—जैसे [4 इंच अखंड शिवलिंग](/products/product-6) या [1.5 इंच सेट #1](/products/product-1)',
+          'सही परख और जांच के लिए हमारा गाइड [असली नर्मदेश्वर शिवलिंग की पहचान कैसे करें?](/hi/blog/asli-narmadeshwar-shivling-ki-pahchan-kaise-kare) पढ़ें।'
+        ]
+      },
+      {
+        heading: 'बकावां से घर या मंदिर तक सुरक्षित पैकिंग व मार्गदर्शन',
+        body: 'ऑनलाइन **बकावां शिवलिंग** या **बकावा शिवलिंग** मंगाते समय भक्तों को दो बातों की स्पष्ट चिंता रहती है—पहली कि क्या वही वास्तविक पाषाण मिलेगा, और दूसरी कि कूरियर में पत्थर सुरक्षित पहुंचेगा या नहीं।\n\n[Authentic Narmadeshwar](/products) (संस्थापक: केसरीलाल पटेल, ग्राम बकावां, पिन 451113) पर प्रत्येक शिवलिंग का वजन, शिवलिंग-जलाधारी का इंच माप और लाइव फोटो/वीडियो व्हाट्सएप (+91 9301531448) पर साझा किए जाते हैं। छोटे 1.5 इंच सेट से लेकर बड़े मंदिरों के [1 फीट शिवलिंग सेट #27](/products/product-27) और [6 इंच सेट #39](/products/product-39) तक हर पार्सल को फोम व मजबूत लकड़ी के बक्से में सुरक्षित पैक कर भेजा जाता है।\n\nघर के मंदिर के लिए आकार चुनने हेतु पढ़ें: [घर के लिए कौन सा नर्मदेश्वर शिवलिंग सही है?](/hi/blog/ghar-ke-liye-kaun-sa-narmadeshwar-shivling-sahi-hai) एवं वास्तु नियम हेतु देखें [शिवलिंग की जलाधारी किस दिशा में रखें?](/hi/blog/shivling-ki-jaladhari-kis-disha-mein-rakhen)।'
+      }
+    ],
+    faqs: [
+      {
+        question: 'क्या बकावां और बकावा शिवलिंग एक ही हैं?',
+        questionHindi: 'क्या बकावां और बकावा शिवलिंग एक ही हैं?',
+        answer: 'जी हां। मध्य प्रदेश के खरगोन जिले (तहसील बड़वाह) में स्थित बकावां गांव को ही बोलचाल में कई श्रद्धालु बकावा कहते हैं। दोनों शब्द इसी स्थान के नर्मदेश्वर शिवलिंगों के लिए प्रयुक्त होते हैं।',
+        answerHindi: 'जी हां। मध्य प्रदेश के खरगोन जिले (तहसील बड़वाह) में स्थित बकावां गांव को ही बोलचाल में कई श्रद्धालु बकावा कहते हैं।'
+      },
+      {
+        question: 'बकावां ओंकारेश्वर ज्योतिर्लिंग और इंदौर से कितनी दूर है?',
+        questionHindi: 'बकावां ओंकारेश्वर ज्योतिर्लिंग और इंदौर से कितनी दूर है?',
+        answer: 'बकावां ओंकारेश्वर ज्योतिर्लिंग से लगभग 25 किमी और इंदौर से लगभग 65 किमी की दूरी पर नर्मदा क्षेत्र में स्थित है।',
+        answerHindi: 'बकावां ओंकारेश्वर ज्योतिर्लिंग से लगभग 25 किमी और इंदौर से लगभग 65 किमी की दूरी पर स्थित है।'
+      },
+      {
+        question: 'क्या ऑर्डर करने से पहले मैं बकावां से असली पत्थर का वीडियो देख सकता हूँ?',
+        questionHindi: 'क्या ऑर्डर करने से पहले मैं बकावां से असली पत्थर का वीडियो देख सकता हूँ?',
+        answer: 'हां। आप केसरीलाल पटेल जी से व्हाट्सएप (+91 9301531448) पर संपर्क करके चुने गए शिवलिंग की वास्तविक फोटो और छोटा वीडियो पैकिंग से पहले देख सकते हैं।',
+        answerHindi: 'हां। आप व्हाट्सएप (+91 9301531448) पर अपने चुने हुए शिवलिंग की लाइव फोटो और वीडियो देख सकते हैं।'
+      }
+    ],
+    conclusion: 'नर्मदा नदी का शिवलिंग केवल एक पूजा वस्तु नहीं, बल्कि बकावां के पावन तट और सनातन भक्ति की जीवंत धरोहर है। स्पष्ट माप, वास्तविक वजन और सीधी बकावां उत्पत्ति के साथ आप अपने घर या देवालय के लिए उपयुक्त शिवलिंग का चयन कर सकते हैं।\n\nहमारे सभी 38 प्राकृतिक पाषाण देखने के लिए [उत्पाद संग्रह](/products) पर जाएं या [हमारे बारे में पेज](/about) पर बकावां कार्यशाला की जानकारी पढ़ें।',
+    conclusionHindi: 'बकावां से प्राप्त नर्मदा नदी का प्राकृतिक शिवलिंग स्पष्ट माप, ठोस वजन और मजबूत काष्ठ बॉक्स पैकिंग के साथ सीधे आपके गृह मंदिर तक पहुंचता है।',
+    productCta: {
+      text: 'बकावां से असली नर्मदा नदी शिवलिंग संग्रह देखें',
+      textHindi: 'बकावां से असली नर्मदा नदी शिवलिंग संग्रह देखें',
+      link: '/products',
+      description: '1.5 इंच गृह मंदिर से लेकर 2 फीट देवालय शिवलिंग तक सभी 38 प्राकृतिक पीस माप और वजन सहित।',
+      badge: 'बकावां, मध्य प्रदेश'
+    },
+    relatedBlogSlugs: [
+      'asli-narmadeshwar-shivling-ki-pahchan-kaise-kare',
+      'ghar-ke-liye-kaun-sa-narmadeshwar-shivling-sahi-hai',
+      'shivling-ki-jaladhari-kis-disha-mein-rakhen',
+      'narmada-river-shivling-bakawan-history'
+    ],
+    relatedProductIds: ['product-1', 'product-6', 'product-27', 'product-39'],
+    keywords: [
+      'नर्मदा नदी का शिवलिंग',
+      'असली नर्मदा शिवलिंग',
+      'बकावां शिवलिंग',
+      'बकावा शिवलिंग',
+      'असली नर्मदेश्वर शिवलिंग',
+      'Narmadeshwar Shivling from Bakawan'
+    ]
   }
 ];
 
 const SLUG_ALIASES: Record<string, string> = {
+  'narmada-nadi-ka-shivling-bakawan-mahatva': 'narmada-nadi-ka-shivling-bakawan-mahatva',
+  'bakawan-shivling-mahatva': 'narmada-nadi-ka-shivling-bakawan-mahatva',
   'asli-narmadeshwar-shivling-ki-pahchan-kaise-kare': 'asli-narmadeshwar-shivling-ki-pahchan-kaise-kare',
   'ghar-ke-liye-kaun-sa-narmadeshwar-shivling-sahi-hai': 'ghar-ke-liye-kaun-sa-narmadeshwar-shivling-sahi-hai',
   'shivling-ki-jaladhari-kis-disha-mein-rakhen': 'shivling-ki-jaladhari-kis-disha-mein-rakhen',

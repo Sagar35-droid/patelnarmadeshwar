@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { updatePageSEO } from '../utils/seo';
 import { BUSINESS_CONFIG } from '../config/businessConfig';
 import { getGeneralWhatsAppLink, trackWhatsAppConversion } from '../utils/whatsapp';
+import { Breadcrumbs } from '../components/common/Breadcrumbs';
 import {
   MapPin,
   Phone,
@@ -53,6 +54,7 @@ export const ContactPage: React.FC = () => {
 
   return (
     <main className="min-h-screen bg-[#FCFAF7] pb-20">
+      <Breadcrumbs items={[{ label: 'Contact Us', isCurrent: true }]} />
       
       {/* Header */}
       <section className="bg-[#1A1A1A] text-white py-14 border-b-2 border-[#C5A059]">

@@ -13,8 +13,8 @@ export const PRODUCTS: Product[] = [
     "weight": "350 gm",
     "markingType": "100% Natural River Stone",
     "jaladhariIncluded": true,
-    "shortDescription": "1.5 Inch Shivling with 3 Inch Jaladhari। वजन: 350 gm। मां नर्मदा से प्राप्त 100% प्राकृतिक स्वयंभू नर्मदेश्वर शिवलिंग।",
-    "fullDescription": "मां नर्मदा के पावन जल प्रवाह से प्राकृतिक रूप से निर्मित स्वयंभू नर्मदेश्वर शिवलिंग। बकावां (मध्य प्रदेश) से सीधे आपके गृह मंदिर हेतु। इस पर कोई कृत्रिम नक्काशी या रासायनिक पॉलिश नहीं है।",
+    "shortDescription": "Piece #1: Compact 1.5 inch Original Narmadeshwar Shivling paired with a 3 inch Narmada stone Jaladhari (350 gm). Naturally shaped for daily home abhishekam and Griha Pravesh worship. पीस #1: घर के मंदिर व गृह प्रवेश पूजा हेतु 1.5 इंच असली नर्मदेश्वर शिवलिंग और 3 इंच पाषाण जलधारी (350 ग्राम)।",
+    "fullDescription": "Sourced along the Narmada River in Bakawan, Tehsil Barwaha, Madhya Pradesh, Piece #1 offers a thumb-sized 1.5 inch Shivling seated on a proportionate 3 inch stone Jaladhari (350 gm total). Packed in cushioned wooden box protection with live WhatsApp preview available before dispatch. मध्य प्रदेश के बकावां (तहसील बड़वाह) में नर्मदा नदी के पावन प्रवाह से प्राप्त यह प्राकृतिक पाषाण बिना किसी कृत्रिम पॉलिश या रंगाई के सहज चिकने स्वरूप में है।",
     "naturalCharacteristics": [
       "100% शुद्ध एवं प्राकृतिक नर्मदा नदी पाषाण",
       "नर्मदा नदी के जल प्रवाह से स्वाभाविक रूप से निर्मित चिकनी सतह",
@@ -40,7 +40,13 @@ export const PRODUCTS: Product[] = [
     "createdAt": "2026-08-19T09:17:24.836Z",
     "updatedAt": "2026-08-22T16:51:42.699Z",
     "price": 900,
-    "stockQuantity": 1
+    "stockQuantity": 1,
+    "h1Title": "1.5 Inch Original Narmadeshwar Shivling with 3 Inch Jaladhari (350 gm, #1)",
+    "seoTitle": "1.5\" Original Narmadeshwar Shivling & 3\" Jaladhari (#1)",
+    "seoDescription": "Buy Piece #1: 1.5 inch Original Narmadeshwar Shivling with 3 inch Jaladhari (350 gm) from Bakawan, MP. Natural Narmada stone for home temple.",
+    "imageAlt": "Piece #1: 1.5 Inch Original Narmadeshwar Shivling with 3 Inch Jaladhari (350 gm) crafted from natural Narmada River stone in Bakawan, MP",
+    "recommendedBlogSlug": "narmadeshwar-shivling-size-for-home",
+    "recommendedBlogTitle": "Home Temple Shivling Size Guide (Angushtha Matra)"
   },
   {
     "id": "product-2",
@@ -54,8 +60,8 @@ export const PRODUCTS: Product[] = [
     "weight": "300 gm",
     "markingType": "100% Natural River Stone",
     "jaladhariIncluded": true,
-    "shortDescription": "1.5 Inch Shivling with 3 Inch Jaladhari। वजन: 300 gm। मां नर्मदा से प्राप्त 100% प्राकृतिक स्वयंभू नर्मदेश्वर शिवलिंग।",
-    "fullDescription": "मां नर्मदा के पावन जल प्रवाह से प्राकृतिक रूप से निर्मित स्वयंभू नर्मदेश्वर शिवलिंग। बकावां (मध्य प्रदेश) से सीधे आपके गृह मंदिर हेतु। इस पर कोई कृत्रिम नक्काशी या रासायनिक पॉलिश नहीं है।",
+    "shortDescription": "Piece #2: Lightweight 300 gm Natural Narmada Shivling (1.5 inch) with matching 3 inch Jaladhari. Compact proportions ideal for personal prayer spaces, office desks, and spiritual gifting. पीस #2: व्यक्तिगत पूजा स्थान व ऑफिस मंदिर हेतु 300 ग्राम वजन का 1.5 इंच प्राकृतिक नर्मदा शिवलिंग और 3 इंच जलधारी।",
+    "fullDescription": "Crafted by Bakawan artisans from solid Narmada river stone, Piece #2 combines a 1.5 inch Shivling with a 3 inch channeled stone base weighing 300 gm. Ships across India and eligible global routes in reinforced wooden crate packaging. बकावां कार्यशाला से प्राप्त यह सघन नर्मदा पाषाण नित्य जलाभिषेक के लिए सरल है और काष्ठ बॉक्स में सुरक्षित भेजा जाता है।",
     "naturalCharacteristics": [
       "100% शुद्ध एवं प्राकृतिक नर्मदा नदी पाषाण",
       "नर्मदा नदी के जल प्रवाह से स्वाभाविक रूप से निर्मित चिकनी सतह",
@@ -81,7 +87,13 @@ export const PRODUCTS: Product[] = [
     "createdAt": "2026-08-19T09:17:24.836Z",
     "updatedAt": "2026-08-22T16:51:42.700Z",
     "price": 699,
-    "stockQuantity": 2
+    "stockQuantity": 2,
+    "h1Title": "1.5 Inch Natural Narmada Shivling with 3 Inch Jaladhari (300 gm, #2)",
+    "seoTitle": "1.5\" Natural Narmada Shivling 300g & 3\" Jaladhari (#2)",
+    "seoDescription": "Explore Piece #2: 1.5 inch Natural Narmada Shivling with 3 inch Jaladhari (300 gm) from Bakawan, MP. Compact size for personal prayer & desks.",
+    "imageAlt": "Piece #2: 1.5 Inch Natural Narmada Shivling with 3 Inch Jaladhari (300 gm) natural Narmada river stone from Bakawan, Madhya Pradesh",
+    "recommendedBlogSlug": "what-is-narmadeshwar-shivling",
+    "recommendedBlogTitle": "What Is an Original Narmadeshwar Shivling?"
   },
   {
     "id": "product-3",
@@ -95,8 +107,8 @@ export const PRODUCTS: Product[] = [
     "weight": "500 grams",
     "markingType": "100% Natural River Stone",
     "jaladhariIncluded": true,
-    "shortDescription": "2 Inch Shivling with 4 Inch Jaladhari। वजन: 500 grams। मां नर्मदा से प्राप्त 100% प्राकृतिक स्वयंभू नर्मदेश्वर शिवलिंग।",
-    "fullDescription": "मां नर्मदा के पावन जल प्रवाह से प्राकृतिक रूप से निर्मित स्वयंभू नर्मदेश्वर शिवलिंग। बकावां (मध्य प्रदेश) से सीधे आपके गृह मंदिर हेतु। इस पर कोई कृत्रिम नक्काशी या रासायनिक पॉलिश नहीं है।",
+    "shortDescription": "Piece #3: Balanced 2 inch Natural Narmadeshwar Shivling paired with a 4 inch Jaladhari (500 gm). Follows the classic 1:2 home altar ratio for regular Abhishek and Mahashivratri vrat. पीस #3: मुख्य गृह वेदी व महाशिवरात्रि पूजा हेतु 2 इंच प्राकृतिक नर्मदेश्वर शिवलिंग साथ में 4 इंच जलधारी (500 ग्राम)।",
+    "fullDescription": "Featuring a 2 inch Narmada river quartzite stone matched to a 4 inch drainage Jaladhari (500 gm weight), Piece #3 brings balanced domestic presence to family mandirs. Live stone photographs and video inspection on WhatsApp (+91 9301531448) can be requested before shipping. 1:2 आकार अनुपात (2 इंच शिवलिंग व 4 इंच जलधारी) में तैयार यह बकावां शिवलिंग दैनिक पूजन में जल निकासी को सुगम बनाता है।",
     "naturalCharacteristics": [
       "100% शुद्ध एवं प्राकृतिक नर्मदा नदी पाषाण",
       "नर्मदा नदी के जल प्रवाह से स्वाभाविक रूप से निर्मित चिकनी सतह",
@@ -122,7 +134,13 @@ export const PRODUCTS: Product[] = [
     "createdAt": "2026-08-19T09:17:24.836Z",
     "updatedAt": "2026-08-22T16:51:42.700Z",
     "price": 1199,
-    "stockQuantity": 50
+    "stockQuantity": 50,
+    "h1Title": "2 Inch Natural Narmadeshwar Shivling with 4 Inch Jaladhari (500 gm, #3)",
+    "seoTitle": "2\" Natural Narmadeshwar Shivling & 4\" Jaladhari (#3)",
+    "seoDescription": "Order Piece #3: 2 inch Natural Narmadeshwar Shivling with 4 inch Jaladhari (500 gm) from Bakawan, MP. Classic 1:2 ratio for home altar puja.",
+    "imageAlt": "Piece #3: 2 Inch Natural Narmadeshwar Shivling with 4 Inch Jaladhari (500 gm) natural Narmada River stone set from Bakawan, MP",
+    "recommendedBlogSlug": "narmadeshwar-shivling-size-for-home",
+    "recommendedBlogTitle": "Choosing 2 Inch to 4 Inch Shivling Sizes for Home"
   },
   {
     "id": "product-4",
@@ -136,8 +154,8 @@ export const PRODUCTS: Product[] = [
     "weight": "500 grams",
     "markingType": "100% Natural River Stone",
     "jaladhariIncluded": true,
-    "shortDescription": "2 Inch Shivling with 4 Inch Jaladhari। वजन: 500 grams। मां नर्मदा से प्राप्त 100% प्राकृतिक स्वयंभू नर्मदेश्वर शिवलिंग।",
-    "fullDescription": "मां नर्मदा के पावन जल प्रवाह से प्राकृतिक रूप से निर्मित स्वयंभू नर्मदेश्वर शिवलिंग। बकावां (मध्य प्रदेश) से सीधे आपके गृह मंदिर हेतु। इस पर कोई कृत्रिम नक्काशी या रासायनिक पॉलिश नहीं है।",
+    "shortDescription": "Piece #4: Single 500 gm Real Narmada River Stone Shivling (2 inch) with 4 inch stone Jaladhari. Hand-selected for calm meditation spaces and family pooja rooms. पीस #4: ध्यान कक्ष व पारिवारिक पूजा घर के लिए 2 इंच असली नर्मदा नदी पाषाण शिवलिंग एवं 4 इंच जलधारी (500 ग्राम)।",
+    "fullDescription": "Shaped naturally in Narmada River currents and hand-finished in Bakawan (MP 451113), Piece #4 pairs a 2 inch river stone with a 4 inch stone base (500 gm). Every natural mineral grain and shade is unique to this individual piece. नर्मदा नदी की धारा में प्राकृतिक रूप से चिकने हुए इस 500 ग्राम पाषाण सेट में कोई कृत्रिम रंग या रासायनिक कोटिंग नहीं है।",
     "naturalCharacteristics": [
       "100% शुद्ध एवं प्राकृतिक नर्मदा नदी पाषाण",
       "नर्मदा नदी के जल प्रवाह से स्वाभाविक रूप से निर्मित चिकनी सतह",
@@ -163,7 +181,13 @@ export const PRODUCTS: Product[] = [
     "createdAt": "2026-08-19T09:17:24.836Z",
     "updatedAt": "2026-08-22T16:51:42.700Z",
     "price": 1100,
-    "stockQuantity": 1
+    "stockQuantity": 1,
+    "h1Title": "2 Inch Real Narmada River Stone Shivling with 4 Inch Jaladhari (500 gm, #4)",
+    "seoTitle": "2\" Real Narmada River Stone Shivling & Jaladhari (#4)",
+    "seoDescription": "Piece #4: 2 inch Real Narmada River Stone Shivling with 4 inch Jaladhari (500 gm) from Bakawan, MP. Suited for meditation & family pooja rooms.",
+    "imageAlt": "Piece #4: 2 Inch Real Narmada River Stone Shivling with 4 Inch Jaladhari (500 gm) handcrafted in Bakawan, MP",
+    "recommendedBlogSlug": "how-to-identify-original-narmadeshwar-shivling",
+    "recommendedBlogTitle": "How to Identify Original Narmadeshwar Shivling"
   },
   {
     "id": "product-5",
@@ -177,8 +201,8 @@ export const PRODUCTS: Product[] = [
     "weight": "550 grams",
     "markingType": "100% Natural River Stone",
     "jaladhariIncluded": true,
-    "shortDescription": "2 Inch Shivling 4 Inch Jaladhari Full Set। वजन: 550 grams। मां नर्मदा से प्राप्त 100% प्राकृतिक स्वयंभू नर्मदेश्वर शिवलिंग।",
-    "fullDescription": "मां नर्मदा के पावन जल प्रवाह से प्राकृतिक रूप से निर्मित स्वयंभू नर्मदेश्वर शिवलिंग। बकावां (मध्य प्रदेश) से सीधे आपके गृह मंदिर हेतु। इस पर कोई कृत्रिम नक्काशी या रासायनिक पॉलिश नहीं है।",
+    "shortDescription": "Piece #5: Complete 550 gm 2 inch Narmadeshwar Shivling and 4 inch Jaladhari Full Set. Sized cleanly for apartment mandir shelves, travel worship, and daily sadhana. पीस #5: अपार्टमेंट मंदिर व नित्य साधना हेतु 2 इंच नर्मदेश्वर शिवलिंग और 4 इंच जलधारी संपूर्ण सेट (550 ग्राम)।",
+    "fullDescription": "Designed as an all-in-one household worship arrangement from Bakawan, Piece #5 includes a 2 inch Narmada stone Shivling, 4 inch Jaladhari base, and accompanying ritual elements totaling 550 gm. Cushioned wooden box shipping protects the set throughout transit. बकावां से सीधे आने वाला यह 550 ग्राम का पूर्ण सेट छोटे घरों व यात्रा पूजन के लिए संतुलित और टिकाऊ विकल्प है।",
     "naturalCharacteristics": [
       "100% शुद्ध एवं प्राकृतिक नर्मदा नदी पाषाण",
       "नर्मदा नदी के जल प्रवाह से स्वाभाविक रूप से निर्मित चिकनी सतह",
@@ -204,7 +228,13 @@ export const PRODUCTS: Product[] = [
     "createdAt": "2026-08-19T09:17:24.836Z",
     "updatedAt": "2026-08-22T16:51:42.700Z",
     "price": 1800,
-    "stockQuantity": 20
+    "stockQuantity": 20,
+    "h1Title": "2 Inch Narmadeshwar Shivling with 4 Inch Jaladhari Full Set (550 gm, #5)",
+    "seoTitle": "2\" Narmadeshwar Shivling 4\" Jaladhari Full Set (#5)",
+    "seoDescription": "Shop Piece #5: Complete 2 inch Narmadeshwar Shivling & 4 inch Jaladhari Full Set (550 gm) from Bakawan, MP. Ready for apartment mandirs.",
+    "imageAlt": "Piece #5: 2 Inch Narmadeshwar Shivling with 4 Inch Jaladhari Full Set (550 gm) from Bakawan, Madhya Pradesh",
+    "recommendedBlogSlug": "narmadeshwar-shivling-puja-vidhi-at-home",
+    "recommendedBlogTitle": "Daily Narmadeshwar Shivling Puja Vidhi at Home"
   },
   {
     "id": "product-6",
@@ -218,8 +248,8 @@ export const PRODUCTS: Product[] = [
     "weight": "550 grams",
     "markingType": "100% Natural River Stone",
     "jaladhariIncluded": true,
-    "shortDescription": "4 Inch Akhand Shivling। वजन: 550 grams। मां नर्मदा से प्राप्त 100% प्राकृतिक स्वयंभू नर्मदेश्वर शिवलिंग।",
-    "fullDescription": "मां नर्मदा के पावन जल प्रवाह से प्राकृतिक रूप से निर्मित स्वयंभू नर्मदेश्वर शिवलिंग। बकावां (मध्य प्रदेश) से सीधे आपके गृह मंदिर हेतु। इस पर कोई कृत्रिम नक्काशी या रासायनिक पॉलिश नहीं है।",
+    "shortDescription": "Piece #6: 4 inch Akhand Narmadeshwar Shivling sculpted from one continuous Narmada stone block (550 gm) without glue or joints. Well suited for temple altars and steady daily abhishek. पीस #6: एक ही अखंड नर्मदा पाषाण से बिना जोड़ के निर्मित 4 इंच अखंड नर्मदेश्वर शिवलिंग (550 ग्राम), बकावां।",
+    "fullDescription": "Unlike two-piece sets, Piece #6 is an Akhand Shivling where both the upright Lingam and channeled Jaladhari base come from one solid 550 gm Narmada river stone in Bakawan, MP. Ready for direct WhatsApp inspection (+91 9301531448) and sturdy wooden crate delivery. एक ही प्राकृतिक शिलाखंड से निर्मित होने के कारण यह 4 इंच अखंड शिवलिंग पूजन व सफाई के दौरान पूर्ण स्थिरता प्रदान करता है।",
     "naturalCharacteristics": [
       "100% शुद्ध एवं प्राकृतिक नर्मदा नदी पाषाण",
       "नर्मदा नदी के जल प्रवाह से स्वाभाविक रूप से निर्मित चिकनी सतह",
@@ -245,7 +275,13 @@ export const PRODUCTS: Product[] = [
     "createdAt": "2026-08-19T09:17:24.836Z",
     "updatedAt": "2026-08-22T16:51:42.700Z",
     "price": 1499,
-    "stockQuantity": 1
+    "stockQuantity": 1,
+    "h1Title": "4 Inch Akhand Narmadeshwar Shivling – Integrated Stone Design (550 gm, #6)",
+    "seoTitle": "4\" Akhand Narmadeshwar Shivling 550g Bakawan (#6)",
+    "seoDescription": "Discover Piece #6: 4 inch Akhand Narmadeshwar Shivling (550 gm) carved from one unbroken Narmada stone in Bakawan, MP. Seamless Jaladhari base.",
+    "imageAlt": "Piece #6: 4 Inch Akhand Narmadeshwar Shivling (550 gm) carved from a single natural Narmada stone in Bakawan, MP",
+    "recommendedBlogSlug": "how-to-choose-natural-narmadeshwar-shivling-for-home-temple",
+    "recommendedBlogTitle": "How to Choose a Natural Narmadeshwar Shivling for Home Temple"
   },
   {
     "id": "product-7",
@@ -259,8 +295,8 @@ export const PRODUCTS: Product[] = [
     "weight": "550 grams",
     "markingType": "100% Natural River Stone",
     "jaladhariIncluded": true,
-    "shortDescription": "2 Inch Shivling 4 Inch Jaladhari। वजन: 550 grams। मां नर्मदा से प्राप्त 100% प्राकृतिक स्वयंभू नर्मदेश्वर शिवलिंग।",
-    "fullDescription": "मां नर्मदा के पावन जल प्रवाह से प्राकृतिक रूप से निर्मित स्वयंभू नर्मदेश्वर शिवलिंग। बकावां (मध्य प्रदेश) से सीधे आपके गृह मंदिर हेतु। इस पर कोई कृत्रिम नक्काशी या रासायनिक पॉलिश नहीं है।",
+    "shortDescription": "Piece #7: Individual 550 gm 2 inch Original Narmada Shivling paired with a 4 inch stone Jaladhari. Compact dimensions suited for family worship and respectful gifting to elders. पीस #7: पारिवारिक पूजन व बुजुर्गों को भेंट हेतु 2 इंच असली नर्मदा शिवलिंग और 4 इंच पाषाण जलधारी (550 ग्राम)।",
+    "fullDescription": "Piece #7 showcases the organic tones of Narmada river quartzite finished with water-based smoothing by Bakawan craftsmen. Measuring 2 inches tall in a 4 inch Jaladhari (550 gm), this exact piece is photographed individually and shipped in protective foam and wood. प्रत्येक प्राकृतिक पाषाण का रंग व बनावट अनूठी होती है; पीस #7 की वास्तविक छवि व्हाट्सएप पर पहले देखी जा सकती है।",
     "naturalCharacteristics": [
       "100% शुद्ध एवं प्राकृतिक नर्मदा नदी पाषाण",
       "नर्मदा नदी के जल प्रवाह से स्वाभाविक रूप से निर्मित चिकनी सतह",
@@ -286,7 +322,13 @@ export const PRODUCTS: Product[] = [
     "createdAt": "2026-08-19T09:17:24.836Z",
     "updatedAt": "2026-08-22T16:51:42.700Z",
     "price": 1100,
-    "stockQuantity": 1
+    "stockQuantity": 1,
+    "h1Title": "2 Inch Original Narmada Shivling with 4 Inch Jaladhari (550 gm, #7)",
+    "seoTitle": "2\" Original Narmada Shivling & 4\" Jaladhari 550g (#7)",
+    "seoDescription": "Buy Piece #7: 2 inch Original Narmada Shivling with 4 inch stone Jaladhari (550 gm) from Bakawan, MP. Sacred gift for elders & family worship.",
+    "imageAlt": "Piece #7: 2 Inch Original Narmada Shivling with 4 Inch Jaladhari (550 gm) natural stone from Bakawan, MP",
+    "recommendedBlogSlug": "what-is-narmadeshwar-shivling",
+    "recommendedBlogTitle": "What Is an Original Narmadeshwar Shivling?"
   },
   {
     "id": "product-8",
@@ -300,8 +342,8 @@ export const PRODUCTS: Product[] = [
     "weight": "550 grams",
     "markingType": "100% Natural River Stone",
     "jaladhariIncluded": true,
-    "shortDescription": "2 Inch Shivling 4 Inch Jaladhari। वजन: 550 grams। मां नर्मदा से प्राप्त 100% प्राकृतिक स्वयंभू नर्मदेश्वर शिवलिंग।",
-    "fullDescription": "मां नर्मदा के पावन जल प्रवाह से प्राकृतिक रूप से निर्मित स्वयंभू नर्मदेश्वर शिवलिंग। बकावां (मध्य प्रदेश) से सीधे आपके गृह मंदिर हेतु। इस पर कोई कृत्रिम नक्काशी या रासायनिक पॉलिश नहीं है।",
+    "shortDescription": "Piece #8: 550 gm Narmadeshwar Shivling with Jaladhari (2 inch stone on 4 inch base) hand-finished in Bakawan, MP. Balanced everyday size for standard pooja rooms and anniversary gifts. पीस #8: नियमित गृह पूजा व मंगल अवसरों हेतु 2 इंच नर्मदेश्वर शिवलिंग एवं 4 इंच जलधारी (550 ग्राम, बकावां)।",
+    "fullDescription": "Following the 1:2 domestic proportion (2 inch Shivling and 4 inch stone Jaladhari, 550 gm), Piece #8 is easy to rinse after daily milk or water abhishekam. Dispatched from Village Bakawan in cushioned wooden crate packaging with tracking support. गृहस्थ पूजन के अनुकूल 2x4 इंच अनुपात वाला यह 550 ग्राम बकावां पाषाण सेट नित्य जलाभिषेक के लिए सरल व टिकाऊ है।",
     "naturalCharacteristics": [
       "100% शुद्ध एवं प्राकृतिक नर्मदा नदी पाषाण",
       "नर्मदा नदी के जल प्रवाह से स्वाभाविक रूप से निर्मित चिकनी सतह",
@@ -327,7 +369,13 @@ export const PRODUCTS: Product[] = [
     "createdAt": "2026-08-19T09:17:24.836Z",
     "updatedAt": "2026-08-22T16:51:42.700Z",
     "price": 1200,
-    "stockQuantity": 1
+    "stockQuantity": 1,
+    "h1Title": "2 Inch Narmadeshwar Shivling with 4 Inch Jaladhari Set (550 gm, #8)",
+    "seoTitle": "2\" Narmadeshwar Shivling with 4\" Jaladhari 550g (#8)",
+    "seoDescription": "Explore Piece #8: 2 inch Narmadeshwar Shivling with 4 inch Jaladhari (550 gm) from Bakawan, MP. Balanced everyday size for standard pooja rooms.",
+    "imageAlt": "Piece #8: 2 Inch Narmadeshwar Shivling with 4 Inch Jaladhari (550 gm) Narmada River stone set from Bakawan",
+    "recommendedBlogSlug": "narmadeshwar-shivling-size-for-home",
+    "recommendedBlogTitle": "Narmadeshwar Shivling Size Guide for Home Mandir"
   },
   {
     "id": "product-9",
@@ -341,8 +389,8 @@ export const PRODUCTS: Product[] = [
     "weight": "2 kg",
     "markingType": "100% Natural River Stone",
     "jaladhariIncluded": true,
-    "shortDescription": "2 Inch Shivling 4 Inch Jaladhari। वजन: 2 kg। मां नर्मदा से प्राप्त 100% प्राकृतिक स्वयंभू नर्मदेश्वर शिवलिंग।",
-    "fullDescription": "मां नर्मदा के पावन जल प्रवाह से प्राकृतिक रूप से निर्मित स्वयंभू नर्मदेश्वर शिवलिंग। बकावां (मध्य प्रदेश) से सीधे आपके गृह मंदिर हेतु। इस पर कोई कृत्रिम नक्काशी या रासायनिक पॉलिश नहीं है।",
+    "shortDescription": "Piece #9: Heavy-base 2 kg Real Narmadeshwar Shivling (2 inch stone with thick 4 inch Jaladhari). Offers extra stability on home altars during steady daily water offerings. पीस #9: अधिक स्थिर आधार वाला 2 किग्रा वजन का 2 इंच असली नर्मदेश्वर शिवलिंग व 4 इंच जलधारी सेट।",
+    "fullDescription": "While sharing a 2 inch Shivling height and 4 inch Jaladhari footprint, Piece #9 features a noticeably denser 2 kg natural river stone base for rock-solid seating during family abhishekam. Directly dispatched from Bakawan, Khargone (MP 451113). 2 किग्रा के ठोस वजन के साथ यह 2 इंच शिवलिंग और 4 इंच जलधारी सेट पूजा वेदी पर अडिग स्थिरता प्रदान करता है।",
     "naturalCharacteristics": [
       "100% शुद्ध एवं प्राकृतिक नर्मदा नदी पाषाण",
       "नर्मदा नदी के जल प्रवाह से स्वाभाविक रूप से निर्मित चिकनी सतह",
@@ -368,7 +416,13 @@ export const PRODUCTS: Product[] = [
     "createdAt": "2026-08-19T09:17:24.836Z",
     "updatedAt": "2026-08-22T16:51:42.700Z",
     "price": 1399,
-    "stockQuantity": 1
+    "stockQuantity": 1,
+    "h1Title": "2 Inch Real Narmadeshwar Shivling with 4 Inch Jaladhari (2 kg Heavy Base, #9)",
+    "seoTitle": "2\" Real Narmadeshwar Shivling & 4\" Jaladhari 2 kg (#9)",
+    "seoDescription": "Buy Piece #9: Dense 2 kg 2 inch Real Narmadeshwar Shivling with solid 4 inch Jaladhari from Bakawan, MP. Extra base stability for daily puja.",
+    "imageAlt": "Piece #9: 2 Inch Real Narmadeshwar Shivling with heavy 4 Inch Jaladhari (2 kg) from Bakawan, Madhya Pradesh",
+    "recommendedBlogSlug": "how-to-identify-original-narmadeshwar-shivling",
+    "recommendedBlogTitle": "7 Ways to Verify an Original Narmadeshwar Shivling"
   },
   {
     "id": "product-10",
@@ -382,8 +436,8 @@ export const PRODUCTS: Product[] = [
     "weight": "2 kg",
     "markingType": "100% Natural River Stone",
     "jaladhariIncluded": true,
-    "shortDescription": "2 Inch Shivling 4 Inch Jaladhari। वजन: 2 kg। मां नर्मदा से प्राप्त 100% प्राकृतिक स्वयंभू नर्मदेश्वर शिवलिंग।",
-    "fullDescription": "मां नर्मदा के पावन जल प्रवाह से प्राकृतिक रूप से निर्मित स्वयंभू नर्मदेश्वर शिवलिंग। बकावां (मध्य प्रदेश) से सीधे आपके गृह मंदिर हेतु। इस पर कोई कृत्रिम नक्काशी या रासायनिक पॉलिश नहीं है।",
+    "shortDescription": "Piece #10: Substantial 2 kg Bakawan Shivling pairing a 2 inch Narmada stone with a heavy 4 inch stone Jaladhari. Ideal for new house entry, office temples, and auspicious gifting. पीस #10: गृह प्रवेश व कार्यालय मंदिर हेतु 2 किग्रा वजन का 2 इंच बकावां नर्मदेश्वर शिवलिंग व 4 इंच जलधारी।",
+    "fullDescription": "Collected from the Narmada River belt near Barwaha and hand-finished in Bakawan, Piece #10 combines compact 2 inch Shivling ergonomics with a sturdy 2 kg stone base. Request live WhatsApp photos from Keshrilal Patel before courier dispatch. बकावां की पारंपरिक शिल्प कला से निर्मित यह 2 किग्रा पाषाण सेट नए घर व कार्यालय मंदिर की स्थापना के लिए उपयुक्त है।",
     "naturalCharacteristics": [
       "100% शुद्ध एवं प्राकृतिक नर्मदा नदी पाषाण",
       "नर्मदा नदी के जल प्रवाह से स्वाभाविक रूप से निर्मित चिकनी सतह",
@@ -409,13 +463,19 @@ export const PRODUCTS: Product[] = [
     "createdAt": "2026-08-19T09:17:24.836Z",
     "updatedAt": "2026-08-22T16:51:42.700Z",
     "price": 1299,
-    "stockQuantity": 1
+    "stockQuantity": 1,
+    "h1Title": "2 Inch Bakawan Narmadeshwar Shivling with 4 Inch Jaladhari (2 kg, #10)",
+    "seoTitle": "2\" Bakawan Narmadeshwar Shivling & 4\" Jaladhari (#10)",
+    "seoDescription": "Piece #10: 2 kg Bakawan Shivling set (2 inch Shivling + 4 inch stone Jaladhari) from MP. Suitable for Griha Pravesh, office mandirs & gifting.",
+    "imageAlt": "Piece #10: 2 Inch Bakawan Narmadeshwar Shivling with 4 Inch stone Jaladhari (2 kg), Madhya Pradesh",
+    "recommendedBlogSlug": "narmada-river-shivling-bakawan-history",
+    "recommendedBlogTitle": "Heritage of Bakawan Village Along the Narmada River"
   },
   {
     "id": "product-11",
     "slug": "product-11",
     "collectionNumber": 1,
-    "name": "4 Inch Akhand Shivling",
+    "name": "4 Inch Akhand Narmadeshwar Shivling – Natural Narmada Stone (2 kg)",
     "nameHindi": "4 इंच अखंड नर्मदेश्वर शिवलिंग (2 kg)",
     "category": "Natural Narmadeshwar Shivling",
     "badge": "",
@@ -423,8 +483,8 @@ export const PRODUCTS: Product[] = [
     "weight": "2 kg",
     "markingType": "100% Natural River Stone",
     "jaladhariIncluded": true,
-    "shortDescription": "4 Inch Akhand Shivling। वजन: 2 kg। मां नर्मदा से प्राप्त 100% प्राकृतिक स्वयंभू नर्मदेश्वर शिवलिंग।",
-    "fullDescription": "मां नर्मदा के पावन जल प्रवाह से प्राकृतिक रूप से निर्मित स्वयंभू नर्मदेश्वर शिवलिंग। बकावां (मध्य प्रदेश) से सीधे आपके गृह मंदिर हेतु। इस पर कोई कृत्रिम नक्काशी या रासायनिक पॉलिश नहीं है।",
+    "shortDescription": "Buy 4 Inch Akhand Narmadeshwar Shivling, a 2 kg natural Narmada River stone Shivling from Bakawan, Madhya Pradesh. Single-piece integrated stone design from Authentic Narmadeshwar. 4 Inch Akhand Shivling। वजन: 2 kg। मां नर्मदा से प्राप्त 100% प्राकृतिक स्वयंभू नर्मदेश्वर शिवलिंग।",
+    "fullDescription": "Crafted as an Akhand Narmadeshwar Shivling from a single unbroken stone, this Natural Narmada Stone Shivling (4 Inch Akhand Shivling, 2 kg) is hand-finished in Bakawan, Madhya Pradesh with an integrated stone Jaladhari. मां नर्मदा के पावन जल प्रवाह से प्राकृतिक रूप से निर्मित स्वयंभू नर्मदेश्वर शिवलिंग। बकावां (मध्य प्रदेश) से सीधे आपके गृह मंदिर हेतु। इस पर कोई कृत्रिम नक्काशी या रासायनिक पॉलिश नहीं है।",
     "naturalCharacteristics": [
       "100% शुद्ध एवं प्राकृतिक नर्मदा नदी पाषाण",
       "नर्मदा नदी के जल प्रवाह से स्वाभाविक रूप से निर्मित चिकनी सतह",
@@ -464,8 +524,8 @@ export const PRODUCTS: Product[] = [
     "weight": "2 kg",
     "markingType": "100% Natural River Stone",
     "jaladhariIncluded": true,
-    "shortDescription": "4 Inch Akhand Shivling। वजन: 2 kg। मां नर्मदा से प्राप्त 100% प्राकृतिक स्वयंभू नर्मदेश्वर शिवलिंग।",
-    "fullDescription": "मां नर्मदा के पावन जल प्रवाह से प्राकृतिक रूप से निर्मित स्वयंभू नर्मदेश्वर शिवलिंग। बकावां (मध्य प्रदेश) से सीधे आपके गृह मंदिर हेतु। इस पर कोई कृत्रिम नक्काशी या रासायनिक पॉलिश नहीं है।",
+    "shortDescription": "Piece #12: Solid 2 kg 4 inch Akhand Narmadeshwar Shivling carved from one unbroken Narmada river stone. Joint-free integration well suited for study altars, business desks, and daily puja. पीस #12: बिना किसी जोड़ के एक ही नर्मदा पाषाण से तराशा गया 2 किग्रा का 4 इंच अखंड नर्मदेश्वर शिवलिंग।",
+    "fullDescription": "Sculpted continuously from a single river-tumbled quartzite block in Bakawan (MP), Piece #12 measures 4 inches and weighs 2 kg. Its seamless one-piece Jaladhari prevents water seepage or shifting during daily offerings. अखंड पाषाण संरचना के कारण 4 इंच का यह 2 किग्रा बकावा शिवलिंग अध्ययन कक्ष, व्यवसाय स्थल और दैनिक साधना में सहज रहता है।",
     "naturalCharacteristics": [
       "100% शुद्ध एवं प्राकृतिक नर्मदा नदी पाषाण",
       "नर्मदा नदी के जल प्रवाह से स्वाभाविक रूप से निर्मित चिकनी सतह",
@@ -491,7 +551,13 @@ export const PRODUCTS: Product[] = [
     "createdAt": "2026-08-19T09:17:24.836Z",
     "updatedAt": "2026-08-22T16:51:42.700Z",
     "price": 1599,
-    "stockQuantity": 1
+    "stockQuantity": 1,
+    "h1Title": "4 Inch Akhand Narmadeshwar Shivling – Single-Piece 2 kg Narmada Stone (#12)",
+    "seoTitle": "4\" Akhand Narmadeshwar Shivling 2 kg Natural Stone (#12)",
+    "seoDescription": "Shop Piece #12: 4 inch Akhand Narmadeshwar Shivling (2 kg) carved from one piece of Narmada stone in Bakawan, MP. Ideal for study altars.",
+    "imageAlt": "Piece #12: 4 Inch Akhand Narmadeshwar Shivling (2 kg) sculpted from single natural Narmada river stone in Bakawan",
+    "recommendedBlogSlug": "how-to-choose-natural-narmadeshwar-shivling-for-home-temple",
+    "recommendedBlogTitle": "Guide to Choosing a Home Temple Narmadeshwar Shivling"
   },
   {
     "id": "product-13",
@@ -505,8 +571,8 @@ export const PRODUCTS: Product[] = [
     "weight": "4 kg",
     "markingType": "100% Natural River Stone",
     "jaladhariIncluded": true,
-    "shortDescription": "4 Inch Shivling with 8 Inch Jaladhari। वजन: 4 kg। मां नर्मदा से प्राप्त 100% प्राकृतिक स्वयंभू नर्मदेश्वर शिवलिंग।",
-    "fullDescription": "मां नर्मदा के पावन जल प्रवाह से प्राकृतिक रूप से निर्मित स्वयंभू नर्मदेश्वर शिवलिंग। बकावां (मध्य प्रदेश) से सीधे आपके गृह मंदिर हेतु। इस पर कोई कृत्रिम नक्काशी या रासायनिक पॉलिश नहीं है।",
+    "shortDescription": "Piece #13: 4 kg family altar centerpiece pairing a 4 inch Natural Narmadeshwar Shivling with an 8 inch Narmada stone Jaladhari. Ideal for spacious home mandirs and Shivratri vrat. पीस #13: विशाल पारिवारिक मंदिर व महाशिवरात्रि अभिषेक हेतु 4 किग्रा का 4 इंच प्राकृतिक नर्मदेश्वर शिवलिंग व 8 इंच जलधारी।",
+    "fullDescription": "Proportioned at the classic 1:2 ratio (4 inch upright Shivling resting inside an 8 inch channeled stone Jaladhari, 4 kg total), Piece #13 brings serene temple stature to dedicated home pooja rooms. Handcrafted in Bakawan and packed in foam-lined wooden crates. 4 इंच शिवलिंग व 8 इंच पाषाण जलधारी का यह 4 किग्रा सेट बड़े गृह मंदिरों में नियमित जलाभिषेक और रुद्राभिषेक के लिए उपयुक्त है।",
     "naturalCharacteristics": [
       "100% शुद्ध एवं प्राकृतिक नर्मदा नदी पाषाण",
       "नर्मदा नदी के जल प्रवाह से स्वाभाविक रूप से निर्मित चिकनी सतह",
@@ -532,7 +598,13 @@ export const PRODUCTS: Product[] = [
     "createdAt": "2026-08-19T09:17:24.836Z",
     "updatedAt": "2026-08-22T16:51:42.700Z",
     "price": 3500,
-    "stockQuantity": 1
+    "stockQuantity": 1,
+    "h1Title": "4 Inch Natural Narmadeshwar Shivling with 8 Inch Jaladhari (4 kg, #13)",
+    "seoTitle": "4\" Natural Narmadeshwar Shivling & 8\" Jaladhari (#13)",
+    "seoDescription": "Buy Piece #13: 4 inch Natural Narmadeshwar Shivling with 8 inch stone Jaladhari (4 kg) from Bakawan, MP. Balanced set for daily abhishekam.",
+    "imageAlt": "Piece #13: 4 Inch Natural Narmadeshwar Shivling with 8 Inch Jaladhari (4 kg) from Bakawan, Madhya Pradesh",
+    "recommendedBlogSlug": "shivling-with-jaladhari-importance-placement",
+    "recommendedBlogTitle": "Shivling with Jaladhari: Importance & Vastu Placement"
   },
   {
     "id": "product-14",
@@ -546,8 +618,8 @@ export const PRODUCTS: Product[] = [
     "weight": "4 kg",
     "markingType": "100% Natural River Stone",
     "jaladhariIncluded": true,
-    "shortDescription": "4 Inch Shivling with 8 Inch Jaladhari। वजन: 4 kg। मां नर्मदा से प्राप्त 100% प्राकृतिक स्वयंभू नर्मदेश्वर शिवलिंग।",
-    "fullDescription": "मां नर्मदा के पावन जल प्रवाह से प्राकृतिक रूप से निर्मित स्वयंभू नर्मदेश्वर शिवलिंग। बकावां (मध्य प्रदेश) से सीधे आपके गृह मंदिर हेतु। इस पर कोई कृत्रिम नक्काशी या रासायनिक पॉलिश नहीं है।",
+    "shortDescription": "Piece #14: Authentic 4 kg Original Narmada Stone Shivling (4 inch) paired with an 8 inch stone Jaladhari. A cherished centerpiece for home temple altars, festive worship, and family gifts. पीस #14: माता-पिता को भेंट व पारिवारिक पूजन हेतु 4 किग्रा का 4 इंच असली नर्मदा पाषाण शिवलिंग व 8 इंच जलधारी।",
+    "fullDescription": "Crafted from solid Narmada quartzite in Village Bakawan (451113), Piece #14 offers a 4 inch Shivling seated cleanly inside an 8 inch stone base (4 kg). Buyers can view real-time phone video on WhatsApp before the wooden crate leaves our workshop. बकावां शिल्पग्राम में निर्मित यह 4 किग्रा नर्मदा पाषाण सेट त्योहारों और पारिवारिक मंदिर स्थापना के लिए अत्यंत संतुलित है।",
     "naturalCharacteristics": [
       "100% शुद्ध एवं प्राकृतिक नर्मदा नदी पाषाण",
       "नर्मदा नदी के जल प्रवाह से स्वाभाविक रूप से निर्मित चिकनी सतह",
@@ -573,7 +645,13 @@ export const PRODUCTS: Product[] = [
     "createdAt": "2026-08-19T09:17:24.836Z",
     "updatedAt": "2026-08-22T16:51:42.700Z",
     "price": 3500,
-    "stockQuantity": 1
+    "stockQuantity": 1,
+    "h1Title": "4 Inch Original Narmada Stone Shivling with 8 Inch Jaladhari (4 kg, #14)",
+    "seoTitle": "4\" Original Narmada Stone Shivling 8\" Jaladhari (#14)",
+    "seoDescription": "Piece #14: 4 kg Original Narmada Stone Shivling (4 inch) with 8 inch stone Jaladhari from Bakawan, MP. Meaningful gift for parents & festive puja.",
+    "imageAlt": "Piece #14: 4 Inch Original Narmada Stone Shivling with 8 Inch Jaladhari (4 kg) natural river stone from Bakawan",
+    "recommendedBlogSlug": "how-to-identify-original-narmadeshwar-shivling",
+    "recommendedBlogTitle": "7 Important Checks to Identify Original Narmadeshwar Shivling"
   },
   {
     "id": "product-15",
@@ -587,8 +665,8 @@ export const PRODUCTS: Product[] = [
     "weight": "4 kg",
     "markingType": "100% Natural River Stone",
     "jaladhariIncluded": true,
-    "shortDescription": "4 Inch Shivling with 8 Inch Jaladhari। वजन: 4 kg। मां नर्मदा से प्राप्त 100% प्राकृतिक स्वयंभू नर्मदेश्वर शिवलिंग।",
-    "fullDescription": "मां नर्मदा के पावन जल प्रवाह से प्राकृतिक रूप से निर्मित स्वयंभू नर्मदेश्वर शिवलिंग। बकावां (मध्य प्रदेश) से सीधे आपके गृह मंदिर हेतु। इस पर कोई कृत्रिम नक्काशी या रासायनिक पॉलिश नहीं है।",
+    "shortDescription": "Piece #15: 4 kg Real Narmada River Shivling (4 inch) matched with an 8 inch stone Jaladhari. Selected individually for dedicated sadhana spaces and spacious prayer altars. पीस #15: व्यक्तिगत साधना व पूजा कक्ष हेतु 4 किग्रा का 4 इंच वास्तविक नर्मदा नदी शिवलिंग एवं 8 इंच जलधारी सेट।",
+    "fullDescription": "Every river stone from Bakawan displays unique mineral character. Piece #15 features a 4 inch Shivling paired with an 8 inch stone Jaladhari weighing 4 kg overall, packed securely in wood with multi-layer cushioning for pan-India and supported international courier transit. प्रत्येक पाषाण की अनूठी प्राकृतिक छटा के साथ यह 4 किग्रा बकावां शिवलिंग सेट दीर्घकालिक नित्य उपासना के लिए निर्मित है।",
     "naturalCharacteristics": [
       "100% शुद्ध एवं प्राकृतिक नर्मदा नदी पाषाण",
       "नर्मदा नदी के जल प्रवाह से स्वाभाविक रूप से निर्मित चिकनी सतह",
@@ -614,7 +692,13 @@ export const PRODUCTS: Product[] = [
     "createdAt": "2026-08-19T09:17:24.836Z",
     "updatedAt": "2026-08-22T16:51:42.700Z",
     "price": 4100,
-    "stockQuantity": 1
+    "stockQuantity": 1,
+    "h1Title": "4 Inch Real Narmada River Shivling with 8 Inch Jaladhari (4 kg, #15)",
+    "seoTitle": "4\" Real Narmada River Shivling & 8\" Jaladhari 4kg (#15)",
+    "seoDescription": "Order Piece #15: 4 inch Real Narmada River Shivling with 8 inch Jaladhari (4 kg) from Bakawan, MP. 4 kg river stone for dedicated sadhana spaces.",
+    "imageAlt": "Piece #15: 4 Inch Real Narmada River Shivling with 8 Inch Jaladhari (4 kg) crafted in Bakawan, Madhya Pradesh",
+    "recommendedBlogSlug": "narmadeshwar-shivling-price-and-varieties",
+    "recommendedBlogTitle": "Narmadeshwar Shivling Varieties & Cost Factors Explained"
   },
   {
     "id": "product-16",
@@ -628,8 +712,8 @@ export const PRODUCTS: Product[] = [
     "weight": "4 kg",
     "markingType": "100% Natural River Stone",
     "jaladhariIncluded": true,
-    "shortDescription": "4 Inch Shivling with 8 Inch Jaladhari। वजन: 4 kg। मां नर्मदा से प्राप्त 100% प्राकृतिक स्वयंभू नर्मदेश्वर शिवलिंग।",
-    "fullDescription": "मां नर्मदा के पावन जल प्रवाह से प्राकृतिक रूप से निर्मित स्वयंभू नर्मदेश्वर शिवलिंग। बकावां (मध्य प्रदेश) से सीधे आपके गृह मंदिर हेतु। इस पर कोई कृत्रिम नक्काशी या रासायनिक पॉलिश नहीं है।",
+    "shortDescription": "Piece #16: Grand 4 kg Narmadeshwar Shivling with 8 inch Jaladhari (4 inch height). Well suited for spacious home mandirs, family trust temples, and regular Rudrabhishek ceremonies. पीस #16: बड़े गृह मंदिर व रुद्राभिषेक हेतु 4 किग्रा वजन का 4 इंच नर्मदेश्वर शिवलिंग और 8 इंच पाषाण जलधारी।",
+    "fullDescription": "Designed for families performing full Rudrabhishek rituals at home or trust shrines, Piece #16 pairs a 4 inch Narmada river stone with a broad 8 inch stone Jaladhari (4 kg total) to collect and channel offerings neatly toward the North. रुद्राभिषेक व पारिवारिक देवालय में सरल जल निकासी हेतु 8 इंच जलधारी से सुसज्जित यह 4 किग्रा बकावां शिवलिंग अत्यंत उपयुक्त है।",
     "naturalCharacteristics": [
       "100% शुद्ध एवं प्राकृतिक नर्मदा नदी पाषाण",
       "नर्मदा नदी के जल प्रवाह से स्वाभाविक रूप से निर्मित चिकनी सतह",
@@ -655,7 +739,13 @@ export const PRODUCTS: Product[] = [
     "createdAt": "2026-08-19T09:17:24.836Z",
     "updatedAt": "2026-08-22T16:51:42.700Z",
     "price": 3500,
-    "stockQuantity": 1
+    "stockQuantity": 1,
+    "h1Title": "4 Inch Narmadeshwar Shivling with 8 Inch Jaladhari Set (4 kg, #16)",
+    "seoTitle": "4\" Narmadeshwar Shivling with 8\" Jaladhari 4 kg (#16)",
+    "seoDescription": "Explore Piece #16: 4 inch Narmadeshwar Shivling with 8 inch Jaladhari (4 kg) from Bakawan, MP. Suited for large home mandirs & Rudrabhishek.",
+    "imageAlt": "Piece #16: 4 Inch Narmadeshwar Shivling with 8 Inch Jaladhari (4 kg) natural Narmada stone from Bakawan, MP",
+    "recommendedBlogSlug": "shivling-jal-abhishek-rules-and-mantras",
+    "recommendedBlogTitle": "Shivling Jal Abhishek Rules & Vedic Mantras"
   },
   {
     "id": "product-17",
@@ -669,8 +759,8 @@ export const PRODUCTS: Product[] = [
     "weight": "10 kg",
     "markingType": "100% Natural River Stone",
     "jaladhariIncluded": true,
-    "shortDescription": "6 Inch Shivling with 12 Inch Jaladhari। वजन: 10 kg। मां नर्मदा से प्राप्त 100% प्राकृतिक स्वयंभू नर्मदेश्वर शिवलिंग।",
-    "fullDescription": "मां नर्मदा के पावन जल प्रवाह से प्राकृतिक रूप से निर्मित स्वयंभू नर्मदेश्वर शिवलिंग। बकावां (मध्य प्रदेश) से सीधे आपके गृह मंदिर हेतु। इस पर कोई कृत्रिम नक्काशी या रासायनिक पॉलिश नहीं है।",
+    "shortDescription": "Piece #17: Substantial 10 kg temple-size 6 inch Natural Narmadeshwar Shivling with 12 inch stone Jaladhari. Chosen for dedicated meditation altars, yoga halls, and sadhana rooms. पीस #17: ध्यान कक्ष, योग शाला व मंदिर स्थापना हेतु 10 किग्रा का 6 इंच प्राकृतिक नर्मदेश्वर शिवलिंग और 12 इंच जलधारी।",
+    "fullDescription": "Weighing 10 kg overall, Piece #17 pairs a 6 inch natural Narmada stone Shivling with a 12 inch hand-dressed stone Jaladhari from Bakawan, MP. Heavy-duty reinforced wooden crate shipping ensures safe transit for large altar installations. 10 किग्रा भार वाला यह 6 इंच शिवलिंग व 12 इंच जलधारी सेट विशेष आध्यात्मिक कक्षों व मंदिरों के लिए मजबूत काष्ठ बॉक्स में भेजा जाता है।",
     "naturalCharacteristics": [
       "100% शुद्ध एवं प्राकृतिक नर्मदा नदी पाषाण",
       "नर्मदा नदी के जल प्रवाह से स्वाभाविक रूप से निर्मित चिकनी सतह",
@@ -696,7 +786,13 @@ export const PRODUCTS: Product[] = [
     "createdAt": "2026-08-19T09:17:24.836Z",
     "updatedAt": "2026-08-22T16:51:42.700Z",
     "price": 5100,
-    "stockQuantity": 1
+    "stockQuantity": 1,
+    "h1Title": "6 Inch Natural Narmadeshwar Shivling with 12 Inch Jaladhari (10 kg, #17)",
+    "seoTitle": "6\" Natural Narmadeshwar Shivling & 12\" Jaladhari (#17)",
+    "seoDescription": "Buy Piece #17: 10 kg temple-grade 6 inch Natural Narmadeshwar Shivling with 12 inch Jaladhari from Bakawan, MP. Ideal for meditation halls.",
+    "imageAlt": "Piece #17: 6 Inch Natural Narmadeshwar Shivling with 12 Inch Jaladhari (10 kg) from Bakawan, Madhya Pradesh",
+    "recommendedBlogSlug": "buy-narmadeshwar-shivling-online-buying-guide",
+    "recommendedBlogTitle": "Safe Online Buying & Delivery Guide for Heavy Shivlings"
   },
   {
     "id": "product-18",
@@ -710,8 +806,8 @@ export const PRODUCTS: Product[] = [
     "weight": "10 kg",
     "markingType": "100% Natural River Stone",
     "jaladhariIncluded": true,
-    "shortDescription": "6 Inch Shivling with 12 Inch Jaladhari। वजन: 10 kg। मां नर्मदा से प्राप्त 100% प्राकृतिक स्वयंभू नर्मदेश्वर शिवलिंग।",
-    "fullDescription": "मां नर्मदा के पावन जल प्रवाह से प्राकृतिक रूप से निर्मित स्वयंभू नर्मदेश्वर शिवलिंग। बकावां (मध्य प्रदेश) से सीधे आपके गृह मंदिर हेतु। इस पर कोई कृत्रिम नक्काशी या रासायनिक पॉलिश नहीं है।",
+    "shortDescription": "Piece #18: Commanding 10 kg Original Narmada Shivling (6 inch) seated in a 12 inch stone Jaladhari. Handcrafted in Bakawan for main temples, ashram altars, and multi-generational family shrines. पीस #18: आश्रम वेदी व मुख्य मंदिर हेतु 10 किग्रा वजन का 6 इंच असली नर्मदा शिवलिंग और 12 इंच जलधारी।",
+    "fullDescription": "Crafted for permanent installation in ashrams, community mandirs, and large residential shrines, Piece #18 provides a 6 inch Narmada river stone matched to a 12 inch channeled stone base (10 kg). Direct WhatsApp preview available with founder Keshrilal Patel. आश्रमों और स्थायी देवालयों के लिए बकावां के कारीगरों द्वारा तैयार यह 10 किग्रा पाषाण सेट पीढ़ियों की सेवा के लिए अनुकूल है।",
     "naturalCharacteristics": [
       "100% शुद्ध एवं प्राकृतिक नर्मदा नदी पाषाण",
       "नर्मदा नदी के जल प्रवाह से स्वाभाविक रूप से निर्मित चिकनी सतह",
@@ -737,7 +833,13 @@ export const PRODUCTS: Product[] = [
     "createdAt": "2026-08-19T09:17:24.836Z",
     "updatedAt": "2026-08-22T16:51:42.700Z",
     "price": 5100,
-    "stockQuantity": 1
+    "stockQuantity": 1,
+    "h1Title": "6 Inch Original Narmada Shivling with 12 Inch Jaladhari (10 kg, #18)",
+    "seoTitle": "6\" Original Narmada Shivling 12\" Jaladhari 10kg (#18)",
+    "seoDescription": "Shop Piece #18: 10 kg Original Narmada Shivling (6 inch) with 12 inch stone Jaladhari from Bakawan, MP. Built for main mandirs & ashrams.",
+    "imageAlt": "Piece #18: 6 Inch Original Narmada Shivling with 12 Inch Jaladhari (10 kg) Narmada River stone from Bakawan",
+    "recommendedBlogSlug": "narmada-river-shivling-bakawan-history",
+    "recommendedBlogTitle": "The Sacred Heritage of Bakawan Narmada Stone Artisans"
   },
   {
     "id": "product-19",
@@ -751,8 +853,8 @@ export const PRODUCTS: Product[] = [
     "weight": "10 kg",
     "markingType": "100% Natural River Stone",
     "jaladhariIncluded": true,
-    "shortDescription": "6 Inch Shivling with 12 Inch Jaladhari। वजन: 10 kg। मां नर्मदा से प्राप्त 100% प्राकृतिक स्वयंभू नर्मदेश्वर शिवलिंग।",
-    "fullDescription": "मां नर्मदा के पावन जल प्रवाह से प्राकृतिक रूप से निर्मित स्वयंभू नर्मदेश्वर शिवलिंग। बकावां (मध्य प्रदेश) से सीधे आपके गृह मंदिर हेतु। इस पर कोई कृत्रिम नक्काशी या रासायनिक पॉलिश नहीं है।",
+    "shortDescription": "Piece #19: Solid 10 kg Real Narmadeshwar Shivling (6 inch) accompanied by a 12 inch stone Jaladhari from Bakawan, MP. Suitable for large prayer rooms and daily sanctuary worship. पीस #19: बड़े पूजा कक्ष व मंदिर स्थापना हेतु 10 किग्रा का 6 इंच वास्तविक नर्मदेश्वर शिवलिंग एवं 12 इंच जलधारी।",
+    "fullDescription": "Weighing 10 kg in authentic Narmada River quartzite, Piece #19 balances a smooth 6 inch Shivling inside a wide 12 inch Jaladhari base. Request natural-light photographs and transit consultation on WhatsApp (+91 9301531448). बकावां से प्राप्त इस 10 किग्रा पाषाण विग्रह में 6 इंच शिवलिंग व 12 इंच जलधारी का पूर्ण 1:2 संतुलन मिलता है।",
     "naturalCharacteristics": [
       "100% शुद्ध एवं प्राकृतिक नर्मदा नदी पाषाण",
       "नर्मदा नदी के जल प्रवाह से स्वाभाविक रूप से निर्मित चिकनी सतह",
@@ -778,7 +880,13 @@ export const PRODUCTS: Product[] = [
     "createdAt": "2026-08-19T09:17:24.836Z",
     "updatedAt": "2026-08-22T16:51:42.700Z",
     "price": 5000,
-    "stockQuantity": 1
+    "stockQuantity": 1,
+    "h1Title": "6 Inch Real Narmadeshwar Shivling with 12 Inch Jaladhari (10 kg, #19)",
+    "seoTitle": "6\" Real Narmadeshwar Shivling & 12\" Jaladhari (#19)",
+    "seoDescription": "Order Piece #19: 10 kg 6 inch Real Narmadeshwar Shivling with 12 inch Jaladhari from Bakawan, MP. Natural river quartzite for prayer halls.",
+    "imageAlt": "Piece #19: 6 Inch Real Narmadeshwar Shivling with 12 Inch Jaladhari (10 kg) natural stone set from Bakawan, MP",
+    "recommendedBlogSlug": "buy-narmadeshwar-shivling-online-buying-guide",
+    "recommendedBlogTitle": "Buying Authentic Heavy Narmadeshwar Shivlings Online"
   },
   {
     "id": "product-20",
@@ -792,8 +900,8 @@ export const PRODUCTS: Product[] = [
     "weight": "10 kg",
     "markingType": "100% Natural River Stone",
     "jaladhariIncluded": true,
-    "shortDescription": "6 Inch Shivling with 12 Inch Jaladhari। वजन: 10 kg। मां नर्मदा से प्राप्त 100% प्राकृतिक स्वयंभू नर्मदेश्वर शिवलिंग।",
-    "fullDescription": "मां नर्मदा के पावन जल प्रवाह से प्राकृतिक रूप से निर्मित स्वयंभू नर्मदेश्वर शिवलिंग। बकावां (मध्य प्रदेश) से सीधे आपके गृह मंदिर हेतु। इस पर कोई कृत्रिम नक्काशी या रासायनिक पॉलिश नहीं है।",
+    "shortDescription": "Piece #20: 6 inch Natural Narmada River Stone Shivling with 12 inch stone Jaladhari (10 kg). Individually selected in Bakawan for calm sanctuaries and dedicated mandir rooms. पीस #20: शांत आध्यात्मिक वातावरण व बड़ी पूजा वेदी हेतु 10 किग्रा का 6 इंच प्राकृतिक नर्मदा पाषाण शिवलिंग व 12 इंच जलधारी।",
+    "fullDescription": "Hand-finished without synthetic dyes in Village Bakawan, Piece #20 presents a 6 inch river-tumbled stone and matching 12 inch channeled stone base (10 kg total). Shipped inside custom cushioned wooden crates with tracking updates. मां नर्मदा के गर्भ से प्राप्त यह 10 किग्रा प्राकृतिक पाषाण शांतिपूर्ण ध्यान व देवालय स्थापना के लिए तैयार किया गया है।",
     "naturalCharacteristics": [
       "100% शुद्ध एवं प्राकृतिक नर्मदा नदी पाषाण",
       "नर्मदा नदी के जल प्रवाह से स्वाभाविक रूप से निर्मित चिकनी सतह",
@@ -819,7 +927,13 @@ export const PRODUCTS: Product[] = [
     "createdAt": "2026-08-19T09:17:24.836Z",
     "updatedAt": "2026-08-22T16:51:42.700Z",
     "price": 5000,
-    "stockQuantity": 1
+    "stockQuantity": 1,
+    "h1Title": "6 Inch Natural Narmada River Stone Shivling with 12 Inch Jaladhari (10 kg, #20)",
+    "seoTitle": "6\" Natural Narmada River Stone Shivling 12\" Base (#20)",
+    "seoDescription": "Explore Piece #20: 10 kg Natural Narmada River Stone Shivling (6 inch) with 12 inch Jaladhari from Bakawan, MP. Grounded set for sanctuaries.",
+    "imageAlt": "Piece #20: 6 Inch Natural Narmada River Stone Shivling with 12 Inch Jaladhari (10 kg), Bakawan, MP",
+    "recommendedBlogSlug": "shivling-with-jaladhari-importance-placement",
+    "recommendedBlogTitle": "Importance & Vastu Placement of Shivling with Jaladhari"
   },
   {
     "id": "product-21",
@@ -833,8 +947,8 @@ export const PRODUCTS: Product[] = [
     "weight": "10 kg",
     "markingType": "100% Natural River Stone",
     "jaladhariIncluded": true,
-    "shortDescription": "6 Inch Shivling with 12 Inch Jaladhari। वजन: 10 kg। मां नर्मदा से प्राप्त 100% प्राकृतिक स्वयंभू नर्मदेश्वर शिवलिंग।",
-    "fullDescription": "मां नर्मदा के पावन जल प्रवाह से प्राकृतिक रूप से निर्मित स्वयंभू नर्मदेश्वर शिवलिंग। बकावां (मध्य प्रदेश) से सीधे आपके गृह मंदिर हेतु। इस पर कोई कृत्रिम नक्काशी या रासायनिक पॉलिश नहीं है।",
+    "shortDescription": "Piece #21: 10 kg Bakawan Shivling measuring 6 inches with a 12 inch stone Jaladhari. Ideal for temple dedication, festive Shivratri abhishekam, and community shrine gifting. पीस #21: मंदिर समर्पण व विशेष उत्सव पूजन हेतु 10 किग्रा का 6 इंच बकावां शिवलिंग और 12 इंच जलधारी सेट।",
+    "fullDescription": "Rooted in the hereditary craftsmanship of Bakawan (Tehsil Barwaha, MP), Piece #21 pairs a 6 inch Shivling stone with a sturdy 12 inch stone Jaladhari totaling 10 kg. Contact Keshrilal Patel on WhatsApp for live preview before shipping. बड़वाह-बकावां क्षेत्र की पारंपरिक कारीगरी से तैयार यह 10 किग्रा सेट विशेष उत्सव व देवालय भेंट के लिए उपयुक्त है।",
     "naturalCharacteristics": [
       "100% शुद्ध एवं प्राकृतिक नर्मदा नदी पाषाण",
       "नर्मदा नदी के जल प्रवाह से स्वाभाविक रूप से निर्मित चिकनी सतह",
@@ -860,7 +974,13 @@ export const PRODUCTS: Product[] = [
     "createdAt": "2026-08-19T09:17:24.836Z",
     "updatedAt": "2026-08-22T16:51:42.700Z",
     "price": 5000,
-    "stockQuantity": 1
+    "stockQuantity": 1,
+    "h1Title": "6 Inch Bakawan Shivling with 12 Inch Jaladhari Set (10 kg, #21)",
+    "seoTitle": "6\" Bakawan Shivling & 12\" Jaladhari Altar Set (#21)",
+    "seoDescription": "Buy Piece #21: 10 kg Bakawan Shivling (6 inch) & 12 inch stone Jaladhari from MP. Prepared for festive pooja, temple dedication & gifting.",
+    "imageAlt": "Piece #21: 6 Inch Bakawan Shivling with 12 Inch Jaladhari (10 kg) Narmada stone set from Bakawan, Madhya Pradesh",
+    "recommendedBlogSlug": "narmada-river-shivling-bakawan-history",
+    "recommendedBlogTitle": "Bakawan Shivling Craftsmanship & Heritage Guide"
   },
   {
     "id": "product-22",
@@ -874,8 +994,8 @@ export const PRODUCTS: Product[] = [
     "weight": "10 kg",
     "markingType": "100% Natural River Stone",
     "jaladhariIncluded": true,
-    "shortDescription": "6 Inch Shivling with 12 Inch Jaladhari। वजन: 10 kg। मां नर्मदा से प्राप्त 100% प्राकृतिक स्वयंभू नर्मदेश्वर शिवलिंग।",
-    "fullDescription": "मां नर्मदा के पावन जल प्रवाह से प्राकृतिक रूप से निर्मित स्वयंभू नर्मदेश्वर शिवलिंग। बकावां (मध्य प्रदेश) से सीधे आपके गृह मंदिर हेतु। इस पर कोई कृत्रिम नक्काशी या रासायनिक पॉलिश नहीं है।",
+    "shortDescription": "Piece #22: 10 kg Narmada River Shivling (6 inch) paired with a broad 12 inch stone Jaladhari. Crafted for steady meditation altars, sadhana halls, and daily water abhishekam. पीस #22: नियमित साधना, ध्यान व नित्य जलाभिषेक हेतु 10 किग्रा का 6 इंच नर्मदा नदी शिवलिंग व 12 इंच जलधारी।",
+    "fullDescription": "Piece #22 brings together a dense 6 inch river quartzite stone and a 12 inch channeled stone base (10 kg) from Bakawan, Madhya Pradesh. Its non-reactive natural rock finish withstands daily water and panchamrit offerings cleanly. कठोर क्रिप्टोक्रिस्टलाइन क्वार्टजाइट से बना यह 10 किग्रा सेट दैनिक दूध, जल व पंचामृत अभिषेक के लिए अत्यंत टिकाऊ है।",
     "naturalCharacteristics": [
       "100% शुद्ध एवं प्राकृतिक नर्मदा नदी पाषाण",
       "नर्मदा नदी के जल प्रवाह से स्वाभाविक रूप से निर्मित चिकनी सतह",
@@ -901,7 +1021,13 @@ export const PRODUCTS: Product[] = [
     "createdAt": "2026-08-19T09:17:24.836Z",
     "updatedAt": "2026-08-22T16:51:42.700Z",
     "price": 5000,
-    "stockQuantity": 1
+    "stockQuantity": 1,
+    "h1Title": "6 Inch Narmada River Shivling with 12 Inch Jaladhari (10 kg, #22)",
+    "seoTitle": "6\" Narmada River Shivling & 12\" Jaladhari 10 kg (#22)",
+    "seoDescription": "Discover Piece #22: 10 kg Narmada River Shivling (6 inch) with 12 inch stone Jaladhari from Bakawan, MP. Durable set for daily sadhana.",
+    "imageAlt": "Piece #22: 6 Inch Narmada River Shivling with 12 Inch Jaladhari (10 kg) handcrafted in Bakawan, MP",
+    "recommendedBlogSlug": "shivling-jal-abhishek-rules-and-mantras",
+    "recommendedBlogTitle": "Shivling Jal Abhishek Rules, Vessels & Mantras"
   },
   {
     "id": "product-23",
@@ -915,8 +1041,8 @@ export const PRODUCTS: Product[] = [
     "weight": "10 kg",
     "markingType": "100% Natural River Stone",
     "jaladhariIncluded": true,
-    "shortDescription": "6 Inch Shivling with 12 Inch Jaladhari। वजन: 10 kg। मां नर्मदा से प्राप्त 100% प्राकृतिक स्वयंभू नर्मदेश्वर शिवलिंग।",
-    "fullDescription": "मां नर्मदा के पावन जल प्रवाह से प्राकृतिक रूप से निर्मित स्वयंभू नर्मदेश्वर शिवलिंग। बकावां (मध्य प्रदेश) से सीधे आपके गृह मंदिर हेतु। इस पर कोई कृत्रिम नक्काशी या रासायनिक पॉलिश नहीं है।",
+    "shortDescription": "Piece #23: 10 kg Original Narmada Stone Shivling (6 inch) on a 12 inch Jaladhari base. Designed for large household temples, colony mandirs, and community Rudrabhishek. पीस #23: कॉलोनी मंदिर, बड़े गृह देवालय व सामूहिक रुद्राभिषेक हेतु 10 किग्रा का 6 इंच असली नर्मदा पाषाण शिवलिंग।",
+    "fullDescription": "Serving neighborhood shrines and large dedicated prayer halls, Piece #23 delivers a 6 inch Shivling and 12 inch stone Jaladhari weighing 10 kg from Bakawan, MP. Secured in heavy wooden crate packaging with foam protection. बड़े मंदिरों व सामूहिक रुद्राभिषेक के लिए 12 इंच जलधारी के साथ 6 इंच का यह 10 किग्रा नर्मदा पाषाण सेट सुरक्षित पैकिंग में उपलब्ध है।",
     "naturalCharacteristics": [
       "100% शुद्ध एवं प्राकृतिक नर्मदा नदी पाषाण",
       "नर्मदा नदी के जल प्रवाह से स्वाभाविक रूप से निर्मित चिकनी सतह",
@@ -942,7 +1068,13 @@ export const PRODUCTS: Product[] = [
     "createdAt": "2026-08-19T09:17:24.836Z",
     "updatedAt": "2026-08-22T16:51:42.700Z",
     "price": 5000,
-    "stockQuantity": 1
+    "stockQuantity": 1,
+    "h1Title": "6 Inch Original Narmada Stone Shivling with 12 Inch Jaladhari (10 kg, #23)",
+    "seoTitle": "6\" Original Narmada Stone Shivling 12\" Jaladhari (#23)",
+    "seoDescription": "Shop Piece #23: 10 kg Original Narmada Stone Shivling (6 inch) with 12 inch Jaladhari from Bakawan, MP. Built for big mandirs & Rudrabhishek.",
+    "imageAlt": "Piece #23: 6 Inch Original Narmada Stone Shivling with 12 Inch Jaladhari (10 kg), Bakawan, MP",
+    "recommendedBlogSlug": "buy-narmadeshwar-shivling-online-buying-guide",
+    "recommendedBlogTitle": "Safe Packaging & Ordering Guide for Temple Shivlings"
   },
   {
     "id": "product-24",
@@ -956,8 +1088,8 @@ export const PRODUCTS: Product[] = [
     "weight": "10 kg",
     "markingType": "100% Natural River Stone",
     "jaladhariIncluded": true,
-    "shortDescription": "6 Inch Shivling with 12 Inch Jaladhari। वजन: 10 kg। मां नर्मदा से प्राप्त 100% प्राकृतिक स्वयंभू नर्मदेश्वर शिवलिंग।",
-    "fullDescription": "मां नर्मदा के पावन जल प्रवाह से प्राकृतिक रूप से निर्मित स्वयंभू नर्मदेश्वर शिवलिंग। बकावां (मध्य प्रदेश) से सीधे आपके गृह मंदिर हेतु। इस पर कोई कृत्रिम नक्काशी या रासायनिक पॉलिश नहीं है।",
+    "shortDescription": "Piece #24: Select 10 kg Natural Narmada Shivling (6 inch) paired with a 12 inch Jaladhari. Valued for its distinct natural stone presence in dedicated study and altar sanctuaries. पीस #24: विशिष्ट प्राकृतिक छटा वाला 10 किग्रा का 6 इंच प्राकृतिक नर्मदा शिवलिंग और 12 इंच जलधारी (बकावां)।",
+    "fullDescription": "Priced at ₹6,100 based on its select stone quality and 10 kg combined weight, Piece #24 pairs a 6 inch Shivling with a 12 inch stone Jaladhari from Bakawan, MP. Live photos and video angles of this exact stone can be verified on WhatsApp. चयनित पाषाण गुणवत्ता वाले इस 10 किग्रा सेट के वास्तविक फोटो व वीडियो ऑर्डर से पूर्व व्हाट्सएप पर देखे जा सकते हैं।",
     "naturalCharacteristics": [
       "100% शुद्ध एवं प्राकृतिक नर्मदा नदी पाषाण",
       "नर्मदा नदी के जल प्रवाह से स्वाभाविक रूप से निर्मित चिकनी सतह",
@@ -983,7 +1115,13 @@ export const PRODUCTS: Product[] = [
     "createdAt": "2026-08-19T09:17:24.836Z",
     "updatedAt": "2026-08-22T16:51:42.700Z",
     "price": 6100,
-    "stockQuantity": 1
+    "stockQuantity": 1,
+    "h1Title": "6 Inch Natural Narmada Shivling with 12 Inch Jaladhari (10 kg Select Piece, #24)",
+    "seoTitle": "6\" Natural Narmada Shivling & 12\" Jaladhari 10kg (#24)",
+    "seoDescription": "Piece #24: Select 10 kg Natural Narmada Shivling (6 inch) with 12 inch Jaladhari from Bakawan, MP. Sanctuary piece packed in wooden crate.",
+    "imageAlt": "Piece #24: 6 Inch Natural Narmada Shivling with 12 Inch Jaladhari (10 kg) select piece from Bakawan, MP",
+    "recommendedBlogSlug": "narmadeshwar-shivling-price-and-varieties",
+    "recommendedBlogTitle": "Understanding Natural Markings & Shivling Pricing"
   },
   {
     "id": "product-25",
@@ -997,8 +1135,8 @@ export const PRODUCTS: Product[] = [
     "weight": "10 kg",
     "markingType": "100% Natural River Stone",
     "jaladhariIncluded": true,
-    "shortDescription": "6 Inch Shivling with 12 Inch Jaladhari। वजन: 10 kg। मां नर्मदा से प्राप्त 100% प्राकृतिक स्वयंभू नर्मदेश्वर शिवलिंग।",
-    "fullDescription": "मां नर्मदा के पावन जल प्रवाह से प्राकृतिक रूप से निर्मित स्वयंभू नर्मदेश्वर शिवलिंग। बकावां (मध्य प्रदेश) से सीधे आपके गृह मंदिर हेतु। इस पर कोई कृत्रिम नक्काशी या रासायनिक पॉलिश नहीं है।",
+    "shortDescription": "Piece #25: Collector 10 kg Real Narmada River Shivling (6 inch) with 12 inch stone Jaladhari. Hand-selected in Bakawan for focused mantra sadhana, meditation, and family shrines. पीस #25: मंत्र साधना व पारिवारिक देवालय हेतु 10 किग्रा का विशिष्ट 6 इंच वास्तविक नर्मदा नदी शिवलिंग व 12 इंच जलधारी।",
+    "fullDescription": "Representing our higher-tier 6 inch temple selection (10 kg total, ₹7,100), Piece #25 showcases naturally formed Narmada river stone beauty paired with a 12 inch Jaladhari base. Shipped safely in custom-fitted wooden boxes from Bakawan. विशिष्ट संग्रह श्रेणी का यह 10 किग्रा बकावां पाषाण सेट मंत्र साधना एवं पारिवारिक मंदिर की शोभा बढ़ाता है।",
     "naturalCharacteristics": [
       "100% शुद्ध एवं प्राकृतिक नर्मदा नदी पाषाण",
       "नर्मदा नदी के जल प्रवाह से स्वाभाविक रूप से निर्मित चिकनी सतह",
@@ -1024,7 +1162,13 @@ export const PRODUCTS: Product[] = [
     "createdAt": "2026-08-19T09:17:24.836Z",
     "updatedAt": "2026-08-22T16:51:42.700Z",
     "price": 7100,
-    "stockQuantity": 1
+    "stockQuantity": 1,
+    "h1Title": "6 Inch Real Narmada River Shivling with 12 Inch Jaladhari (10 kg Collector Piece, #25)",
+    "seoTitle": "6\" Real Narmada River Shivling & 12\" Jaladhari (#25)",
+    "seoDescription": "Order Piece #25: Collector 10 kg Real Narmada River Shivling (6 inch) with 12 inch Jaladhari from Bakawan, MP. Distinct stone for sadhana.",
+    "imageAlt": "Piece #25: 6 Inch Real Narmada River Shivling with 12 Inch Jaladhari (10 kg) collector piece from Bakawan",
+    "recommendedBlogSlug": "narmadeshwar-shivling-price-and-varieties",
+    "recommendedBlogTitle": "Natural Stone Variations & Selection Guide"
   },
   {
     "id": "product-26",
@@ -1038,8 +1182,8 @@ export const PRODUCTS: Product[] = [
     "weight": "10 kg",
     "markingType": "100% Natural River Stone",
     "jaladhariIncluded": true,
-    "shortDescription": "6 Inch Shivling with 12 Inch Jaladhari। वजन: 10 kg। मां नर्मदा से प्राप्त 100% प्राकृतिक स्वयंभू नर्मदेश्वर शिवलिंग।",
-    "fullDescription": "मां नर्मदा के पावन जल प्रवाह से प्राकृतिक रूप से निर्मित स्वयंभू नर्मदेश्वर शिवलिंग। बकावां (मध्य प्रदेश) से सीधे आपके गृह मंदिर हेतु। इस पर कोई कृत्रिम नक्काशी या रासायनिक पॉलिश नहीं है।",
+    "shortDescription": "Piece #26: Complete 10 kg Narmadeshwar Shivling with Jaladhari (6 inch Shivling + 12 inch stone base). Ready for larger residential mandirs, sacred collections, and temple donations. पीस #26: देवालय दान व बड़े गृह मंदिर हेतु 10 किग्रा का 6 इंच नर्मदेश्वर शिवलिंग और 12 इंच पाषाण जलधारी सेट।",
+    "fullDescription": "Finished in Bakawan from natural Narmada River stone, Piece #26 matches a 6 inch upright Shivling with a 12 inch drainage Jaladhari (10 kg). Ideal where multiple units or temple donations are needed, packed cleanly in reinforced wooden crates. मंदिर दान व सामूहिक स्थापना हेतु उपयुक्त यह 10 किग्रा बकावा शिवलिंग सेट सुरक्षित काष्ठ पैकिंग के साथ उपलब्ध है।",
     "naturalCharacteristics": [
       "100% शुद्ध एवं प्राकृतिक नर्मदा नदी पाषाण",
       "नर्मदा नदी के जल प्रवाह से स्वाभाविक रूप से निर्मित चिकनी सतह",
@@ -1065,7 +1209,13 @@ export const PRODUCTS: Product[] = [
     "createdAt": "2026-08-19T09:17:24.836Z",
     "updatedAt": "2026-08-22T16:51:42.700Z",
     "price": 5000,
-    "stockQuantity": 20
+    "stockQuantity": 20,
+    "h1Title": "6 Inch Narmadeshwar Shivling with 12 Inch Jaladhari Temple Set (10 kg, #26)",
+    "seoTitle": "6\" Narmadeshwar Shivling with 12\" Jaladhari Set (#26)",
+    "seoDescription": "Explore Piece #26: 10 kg Narmadeshwar Shivling with 12 inch Jaladhari (6 inch) from Bakawan, MP. Ideal for home mandirs & community shrines.",
+    "imageAlt": "Piece #26: 6 Inch Narmadeshwar Shivling with 12 Inch Jaladhari (10 kg) natural Narmada stone from Bakawan, MP",
+    "recommendedBlogSlug": "buy-narmadeshwar-shivling-online-buying-guide",
+    "recommendedBlogTitle": "How to Order a Narmadeshwar Shivling Online Safely"
   },
   {
     "id": "product-27",
@@ -1079,8 +1229,8 @@ export const PRODUCTS: Product[] = [
     "weight": "50 kg",
     "markingType": "100% Natural River Stone",
     "jaladhariIncluded": true,
-    "shortDescription": "1 Foot Shivling with 2 Feet Jaladhari। वजन: 50 kg। मां नर्मदा से प्राप्त 100% प्राकृतिक स्वयंभू नर्मदेश्वर शिवलिंग।",
-    "fullDescription": "मां नर्मदा के पावन जल प्रवाह से प्राकृतिक रूप से निर्मित स्वयंभू नर्मदेश्वर शिवलिंग। बकावां (मध्य प्रदेश) से सीधे आपके गृह मंदिर हेतु। इस पर कोई कृत्रिम नक्काशी या रासायनिक पॉलिश नहीं है।",
+    "shortDescription": "Piece #27: Monumental 50 kg temple centerpiece pairing a 1 Foot Natural Narmadeshwar Shivling with a 2 Feet Narmada stone Jaladhari. Crafted in Bakawan for public temples and spacious altars. पीस #27: भव्य मंदिर व देवालय स्थापना हेतु 50 किग्रा का 1 फीट प्राकृतिक नर्मदेश्वर शिवलिंग और 2 फीट पाषाण जलधारी।",
+    "fullDescription": "Standing 1 foot tall inside a massive 2 feet stone Jaladhari (50 kg combined weight), Piece #27 is shaped from natural Narmada River stone in Bakawan, MP. Transported in heavy-duty reinforced wooden crating with direct WhatsApp coordination. 1 फीट शिवलिंग व 2 फीट जलधारी के साथ 50 किग्रा भार वाला यह भव्य बकावां विग्रह मंदिर प्राण-प्रतिष्ठा हेतु उपयुक्त है।",
     "naturalCharacteristics": [
       "100% शुद्ध एवं प्राकृतिक नर्मदा नदी पाषाण",
       "नर्मदा नदी के जल प्रवाह से स्वाभाविक रूप से निर्मित चिकनी सतह",
@@ -1106,7 +1256,13 @@ export const PRODUCTS: Product[] = [
     "createdAt": "2026-08-19T09:17:24.836Z",
     "updatedAt": "2026-08-22T16:51:42.700Z",
     "price": 41000,
-    "stockQuantity": 1
+    "stockQuantity": 1,
+    "h1Title": "1 Foot Natural Narmadeshwar Shivling with 2 Feet Jaladhari (50 kg, #27)",
+    "seoTitle": "1 Ft Natural Narmadeshwar Shivling 2 Ft Jaladhari (#27)",
+    "seoDescription": "Buy Piece #27: Monumental 50 kg 1 Foot Natural Narmadeshwar Shivling with 2 Feet Jaladhari from Bakawan, MP. River stone for public temples.",
+    "imageAlt": "Piece #27: 1 Foot Natural Narmadeshwar Shivling with 2 Feet Jaladhari (50 kg) from Bakawan, Madhya Pradesh",
+    "recommendedBlogSlug": "narmada-river-shivling-bakawan-history",
+    "recommendedBlogTitle": "Bakawan Temple-Grade Stone Craftsmanship Guide"
   },
   {
     "id": "product-28",
@@ -1120,8 +1276,8 @@ export const PRODUCTS: Product[] = [
     "weight": "50 kg",
     "markingType": "100% Natural River Stone",
     "jaladhariIncluded": true,
-    "shortDescription": "1 Foot Shivling with 2 Feet Brass Jaladhari Set। वजन: 50 kg। मां नर्मदा से प्राप्त 100% प्राकृतिक स्वयंभू नर्मदेश्वर शिवलिंग।",
-    "fullDescription": "मां नर्मदा के पावन जल प्रवाह से प्राकृतिक रूप से निर्मित स्वयंभू नर्मदेश्वर शिवलिंग। बकावां (मध्य प्रदेश) से सीधे आपके गृह मंदिर हेतु। इस पर कोई कृत्रिम नक्काशी या रासायनिक पॉलिश नहीं है।",
+    "shortDescription": "Piece #28: 50 kg temple set uniting a 1 Foot Narmadeshwar Shivling with a 2 Feet solid Brass Jaladhari. Combines natural Narmada stone longevity with classic golden metalwork. पीस #28: 2 फीट शुद्ध पीतल जलधारी के साथ 1 फीट का 50 किग्रा नर्मदेश्वर शिवलिंग सेट—बकावां कार्यशाला से।",
+    "fullDescription": "Pairing a 1 foot river quartzite Shivling with an ornate 2 feet brass Jaladhari (50 kg total set weight), Piece #28 offers enduring metalwork strength for heavy daily abhishekam in temples and estate shrines. प्राकृतिक नर्मदा पाषाण व ठोस पीतल जलधारी का यह 50 किग्रा संगम भव्य मंदिरों और प्रतिष्ठान देवालयों के लिए विशेष है।",
     "naturalCharacteristics": [
       "100% शुद्ध एवं प्राकृतिक नर्मदा नदी पाषाण",
       "नर्मदा नदी के जल प्रवाह से स्वाभाविक रूप से निर्मित चिकनी सतह",
@@ -1147,7 +1303,13 @@ export const PRODUCTS: Product[] = [
     "createdAt": "2026-08-19T09:17:24.836Z",
     "updatedAt": "2026-08-22T16:51:42.700Z",
     "price": 15000,
-    "stockQuantity": 1
+    "stockQuantity": 1,
+    "h1Title": "1 Foot Narmadeshwar Shivling with 2 Feet Brass Jaladhari Set (50 kg, #28)",
+    "seoTitle": "1 Ft Narmadeshwar Shivling & Brass Jaladhari Set (#28)",
+    "seoDescription": "Order Piece #28: 50 kg 1 Foot Narmadeshwar Shivling with 2 Feet handcrafted Brass Jaladhari Set from Bakawan, MP. For grand mandirs & altars.",
+    "imageAlt": "Piece #28: 1 Foot Narmadeshwar Shivling with 2 Feet Brass Jaladhari Set (50 kg) from Bakawan, MP",
+    "recommendedBlogSlug": "shivling-with-jaladhari-importance-placement",
+    "recommendedBlogTitle": "Choosing Stone vs Brass Jaladhari & Vastu Direction"
   },
   {
     "id": "product-29",
@@ -1161,8 +1323,8 @@ export const PRODUCTS: Product[] = [
     "weight": "50 kg",
     "markingType": "100% Natural River Stone",
     "jaladhariIncluded": true,
-    "shortDescription": "1 Foot Shivling with 2 Feet Jaladhari। वजन: 50 kg। मां नर्मदा से प्राप्त 100% प्राकृतिक स्वयंभू नर्मदेश्वर शिवलिंग।",
-    "fullDescription": "मां नर्मदा के पावन जल प्रवाह से प्राकृतिक रूप से निर्मित स्वयंभू नर्मदेश्वर शिवलिंग। बकावां (मध्य प्रदेश) से सीधे आपके गृह मंदिर हेतु। इस पर कोई कृत्रिम नक्काशी या रासायनिक पॉलिश नहीं है।",
+    "shortDescription": "Piece #29: Substantial 50 kg Original Narmada River Shivling (1 foot) with matching 2 feet stone Jaladhari. Carefully finished in Bakawan for sanctum halls and regular abhishekam. पीस #29: गर्भगृह व नित्य अभिषेक हेतु 50 किग्रा वजन का 1 फीट असली नर्मदा नदी शिवलिंग व 2 फीट जलधारी।",
+    "fullDescription": "Hand-dressed in Bakawan (Khargone, MP), Piece #29 balances a 1 foot natural river Shivling and a 2 feet channeled stone Jaladhari at 50 kg. Live workshop photos and transport logistics are arranged directly with Keshrilal Patel on WhatsApp. 50 किग्रा वजन वाला यह 1 फीट प्राकृतिक बकावा शिवलिंग मजबूत लकड़ी के क्रेट में सुरक्षित मंदिर स्थल तक पहुंचाया जाता है।",
     "naturalCharacteristics": [
       "100% शुद्ध एवं प्राकृतिक नर्मदा नदी पाषाण",
       "नर्मदा नदी के जल प्रवाह से स्वाभाविक रूप से निर्मित चिकनी सतह",
@@ -1188,7 +1350,13 @@ export const PRODUCTS: Product[] = [
     "createdAt": "2026-08-19T09:17:24.836Z",
     "updatedAt": "2026-08-22T16:51:42.700Z",
     "price": 18000,
-    "stockQuantity": 1
+    "stockQuantity": 1,
+    "h1Title": "1 Foot Original Narmada River Shivling with 2 Feet Jaladhari (50 kg, #29)",
+    "seoTitle": "1 Ft Original Narmada River Shivling 2 Ft Base (#29)",
+    "seoDescription": "Shop Piece #29: 50 kg 1 Foot Original Narmada River Shivling with 2 Feet stone Jaladhari from Bakawan, MP. Built for sanctum installations.",
+    "imageAlt": "Piece #29: 1 Foot Original Narmada River Shivling with 2 Feet Jaladhari (50 kg), Bakawan, Madhya Pradesh",
+    "recommendedBlogSlug": "buy-narmadeshwar-shivling-online-buying-guide",
+    "recommendedBlogTitle": "Ordering & Transport Guide for 1 Foot Temple Shivlings"
   },
   {
     "id": "product-31",
@@ -1202,8 +1370,8 @@ export const PRODUCTS: Product[] = [
     "weight": "1.5 quintal (150 kg)",
     "markingType": "100% Natural River Stone",
     "jaladhariIncluded": true,
-    "shortDescription": "1.5 Feet Shivling with 3 Feet Jaladhari। वजन: 1.5 quintal (150 kg)। मां नर्मदा से प्राप्त 100% प्राकृतिक स्वयंभू नर्मदेश्वर शिवलिंग।",
-    "fullDescription": "मां नर्मदा के पावन जल प्रवाह से प्राकृतिक रूप से निर्मित स्वयंभू नर्मदेश्वर शिवलिंग। बकावां (मध्य प्रदेश) से सीधे आपके गृह मंदिर हेतु। इस पर कोई कृत्रिम नक्काशी या रासायनिक पॉलिश नहीं है।",
+    "shortDescription": "Piece #31: Grand 1.5 quintal (150 kg) sanctum installation uniting a 1.5 Feet Narmadeshwar Shivling with a 3 Feet stone Jaladhari. Crafted in Bakawan for dedicated Shiv temples and ashrams. पीस #31: भव्य शिवालय व आश्रम स्थापना हेतु 1.5 क्विंटल (150 किग्रा) का 1.5 फीट नर्मदेश्वर शिवलिंग और 3 फीट जलधारी।",
+    "fullDescription": "Built for community Shiv temples, mathas, and large ashram sanctums, Piece #31 comprises a 1.5 feet natural Narmada stone Shivling and a wide 3 feet stone Jaladhari weighing 150 kg. Transported via heavy wooden crating arranged directly from Bakawan. 1.5 फीट ऊंचाई और 3 फीट पाषाण जलधारी युक्त यह 150 किग्रा विग्रह सार्वजनिक मंदिरों व आश्रमों की मुख्य वेदी के लिए निर्मित है।",
     "naturalCharacteristics": [
       "100% शुद्ध एवं प्राकृतिक नर्मदा नदी पाषाण",
       "नर्मदा नदी के जल प्रवाह से स्वाभाविक रूप से निर्मित चिकनी सतह",
@@ -1229,7 +1397,13 @@ export const PRODUCTS: Product[] = [
     "createdAt": "2026-08-19T09:17:24.836Z",
     "updatedAt": "2026-08-22T16:51:42.700Z",
     "price": 51000,
-    "stockQuantity": 10
+    "stockQuantity": 10,
+    "h1Title": "1.5 Feet Narmadeshwar Shivling with 3 Feet Jaladhari (150 kg, #31)",
+    "seoTitle": "1.5 Ft Narmadeshwar Shivling & 3 Ft Jaladhari (#31)",
+    "seoDescription": "Discover Piece #31: 150 kg 1.5 Feet Narmadeshwar Shivling with 3 Feet Jaladhari from Bakawan, MP. Sanctum centerpiece for temples & ashrams.",
+    "imageAlt": "Piece #31: 1.5 Feet Narmadeshwar Shivling with 3 Feet Jaladhari (150 kg) temple centerpiece from Bakawan",
+    "recommendedBlogSlug": "narmada-river-shivling-bakawan-history",
+    "recommendedBlogTitle": "Bakawan Narmada Stone Artisans & Temple Installations"
   },
   {
     "id": "product-32",
@@ -1243,8 +1417,8 @@ export const PRODUCTS: Product[] = [
     "weight": "250 kg",
     "markingType": "100% Natural River Stone",
     "jaladhariIncluded": true,
-    "shortDescription": "2 Feet Shivling with 2 Feet Jaladhari। वजन: 250 kg। मां नर्मदा से प्राप्त 100% प्राकृतिक स्वयंभू नर्मदेश्वर शिवलिंग।",
-    "fullDescription": "मां नर्मदा के पावन जल प्रवाह से प्राकृतिक रूप से निर्मित स्वयंभू नर्मदेश्वर शिवलिंग। बकावां (मध्य प्रदेश) से सीधे आपके गृह मंदिर हेतु। इस पर कोई कृत्रिम नक्काशी या रासायनिक पॉलिश नहीं है।",
+    "shortDescription": "Piece #32: Majestic 250 kg 2 Feet Narmadeshwar Shivling paired with a 2 Feet stone Jaladhari. Our largest public temple sanctum centerpiece, prepared in Bakawan for ashram & mandir trusts. पीस #32: विशाल सार्वजनिक मंदिर व ट्रस्ट शिवालय हेतु 250 किग्रा का 2 फीट नर्मदेश्वर शिवलिंग व 2 फीट जलधारी।",
+    "fullDescription": "Weighing 250 kg overall, Piece #32 pairs a towering 2 feet natural Narmada river Shivling with a massive 2 feet stone Jaladhari for public temple sanctums and trust installations. Dedicated freight and crating are coordinated personally by Keshrilal Patel. 250 किग्रा भार वाला यह 2 फीट का महाकाय बकावां शिवलिंग बड़े देवालयों व ट्रस्ट मंदिरों के लिए विशेष रूप से तैयार किया गया है।",
     "naturalCharacteristics": [
       "100% शुद्ध एवं प्राकृतिक नर्मदा नदी पाषाण",
       "नर्मदा नदी के जल प्रवाह से स्वाभाविक रूप से निर्मित चिकनी सतह",
@@ -1270,7 +1444,13 @@ export const PRODUCTS: Product[] = [
     "createdAt": "2026-08-19T09:17:24.836Z",
     "updatedAt": "2026-08-22T16:51:42.700Z",
     "price": 61000,
-    "stockQuantity": 5
+    "stockQuantity": 5,
+    "h1Title": "2 Feet Temple Narmadeshwar Shivling with 2 Feet Jaladhari (250 kg, #32)",
+    "seoTitle": "2 Ft Temple Narmadeshwar Shivling 2 Ft Jaladhari (#32)",
+    "seoDescription": "Order Piece #32: Monumental 250 kg 2 Feet Narmadeshwar Shivling with 2 Feet Jaladhari from Bakawan, MP. Crafted for public temple sanctums.",
+    "imageAlt": "Piece #32: 2 Feet Narmadeshwar Shivling with 2 Feet Jaladhari (250 kg) for public temples from Bakawan, MP",
+    "recommendedBlogSlug": "narmada-river-shivling-bakawan-history",
+    "recommendedBlogTitle": "Large Sanctum Shivlings from Bakawan, Madhya Pradesh"
   },
   {
     "id": "product-33",
@@ -1284,8 +1464,8 @@ export const PRODUCTS: Product[] = [
     "weight": "500 gram",
     "markingType": "100% Natural River Stone",
     "jaladhariIncluded": true,
-    "shortDescription": "4 Inch Akhand Shivling। वजन: 500 gram। मां नर्मदा से प्राप्त 100% प्राकृतिक स्वयंभू नर्मदेश्वर शिवलिंग।",
-    "fullDescription": "मां नर्मदा के पावन जल प्रवाह से प्राकृतिक रूप से निर्मित स्वयंभू नर्मदेश्वर शिवलिंग। बकावां (मध्य प्रदेश) से सीधे आपके गृह मंदिर हेतु। इस पर कोई कृत्रिम नक्काशी या रासायनिक पॉलिश नहीं है।",
+    "shortDescription": "Piece #33: Slender 500 gm 4 inch Akhand Narmadeshwar Shivling carved continuously from one unbroken Narmada river stone. Joint-free stability with lighter handling for home mandirs. पीस #33: बिना जोड़ के एक पाषाण से निर्मित हल्का 500 ग्राम वजन का 4 इंच अखंड नर्मदेश्वर शिवलिंग।",
+    "fullDescription": "Unlike heavier 2 kg Akhand blocks, Piece #33 provides a 4 inch height profile at a manageable 500 gm weight—ideal for wall-mounted or wooden home mandir shelves. Hand-finished in Bakawan and shipped inside foam-cushioned wooden boxes. केवल 500 ग्राम वजन होने के कारण 4 इंच का यह अखंड शिवलिंग घर के छोटे लकड़ी व मार्बल मंदिरों में सहजता से रखा जा सकता है।",
     "naturalCharacteristics": [
       "100% शुद्ध एवं प्राकृतिक नर्मदा नदी पाषाण",
       "नर्मदा नदी के जल प्रवाह से स्वाभाविक रूप से निर्मित चिकनी सतह",
@@ -1311,22 +1491,28 @@ export const PRODUCTS: Product[] = [
     "createdAt": "2026-08-19T09:17:24.836Z",
     "updatedAt": "2026-08-22T16:51:42.700Z",
     "price": 3100,
-    "stockQuantity": 10
+    "stockQuantity": 10,
+    "h1Title": "4 Inch Akhand Narmadeshwar Shivling – 500 gm Compact Single Stone (#33)",
+    "seoTitle": "4\" Akhand Narmadeshwar Shivling 500g Single Stone (#33)",
+    "seoDescription": "Buy Piece #33: Lighter 500 gm 4 inch Akhand Narmadeshwar Shivling carved from one natural Narmada stone in Bakawan, MP. Easy home handling.",
+    "imageAlt": "Piece #33: 4 Inch Akhand Narmadeshwar Shivling (500 gm) compact single-piece Narmada stone from Bakawan",
+    "recommendedBlogSlug": "how-to-choose-natural-narmadeshwar-shivling-for-home-temple",
+    "recommendedBlogTitle": "Choosing Akhand vs Two-Piece Shivlings for Home Mandir"
   },
   {
     "id": "product-34",
     "slug": "product-34",
     "collectionNumber": 1,
     "name": "1 Foot Narmada Stone Murti",
-"nameHindi": "1 फीट नर्मदा पाषाण मूर्ति (12 kg)",
-"category": "Narmada Stone Murti",
-"badge": "",
-"size": "1 ft Murti",
-"weight": "12 kg",
-"markingType": "100% Natural River Stone",
-"jaladhariIncluded": false,
-"shortDescription": "1 Foot Narmada Stone Murti। वजन: 12 kg। मां नर्मदा से प्राप्त 100% प्राकृतिक नर्मदा पाषाण मूर्ति।",
-"fullDescription": "मां नर्मदा के पावन जल प्रवाह से प्राप्त प्राकृतिक नर्मदा पाषाण से निर्मित 1 फुट की मूर्ति। वजन 12 kg। बकावां, मध्य प्रदेश से सीधे आपके गृह मंदिर या पूजा स्थल हेतु।",
+    "nameHindi": "1 फीट नर्मदा पाषाण मूर्ति (12 kg)",
+    "category": "Narmada Stone Murti",
+    "badge": "",
+    "size": "1 ft Murti",
+    "weight": "12 kg",
+    "markingType": "100% Natural River Stone",
+    "jaladhariIncluded": false,
+    "shortDescription": "Piece #34: 1 Foot sculpted Narmada Stone Murti weighing 12 kg, carved by Bakawan artisans from authentic river stone. Adds serene devotional presence to home altars and temple halls. पीस #34: बकावां के शिल्पकारों द्वारा प्राकृतिक नर्मदा पाषाण से निर्मित 12 किग्रा की 1 फीट पाषाण मूर्ति।",
+    "fullDescription": "Sculpted from solid Narmada river stone rather than synthetic resin or marble dust, Piece #34 measures 1 foot tall and weighs 12 kg. Packed securely inside a reinforced wooden box from Bakawan with WhatsApp video preview available. प्राकृतिक नर्मदा पाषाण से गढ़ी गई यह 12 किग्रा मूर्ति घर के मंदिर और देवालय के लिए दीर्घायु और सुंदर स्वरूप प्रदान करती है।",
     "naturalCharacteristics": [
       "100% शुद्ध एवं प्राकृतिक नर्मदा नदी पाषाण",
       "नर्मदा नदी के जल प्रवाह से स्वाभाविक रूप से निर्मित चिकनी सतह",
@@ -1352,7 +1538,13 @@ export const PRODUCTS: Product[] = [
     "createdAt": "2026-08-19T09:17:24.836Z",
     "updatedAt": "2026-08-22T16:51:42.700Z",
     "price": 21000,
-    "stockQuantity": 10
+    "stockQuantity": 10,
+    "h1Title": "1 Foot Hand-Carved Narmada Stone Murti (12 kg, Bakawan Craft #34)",
+    "seoTitle": "1 Ft Narmada Stone Murti 12 kg | Bakawan Craft (#34)",
+    "seoDescription": "Explore Piece #34: 1 Foot Narmada Stone Murti (12 kg) sculpted from natural Narmada river stone in Bakawan, MP. Packed in wooden box.",
+    "imageAlt": "Piece #34: 1 Foot Narmada Stone Murti (12 kg) crafted from natural Narmada river stone in Bakawan, MP",
+    "recommendedBlogSlug": "narmada-river-shivling-bakawan-history",
+    "recommendedBlogTitle": "Traditional Narmada River Stone Craft of Bakawan"
   },
   {
     "id": "product-35",
@@ -1366,8 +1558,8 @@ export const PRODUCTS: Product[] = [
     "weight": "4 kg",
     "markingType": "100% Natural River Stone",
     "jaladhariIncluded": true,
-    "shortDescription": "3 Inch Shivling Set with Brass Jaladhari। वजन: 4 kg। मां नर्मदा से प्राप्त 100% प्राकृतिक स्वयंभू नर्मदेश्वर शिवलिंग।",
-    "fullDescription": "मां नर्मदा के पावन जल प्रवाह से प्राकृतिक रूप से निर्मित स्वयंभू नर्मदेश्वर शिवलिंग। बकावां (मध्य प्रदेश) से सीधे आपके गृह मंदिर हेतु। इस पर कोई कृत्रिम नक्काशी या रासायनिक पॉलिश नहीं है।",
+    "shortDescription": "Piece #35: 4 kg family mandir set pairing a 3 inch Narmadeshwar Shivling with a heavy solid Brass Jaladhari. Chip-resistant metal base suited for daily Panchamrit and Shivratri worship. पीस #35: नित्य पंचामृत अभिषेक हेतु मजबूत पीतल जलधारी सहित 4 किग्रा का 3 इंच नर्मदेश्वर शिवलिंग सेट।",
+    "fullDescription": "Designed for households seeking the durability of brass alongside authentic Narmada stone, Piece #35 pairs a 3 inch Shivling with a solid brass Jaladhari weighing 4 kg combined. Clean golden metalwork accentuates natural river stone shades. शुद्ध व भारी पीतल जलधारी से सुसज्जित यह 3 इंच नर्मदेश्वर शिवलिंग सेट (4 किग्रा) गृह मंदिरों में अत्यंत लोकप्रिय है।",
     "naturalCharacteristics": [
       "100% शुद्ध एवं प्राकृतिक नर्मदा नदी पाषाण",
       "नर्मदा नदी के जल प्रवाह से स्वाभाविक रूप से निर्मित चिकनी सतह",
@@ -1393,22 +1585,28 @@ export const PRODUCTS: Product[] = [
     "createdAt": "2026-08-19T09:17:24.836Z",
     "updatedAt": "2026-08-22T16:51:42.700Z",
     "price": 4100,
-    "stockQuantity": 10
+    "stockQuantity": 10,
+    "h1Title": "3 Inch Narmadeshwar Shivling Set with Solid Brass Jaladhari (4 kg, #35)",
+    "seoTitle": "3\" Narmadeshwar Shivling & Brass Jaladhari 4 kg (#35)",
+    "seoDescription": "Buy Piece #35: 4 kg 3 inch Narmadeshwar Shivling Set paired with solid Brass Jaladhari from Bakawan, MP. Durable base for daily Panchamrit puja.",
+    "imageAlt": "Piece #35: 3 Inch Narmadeshwar Shivling Set with handcrafted Brass Jaladhari (4 kg) from Bakawan, MP",
+    "recommendedBlogSlug": "shivling-with-jaladhari-importance-placement",
+    "recommendedBlogTitle": "Brass vs Stone Jaladhari & Vastu Placement Rules"
   },
   {
     "id": "product-36",
     "slug": "product-36",
     "collectionNumber": 1,
     "name": "9 Inch Natural Stone Nandi Ji",
-"nameHindi": "9 इंच प्राकृतिक पाषाण नंदी जी (10 kg)",
-"category": "Natural Stone Nandi Ji",
-"badge": "",
-"size": "Nandiji 9 inch",
-"weight": "10 kg",
-"markingType": "100% Natural River Stone",
-"jaladhariIncluded": false,
-"shortDescription": "9 Inch Natural Stone Nandi Ji। वजन: 10 kg। मां नर्मदा से प्राप्त 100% प्राकृतिक नर्मदा पाषाण से निर्मित नंदी जी।",
-"fullDescription": "मां नर्मदा से प्राप्त प्राकृतिक नर्मदा पाषाण से निर्मित 9 इंच के नंदी जी। वजन 10 kg। बकावां, मध्य प्रदेश से सीधे आपके पूजा स्थल या गृह मंदिर हेतु।",
+    "nameHindi": "9 इंच प्राकृतिक पाषाण नंदी जी (10 kg)",
+    "category": "Natural Stone Nandi Ji",
+    "badge": "",
+    "size": "Nandiji 9 inch",
+    "weight": "10 kg",
+    "markingType": "100% Natural River Stone",
+    "jaladhariIncluded": false,
+    "shortDescription": "Piece #36: 10 kg 9 inch Natural Stone Nandi Ji sculpted from Narmada river stone in Bakawan, MP. Traditionally placed facing a 6 inch or larger Shivling in home and community temples. पीस #36: शिवलिंग के सम्मुख स्थापना हेतु प्राकृतिक नर्मदा पाषाण से निर्मित 10 किग्रा के 9 इंच नंदी जी।",
+    "fullDescription": "Hand-carved in Bakawan from the same natural Narmada quartzite used for our Shivlings, Piece #36 measures 9 inches and weighs 10 kg. Matches seamlessly with medium and large Shivling altars. बकावां शिल्पकारों द्वारा शुद्ध नर्मदा पाषाण से निर्मित 9 इंच के नंदी जी बड़े गृह व सार्वजनिक शिव मंदिरों के लिए आदर्श साथी विग्रह हैं।",
     "naturalCharacteristics": [
       "100% शुद्ध एवं प्राकृतिक नर्मदा नदी पाषाण",
       "नर्मदा नदी के जल प्रवाह से स्वाभाविक रूप से निर्मित चिकनी सतह",
@@ -1434,7 +1632,13 @@ export const PRODUCTS: Product[] = [
     "createdAt": "2026-08-19T09:17:24.836Z",
     "updatedAt": "2026-08-22T16:51:42.700Z",
     "price": 5100,
-    "stockQuantity": 1
+    "stockQuantity": 1,
+    "h1Title": "9 Inch Natural Narmada Stone Nandi Ji Sculpture (10 kg, #36)",
+    "seoTitle": "9\" Natural Narmada Stone Nandi Ji 10 kg Temple (#36)",
+    "seoDescription": "Shop Piece #36: 10 kg 9 inch Natural Stone Nandi Ji carved from Narmada river quartzite in Bakawan, MP. Companion idol for temple Shivlings.",
+    "imageAlt": "Piece #36: 9 Inch Natural Narmada Stone Nandi Ji sculpture (10 kg) carved in Bakawan, Madhya Pradesh",
+    "recommendedBlogSlug": "shivling-with-jaladhari-importance-placement",
+    "recommendedBlogTitle": "Traditional Placement of Nandi Ji & Shivling Jaladhari"
   },
   {
     "id": "product-37",
@@ -1448,8 +1652,8 @@ export const PRODUCTS: Product[] = [
     "weight": "500 gram",
     "markingType": "100% Natural River Stone",
     "jaladhariIncluded": true,
-    "shortDescription": "2 Inch Akhand Shivling। वजन: 500 gram। मां नर्मदा से प्राप्त 100% प्राकृतिक स्वयंभू नर्मदेश्वर शिवलिंग।",
-    "fullDescription": "मां नर्मदा के पावन जल प्रवाह से प्राकृतिक रूप से निर्मित स्वयंभू नर्मदेश्वर शिवलिंग। बकावां (मध्य प्रदेश) से सीधे आपके गृह मंदिर हेतु। इस पर कोई कृत्रिम नक्काशी या रासायनिक पॉलिश नहीं है।",
+    "shortDescription": "Piece #37: Compact 500 gm 2 inch Akhand Narmadeshwar Shivling sculpted from a single Narmada stone without joints. Fits easily on small personal altars and daily family puja shelves. पीस #37: छोटे गृह मंदिर हेतु एक ही पाषाण से निर्मित 500 ग्राम का 2 इंच अखंड नर्मदेश्वर शिवलिंग।",
+    "fullDescription": "Ideal for compact wooden temples where stability matters, Piece #37 integrates a 2 inch Shivling and stone Jaladhari into one solid 500 gm natural Narmada rock. Request live WhatsApp photos from Bakawan before shipping. एकल पाषाण संरचना वाला यह 2 इंच अखंड शिवलिंग (500 ग्राम) छोटे घर व फ्लैट के पूजा स्थान में बिना खिसके स्थिर रहता है।",
     "naturalCharacteristics": [
       "100% शुद्ध एवं प्राकृतिक नर्मदा नदी पाषाण",
       "नर्मदा नदी के जल प्रवाह से स्वाभाविक रूप से निर्मित चिकनी सतह",
@@ -1475,7 +1679,13 @@ export const PRODUCTS: Product[] = [
     "createdAt": "2026-08-19T09:17:24.836Z",
     "updatedAt": "2026-08-22T16:51:42.700Z",
     "price": 1500,
-    "stockQuantity": 2
+    "stockQuantity": 2,
+    "h1Title": "2 Inch Akhand Narmadeshwar Shivling – Single-Piece 500 gm Stone (#37)",
+    "seoTitle": "2\" Akhand Narmadeshwar Shivling 500g Bakawan MP (#37)",
+    "seoDescription": "Order Piece #37: Compact 500 gm 2 inch Akhand Narmadeshwar Shivling crafted from one Narmada river stone in Bakawan, MP. For small home altars.",
+    "imageAlt": "Piece #37: 2 Inch Akhand Narmadeshwar Shivling (500 gm) carved from single natural Narmada stone in Bakawan",
+    "recommendedBlogSlug": "how-to-choose-natural-narmadeshwar-shivling-for-home-temple",
+    "recommendedBlogTitle": "Choosing Compact Home Sizes & Akhand Shivlings"
   },
   {
     "id": "product-39",
@@ -1489,8 +1699,8 @@ export const PRODUCTS: Product[] = [
     "weight": "10 kg",
     "markingType": "100% Natural River Stone",
     "jaladhariIncluded": true,
-    "shortDescription": "6 Inch Shivling with 12 Inch Jaladhari। वजन: 10 kg। मां नर्मदा से प्राप्त 100% प्राकृतिक स्वयंभू नर्मदेश्वर शिवलिंग।",
-    "fullDescription": "मां नर्मदा के पावन जल प्रवाह से प्राकृतिक रूप से निर्मित स्वयंभू नर्मदेश्वर शिवलिंग। बकावां (मध्य प्रदेश) से सीधे आपके गृह मंदिर हेतु। इस पर कोई कृत्रिम नक्काशी या रासायनिक पॉलिश नहीं है।",
+    "shortDescription": "Piece #39: Authentic 10 kg Narmadeshwar Shivling from Bakawan (6 inch) paired with a 12 inch stone Jaladhari. Well proportioned for spacious pooja ghars and revered devotee gifts. पीस #39: बकावां से सीधे 10 किग्रा का 6 इंच नर्मदेश्वर शिवलिंग और 12 इंच पाषाण जलधारी—विस्तृत पूजा घर हेतु।",
+    "fullDescription": "Direct from Village Bakawan (District Khargone, MP), Piece #39 presents a hand-finished 6 inch natural river Shivling and 12 inch stone Jaladhari totaling 10 kg. Shipped safely nationwide in foam-lined wooden boxes. खरगोन जिले के बकावां शिल्पग्राम से प्राप्त यह 10 किग्रा शिवलिंग सेट विस्तृत पारिवारिक मंदिरों के लिए अत्यंत उपयुक्त है।",
     "naturalCharacteristics": [
       "100% शुद्ध एवं प्राकृतिक नर्मदा नदी पाषाण",
       "नर्मदा नदी के जल प्रवाह से स्वाभाविक रूप से निर्मित चिकनी सतह",
@@ -1516,7 +1726,13 @@ export const PRODUCTS: Product[] = [
     "createdAt": "2026-08-19T09:17:24.836Z",
     "updatedAt": "2026-08-22T16:51:42.700Z",
     "price": 5000,
-    "stockQuantity": 1
+    "stockQuantity": 1,
+    "h1Title": "6 Inch Narmadeshwar Shivling from Bakawan with 12 Inch Jaladhari (10 kg, #39)",
+    "seoTitle": "6\" Narmadeshwar Shivling from Bakawan 12\" Base (#39)",
+    "seoDescription": "Buy Piece #39: 10 kg Narmadeshwar Shivling from Bakawan (6 inch) with 12 inch stone Jaladhari. Authentic MP stone for pooja ghars & gifting.",
+    "imageAlt": "Piece #39: 6 Inch Narmadeshwar Shivling from Bakawan with 12 Inch Jaladhari (10 kg), Madhya Pradesh",
+    "recommendedBlogSlug": "narmada-river-shivling-bakawan-history",
+    "recommendedBlogTitle": "Bakawan Shivling Tradition & Narmada River Heritage"
   },
   {
     "id": "product-40",
@@ -1530,8 +1746,8 @@ export const PRODUCTS: Product[] = [
     "weight": "10 kg",
     "markingType": "100% Natural River Stone",
     "jaladhariIncluded": true,
-    "shortDescription": "6 Inch Shivling with 12 Inch Jaladhari। वजन: 10 kg। मां नर्मदा से प्राप्त 100% प्राकृतिक स्वयंभू नर्मदेश्वर शिवलिंग।",
-    "fullDescription": "मां नर्मदा के पावन जल प्रवाह से प्राकृतिक रूप से निर्मित स्वयंभू नर्मदेश्वर शिवलिंग। बकावां (मध्य प्रदेश) से सीधे आपके गृह मंदिर हेतु। इस पर कोई कृत्रिम नक्काशी या रासायनिक पॉलिश नहीं है।",
+    "shortDescription": "Piece #40: Lasting 10 kg 6 inch Original Narmadeshwar Shivling paired with a 12 inch stone Jaladhari. Crafted in Bakawan for main home temples, milestone anniversaries, and lifelong worship. पीस #40: आजीवन साधना, मुख्य गृह मंदिर व विशेष वर्षगांठ भेंट हेतु 10 किग्रा का 6 इंच असली नर्मदेश्वर शिवलिंग।",
+    "fullDescription": "Closing our 38-piece Bakawan collection, Piece #40 matches a smooth 6 inch Narmada river stone with a 12 inch channeled stone Jaladhari weighing 10 kg. Every piece is photographed individually and backed by personal WhatsApp support on +91 9301531448. हमारे प्रामाणिक संग्रह का यह 10 किग्रा सेट बकावां की पारंपरिक कारीगरी और आजीवन नित्य उपासना के लिए समर्पित है।",
     "naturalCharacteristics": [
       "100% शुद्ध एवं प्राकृतिक नर्मदा नदी पाषाण",
       "नर्मदा नदी के जल प्रवाह से स्वाभाविक रूप से निर्मित चिकनी सतह",
@@ -1557,6 +1773,12 @@ export const PRODUCTS: Product[] = [
     "createdAt": "2026-08-19T09:17:24.836Z",
     "updatedAt": "2026-08-22T16:51:42.700Z",
     "price": 5000,
-    "stockQuantity": 1
+    "stockQuantity": 1,
+    "h1Title": "6 Inch Original Narmadeshwar Shivling with 12 Inch Jaladhari (10 kg, #40)",
+    "seoTitle": "6\" Original Narmadeshwar Shivling 12\" Jaladhari (#40)",
+    "seoDescription": "Shop Piece #40: 10 kg 6 inch Original Narmadeshwar Shivling with 12 inch Jaladhari from Bakawan, MP. For main home temples & lifelong worship.",
+    "imageAlt": "Piece #40: 6 Inch Original Narmadeshwar Shivling with 12 Inch Jaladhari (10 kg) from Bakawan, Madhya Pradesh",
+    "recommendedBlogSlug": "what-is-narmadeshwar-shivling",
+    "recommendedBlogTitle": "Complete Guide to Original Narmadeshwar Shivlings"
   }
 ];
