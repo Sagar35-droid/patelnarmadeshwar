@@ -67,7 +67,7 @@ export const BlogDetailPage: React.FC<BlogDetailPageProps> = ({ slug }) => {
             },
             {
               hreflang: 'x-default',
-              href: `${SITE_URL}/blog/how-to-choose-natural-narmadeshwar-shivling-for-home-temple`
+              href: isHindi ? `${SITE_URL}${post.alternateUrlPath}` : `${SITE_URL}${canonicalPath}`
             }
           ]
         : undefined;
@@ -838,15 +838,15 @@ export const BlogDetailPage: React.FC<BlogDetailPageProps> = ({ slug }) => {
         {/* Bottom Navigation Links */}
         <div className="pt-6 border-t border-[#C5A059]/20 flex items-center justify-between">
           <a
-            href={getCanonicalUrl('/blog')}
+            href={getCanonicalUrl(post.language === 'hi' ? '/hi/blog' : '/blog')}
             onClick={(e) => {
               e.preventDefault();
-              navigate('/blog');
+              navigate(post.language === 'hi' ? '/hi/blog' : '/blog');
             }}
             className="inline-flex items-center gap-1.5 text-xs font-bold text-stone-300 hover:text-[#C5A059] transition-colors"
           >
             <ArrowLeft className="w-4 h-4" />
-            <span>Back to All Articles</span>
+            <span>{post.language === 'hi' ? 'सभी हिंदी लेख देखें' : 'Back to All Articles'}</span>
           </a>
           <a
             href={getCanonicalUrl('/products')}

@@ -17,8 +17,17 @@ export const AboutPage: React.FC = () => {
 
   useEffect(() => {
     updatePageSEO({
-      title: 'About Authentic Narmadeshwar Shivling | Bakawan, Barwaha, MP',
-      description: 'Learn about Natural Narmadeshwar Shivling origin from the Narmada River in Bakawan (Barwaha, Khargone, MP), Omkareshwar Jyotirlinga heritage, and authentic river stone features.',
+      title: 'About Authentic Narmadeshwar | Bakawan Shivling & Heritage, MP',
+      description: 'Discover the Bakawan Shivling heritage (बकावा शिवलिंग) along the Narmada River in Barwaha, Khargone, MP. Meet founder Keshrilal Patel and explore natural Shivling & Jaladhari sets.',
+      keywords: [
+        'Bakawan Shivling',
+        'बकावा शिवलिंग',
+        'बकावां नर्मदेश्वर शिवलिंग',
+        'Original Narmadeshwar Shivling',
+        'Natural Narmada Shivling',
+        'Narmadeshwar Shivling Jaladhari',
+        'Keshrilal Patel Authentic Narmadeshwar'
+      ],
       canonicalPath: '/about',
       webPageType: 'AboutPage',
       breadcrumbs: [
@@ -116,14 +125,33 @@ export const AboutPage: React.FC = () => {
           <div className="space-y-3 text-[#2D2D2D] text-xs sm:text-base leading-relaxed">
             <p>
               <strong>{BUSINESS_CONFIG.name}</strong> is founded and led by{' '}
-              <strong>{BUSINESS_CONFIG.ownerName}</strong> in <strong>Bakawan, Madhya Pradesh, India</strong>.
-              Rooted along the sacred Narmada River, the initiative focuses exclusively on sourcing and offering
-              authentic Natural Narmadeshwar Shivlings formed naturally in the Narmada riverbed.
+              <strong>{BUSINESS_CONFIG.ownerName}</strong> in <strong>Village Bakawan, Tehsil Barwaha, District Khargone, Madhya Pradesh (451113)</strong>.
+              Situated near Omkareshwar along the sacred Narmada River, Bakawan (popularly searched by devotees as <em>Bakawa Shivling</em> / <em>बकावा शिवलिंग</em>) is India&apos;s historic village dedicated to sourcing and hand-finishing genuine{' '}
+              <a
+                href={getCanonicalUrl('/products')}
+                onClick={(e) => {
+                  e.preventDefault();
+                  navigate('/products');
+                }}
+                className="text-[#8B6508] font-semibold underline underline-offset-4 hover:text-[#5C4205]"
+              >
+                Original Narmadeshwar Shivlings
+              </a>{' '}
+              from natural Narmada riverbed stones.
             </p>
             <p>
-              Every stone is selected with care for natural form, genuine river-stone texture, accurate weight and
-              dimensions, and transparent presentation before dispatch—including direct video/photo previews and
-              personal guidance on WhatsApp to ensure complete clarity and devotee trust.
+              Every stone is evaluated individually for natural river-stone density, embedded mineral markings (such as Janeyu, Tilak, and Surya lines), accurate gram/kilogram weight, and separate{' '}
+              <a
+                href={getCanonicalUrl('/products?category=shivling-jaladhari')}
+                onClick={(e) => {
+                  e.preventDefault();
+                  navigate('/products?category=shivling-jaladhari');
+                }}
+                className="text-[#8B6508] font-semibold underline underline-offset-4 hover:text-[#5C4205]"
+              >
+                Narmadeshwar Shivling Jaladhari
+              </a>{' '}
+              dimensions. Before cushioned wooden-box dispatch, devotees can inspect their exact chosen piece through live photos or video previews on WhatsApp.
             </p>
           </div>
 
@@ -510,12 +538,102 @@ export const AboutPage: React.FC = () => {
 
         </div>
 
+        {/* Explore Categories & Popular Natural Pieces (Internal SEO Links) */}
+        <section className="bg-white p-6 sm:p-8 rounded-2xl border border-[#C5A059]/30 shadow-sm space-y-6">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#C5A059]/20 pb-3">
+            <div>
+              <span className="text-[11px] font-bold uppercase tracking-wider text-[#8B6508] block">
+                Direct from Bakawan · बकावा शिवलिंग संग्रह
+              </span>
+              <h2 className="text-xl sm:text-2xl font-serif font-bold text-[#1A1A1A]">
+                Explore Natural Narmadeshwar Shivling Categories &amp; Sizes
+              </h2>
+            </div>
+            <a
+              href={getCanonicalUrl('/products')}
+              onClick={(e) => {
+                e.preventDefault();
+                navigate('/products');
+              }}
+              className="text-xs font-bold text-[#8B6508] hover:underline inline-flex items-center gap-1"
+            >
+              <span>View All 38 Pieces</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </a>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+            {[
+              {
+                path: '/products?category=shivling-jaladhari',
+                title: 'Shivling with Stone Jaladhari',
+                desc: 'Paired 1.5" to 2 ft natural Narmada Shivlings with hand-fitted stone Jaladharis.'
+              },
+              {
+                path: '/products?category=akhand-shivling',
+                title: 'Akhand Narmadeshwar Shivling',
+                desc: 'Single-piece continuous Narmada stone Shivling & Jaladhari without any joints.'
+              },
+              {
+                path: '/products?category=brass-puja-sets',
+                title: 'Brass Jaladhari & Puja Sets',
+                desc: 'Natural Narmada Shivling sets paired with handcrafted solid brass Jaladhari.'
+              },
+              {
+                path: '/products?category=nandi-murti',
+                title: 'Nandi Ji & Stone Murtis',
+                desc: 'Hand-sculpted Bakawan Narmada river stone Nandi Ji & sacred deity sculptures.'
+              }
+            ].map((cat) => (
+              <a
+                key={cat.path}
+                href={getCanonicalUrl(cat.path)}
+                onClick={(e) => {
+                  e.preventDefault();
+                  navigate(cat.path);
+                }}
+                className="p-4 rounded-xl bg-[#FCFAF7] border border-[#C5A059]/25 hover:border-[#C5A059] transition-all block group"
+              >
+                <h3 className="text-sm font-serif font-bold text-[#1A1A1A] group-hover:text-[#8B6508] mb-1">
+                  {cat.title} →
+                </h3>
+                <p className="text-xs text-stone-600 leading-relaxed">{cat.desc}</p>
+              </a>
+            ))}
+          </div>
+
+          <div className="pt-2 border-t border-[#C5A059]/15 flex flex-wrap items-center gap-2.5 text-xs">
+            <span className="font-bold text-[#1A1A1A] mr-1">Popular Bakawan Pieces:</span>
+            {[
+              { path: '/products/product-1', label: '1.5" Shivling + 3" Jaladhari (#1)' },
+              { path: '/products/product-3', label: '2" Shivling + 4" Jaladhari (#3)' },
+              { path: '/products/product-6', label: '4" Akhand Shivling (#6)' },
+              { path: '/products/product-13', label: '4" Shivling + 8" Jaladhari (#13)' },
+              { path: '/products/product-35', label: '3" Brass Jaladhari Set (#35)' },
+              { path: '/products?size=compact-home', label: 'Home Mandir Sizes' },
+              { path: '/products?size=temple-ashram', label: 'Temple & Ashram Sizes' }
+            ].map((lnk) => (
+              <a
+                key={lnk.path}
+                href={getCanonicalUrl(lnk.path)}
+                onClick={(e) => {
+                  e.preventDefault();
+                  navigate(lnk.path);
+                }}
+                className="px-3 py-1.5 rounded-lg bg-[#F3EFE9] hover:bg-[#1A1A1A] text-[#1A1A1A] hover:text-[#C5A059] border border-[#C5A059]/25 font-semibold transition-colors"
+              >
+                {lnk.label}
+              </a>
+            ))}
+          </div>
+        </section>
+
         {/* Related Articles */}
         <section className="bg-white p-6 sm:p-8 rounded-2xl border border-[#C5A059]/30 shadow-sm space-y-5">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#C5A059]/20 pb-3">
             <h2 className="text-xl sm:text-2xl font-serif font-bold text-[#1A1A1A] flex items-center gap-2">
               <BookOpen className="w-5 h-5 text-[#C5A059]" />
-              <span>Related Articles</span>
+              <span>Related Articles &amp; Hindi Guides</span>
             </h2>
             <a
               href={getCanonicalUrl('/blog')}
@@ -543,6 +661,51 @@ export const AboutPage: React.FC = () => {
               </h3>
               <p className="text-xs text-stone-600 leading-relaxed">
                 Complete guide to Natural Narmada Shivling formation, sizing, Jaladhari pairing, and care.
+              </p>
+            </a>
+            <a
+              href={getCanonicalUrl('/hi/blog/asli-narmadeshwar-shivling-ki-pahchan-kaise-kare')}
+              onClick={(e) => {
+                e.preventDefault();
+                navigate('/hi/blog/asli-narmadeshwar-shivling-ki-pahchan-kaise-kare');
+              }}
+              className="p-4 rounded-xl bg-[#FCFAF7] border border-[#C5A059]/25 hover:border-[#C5A059] transition-all block group"
+            >
+              <h3 className="text-sm font-serif font-bold text-[#1A1A1A] group-hover:text-[#8B6508] mb-1">
+                असली नर्मदेश्वर शिवलिंग की पहचान कैसे करें? →
+              </h3>
+              <p className="text-xs text-stone-600 leading-relaxed">
+                बकावां नर्मदा पाषाण का वजन, शीतल स्पर्श, जनेऊ-तिलक व असली बनाम कृत्रिम जांच के नियम।
+              </p>
+            </a>
+            <a
+              href={getCanonicalUrl('/hi/blog/ghar-ke-liye-kaun-sa-narmadeshwar-shivling-sahi-hai')}
+              onClick={(e) => {
+                e.preventDefault();
+                navigate('/hi/blog/ghar-ke-liye-kaun-sa-narmadeshwar-shivling-sahi-hai');
+              }}
+              className="p-4 rounded-xl bg-[#FCFAF7] border border-[#C5A059]/25 hover:border-[#C5A059] transition-all block group"
+            >
+              <h3 className="text-sm font-serif font-bold text-[#1A1A1A] group-hover:text-[#8B6508] mb-1">
+                घर के लिए कौन सा नर्मदेश्वर शिवलिंग सही है? →
+              </h3>
+              <p className="text-xs text-stone-600 leading-relaxed">
+                घर के मंदिर हेतु अंगुष्ठ प्रमाण आकार (1.5 से 4 इंच), अखंड एवं पीतल जलाधारी चयन गाइड।
+              </p>
+            </a>
+            <a
+              href={getCanonicalUrl('/hi/blog/shivling-ki-jaladhari-kis-disha-mein-rakhen')}
+              onClick={(e) => {
+                e.preventDefault();
+                navigate('/hi/blog/shivling-ki-jaladhari-kis-disha-mein-rakhen');
+              }}
+              className="p-4 rounded-xl bg-[#FCFAF7] border border-[#C5A059]/25 hover:border-[#C5A059] transition-all block group"
+            >
+              <h3 className="text-sm font-serif font-bold text-[#1A1A1A] group-hover:text-[#8B6508] mb-1">
+                शिवलिंग की जलाधारी किस दिशा में रखें? →
+              </h3>
+              <p className="text-xs text-stone-600 leading-relaxed">
+                उत्तर व पूर्व सोम सूत्र वास्तु नियम, पूजा करते समय मुख की दिशा और जलाधारी अनुपात।
               </p>
             </a>
             <a

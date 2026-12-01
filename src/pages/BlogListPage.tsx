@@ -63,13 +63,17 @@ export const BlogListPage: React.FC = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, [isHindiRoute]);
 
-  const categories = ['All', ...Array.from(new Set(BLOG_POSTS.map((p) => p.category)))];
+  const orderedPosts = isHindiRoute
+    ? [...BLOG_POSTS].sort((a, b) => (a.language === 'hi' ? -1 : 1) - (b.language === 'hi' ? -1 : 1))
+    : BLOG_POSTS;
+
+  const categories = ['All', ...Array.from(new Set(orderedPosts.map((p) => p.category)))];
   const pillarPost = BLOG_POSTS.find((p) => p.isPillar) || BLOG_POSTS[0];
 
   const filteredPosts =
     selectedCategory === 'All'
-      ? BLOG_POSTS
-      : BLOG_POSTS.filter((p) => p.category === selectedCategory);
+      ? orderedPosts
+      : orderedPosts.filter((p) => p.category === selectedCategory);
 
   const whatsappUrl = getGeneralWhatsAppLink(
     'Namaste! I explored your Sacred Knowledge guides and would like guidance on choosing an Authentic Narmadeshwar Shivling.'

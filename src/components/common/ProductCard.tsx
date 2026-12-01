@@ -5,6 +5,7 @@ import { useCart } from '../../context/CartContext';
 import { getCanonicalUrl } from '../../config/seoConfig';
 import { getPricingDetails, formatPrice } from '../../utils/pricing';
 import { getProductWhatsAppLink, trackWhatsAppConversion } from '../../utils/whatsapp';
+import { parseProductDimensions } from '../../utils/productCategories';
 import { MessageCircle, ArrowRight, ShoppingBag, Check } from 'lucide-react';
 
 interface ProductCardProps {
@@ -101,25 +102,43 @@ export const ProductCard: React.FC<ProductCardProps> = ({
             )}
           </div>
 
-          {/* Size & Weight Grid */}
-          <div className="grid grid-cols-2 gap-1.5 sm:gap-2 text-[11px] sm:text-xs text-stone-600 bg-[#FCFAF7] p-2 sm:p-2.5 rounded-xl my-2.5 border border-[#C5A059]/15">
-            <div>
-              <span className="text-stone-500 block text-[9px] sm:text-[10px] uppercase tracking-wider font-semibold">
-                Dimensions
-              </span>
-              <span className="font-bold text-[#1A1A1A] truncate block">
-                {product.size.split('+')[0].trim()}
-              </span>
-            </div>
-            <div>
-              <span className="text-stone-500 block text-[9px] sm:text-[10px] uppercase tracking-wider font-semibold">
-                Weight
-              </span>
-              <span className="font-bold text-[#1A1A1A] truncate block tabular-nums">
-                {product.weight}
-              </span>
-            </div>
-          </div>
+          {/* Distinct Shivling, Jaladhari & Weight Grid */}
+          {(() => {
+            const dims = parseProductDimensions(product);
+            const hasSeparateJaladhari = !dims.jaladhariDimension.startsWith('Not Included');
+            return (
+              <div className="bg-[#FCFAF7] p-2 sm:p-2.5 rounded-xl my-2.5 border border-[#C5A059]/15 space-y-1.5 text-[11px] sm:text-xs text-stone-600">
+                <div className="grid grid-cols-2 gap-1.5 sm:gap-2">
+                  <div>
+                    <span className="text-stone-500 block text-[9px] sm:text-[10px] uppercase tracking-wider font-semibold">
+                      Shivling Size
+                    </span>
+                    <span className="font-bold text-[#1A1A1A] truncate block tabular-nums">
+                      {dims.shivlingDimension}
+                    </span>
+                  </div>
+                  <div>
+                    <span className="text-stone-500 block text-[9px] sm:text-[10px] uppercase tracking-wider font-semibold">
+                      Weight
+                    </span>
+                    <span className="font-bold text-[#1A1A1A] truncate block tabular-nums">
+                      {product.weight}
+                    </span>
+                  </div>
+                </div>
+                {hasSeparateJaladhari && (
+                  <div className="pt-1 border-t border-[#C5A059]/15">
+                    <span className="text-stone-500 text-[9px] sm:text-[10px] uppercase tracking-wider font-semibold">
+                      Jaladhari:{' '}
+                    </span>
+                    <span className="font-semibold text-[#1A1A1A] tabular-nums">
+                      {dims.jaladhariDimension}
+                    </span>
+                  </div>
+                )}
+              </div>
+            );
+          })()}
 
           {!hideTitle && (
             <p className="text-xs text-stone-600 line-clamp-2 leading-relaxed mb-3">

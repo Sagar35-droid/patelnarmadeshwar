@@ -23,6 +23,8 @@ export interface ProductSchemaData {
   inStock: boolean;
   category?: string;
   size?: string;
+  shivlingDimension?: string;
+  jaladhariDimension?: string;
   weight?: string;
   ratingValue?: number;
   reviewCount?: number;
@@ -397,6 +399,36 @@ export function updatePageSEO({
     if (weightSchema) {
       productSchema.weight = weightSchema;
     }
+
+    const additionalProps: Array<{ '@type': string; name: string; value: string }> = [
+      {
+        '@type': 'PropertyValue',
+        name: 'Origin',
+        value: 'Narmada River, Bakawan, Tehsil Barwaha, District Khargone, Madhya Pradesh, India'
+      }
+    ];
+    if (productData.shivlingDimension) {
+      additionalProps.push({
+        '@type': 'PropertyValue',
+        name: 'Shivling Dimensions',
+        value: productData.shivlingDimension
+      });
+    }
+    if (productData.jaladhariDimension) {
+      additionalProps.push({
+        '@type': 'PropertyValue',
+        name: 'Jaladhari Dimensions',
+        value: productData.jaladhariDimension
+      });
+    }
+    if (productData.weight) {
+      additionalProps.push({
+        '@type': 'PropertyValue',
+        name: 'Measured Weight',
+        value: productData.weight
+      });
+    }
+    productSchema.additionalProperty = additionalProps;
 
     // Only include aggregateRating if real verified reviewCount > 0 is explicitly supplied
     if (productData.reviewCount && productData.reviewCount > 0 && productData.ratingValue) {

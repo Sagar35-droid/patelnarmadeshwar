@@ -61,12 +61,16 @@ export const ProductsPage: React.FC = () => {
 
   useEffect(() => {
     updatePageSEO({
-      title: 'Narmadeshwar Shivling Collection | Prices & Sizes | Authentic Narmadeshwar',
+      title: 'Original Narmadeshwar Shivling & Jaladhari Collection | Authentic Narmadeshwar',
       description:
-        'Explore all 38 natural Narmadeshwar Shivlings, Jaladhari bases, Akhand Shivlings and Nandi Ji statues from Bakawan, Madhya Pradesh. Measured weights, sizes & worldwide delivery.',
+        'Browse 38 natural Narmadeshwar Shivlings, Narmadeshwar Shivling Jaladhari sets, Akhand Shivlings and Nandi Ji from Bakawan, MP (बकावा शिवलिंग) with exact dimensions & weights.',
       keywords: [
+        'Original Narmadeshwar Shivling',
+        'Natural Narmada Shivling',
+        'Bakawan Shivling',
+        'बकावा शिवलिंग',
+        'Narmadeshwar Shivling Jaladhari',
         'Narmadeshwar Shivling',
-        'Narmada Shivling',
         'Narmadeshwar Shivling online',
         'Narmadeshwar Shivling price',
         'Shivling with Jaladhari',
@@ -74,10 +78,7 @@ export const ProductsPage: React.FC = () => {
         'Akhand Shivling',
         'Shivling for home',
         'Natural Narmadeshwar Shivling',
-        'Original Narmadeshwar Shivling',
         'buy Narmadeshwar Shivling',
-        'Bakawan Shivling',
-        'Shivling online India',
         'शिवलिंग',
         'नर्मदेश्वर शिवलिंग',
         'नर्मदा शिवलिंग',

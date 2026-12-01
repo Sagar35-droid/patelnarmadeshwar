@@ -66,14 +66,17 @@ export function toInternalPath(pathOrUrl: string): string | null {
 export const DEFAULT_SEO = {
   siteName: 'Authentic Narmadeshwar',
   brandAlternateName: BUSINESS_CONFIG.name,
-  defaultTitle: 'Authentic Narmadeshwar Shivling | Natural Narmada Stone',
+  defaultTitle: 'Original Narmadeshwar Shivling | Natural Narmada Stone, Bakawan',
   defaultDescription:
-    'Explore natural Narmadeshwar Shivlings, Jaladhari bases and puja sets from Bakawan, Madhya Pradesh. Measured weights, wooden packing & worldwide delivery.',
+    'Shop Original Narmadeshwar Shivling & Jaladhari sets from Bakawan, Madhya Pradesh. Natural Narmada river stone Shivlings (बकावा शिवलिंग) with measured weights.',
   defaultKeywords: [
-    'Narmadeshwar Shivling',
     'Original Narmadeshwar Shivling',
+    'Natural Narmada Shivling',
+    'Bakawan Shivling',
+    'बकावा शिवलिंग',
+    'Narmadeshwar Shivling Jaladhari',
+    'Narmadeshwar Shivling',
     'Authentic Narmadeshwar Shivling',
-    'Narmada Shivling',
     'Natural Narmadeshwar Shivling',
     'Narmadeshwar Shivling online',
     'Narmadeshwar Shivling price',
@@ -82,7 +85,6 @@ export const DEFAULT_SEO = {
     'Akhand Shivling',
     'Narmadeshwar Shivling for home temple',
     'Narmadeshwar Shivling Bakawan',
-    'Bakawan Shivling',
     'Narmadeshwar Shivling Madhya Pradesh',
     'नर्मदेश्वर शिवलिंग',
     'प्राकृतिक नर्मदेश्वर शिवलिंग',
@@ -93,6 +95,6 @@ export const DEFAULT_SEO = {
     'अखंड नर्मदेश्वर शिवलिंग',
     'बकावां नर्मदेश्वर शिवलिंग'
   ],
-  defaultImage: `${SITE_URL}/images/products/product-1.jpeg`,
+  defaultImage: `${SITE_URL}/images/showcase/hero-shivling.jpg`,
   locale: 'en_IN',
 };

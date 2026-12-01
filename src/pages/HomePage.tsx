@@ -33,19 +33,21 @@ export const HomePage: React.FC = () => {
     }));
 
     updatePageSEO({
-      title: 'Authentic Narmadeshwar Shivling | Natural Narmada Stone',
-      description: 'Explore natural Narmadeshwar Shivlings, Jaladhari bases and puja sets from Bakawan, Madhya Pradesh. Measured weights, wooden packing & worldwide delivery.',
+      title: 'Original Narmadeshwar Shivling | Natural Narmada Stone, Bakawan',
+      description: 'Shop Original Narmadeshwar Shivling & Jaladhari sets from Bakawan, Madhya Pradesh. Natural Narmada river stone Shivlings (बकावा शिवलिंग) with measured weights.',
       keywords: [
-        'Narmadeshwar Shivling',
         'Original Narmadeshwar Shivling',
         'Natural Narmada Shivling',
+        'Bakawan Shivling',
+        'बकावा शिवलिंग',
+        'Narmadeshwar Shivling Jaladhari',
+        'Narmadeshwar Shivling',
         'Narmadeshwar Shivling from Bakawan',
         'Buy Original Narmadeshwar Shivling Online',
         'Narmadeshwar Shivling with Jaladhari',
         'Natural Narmada Stone Shivling',
         'Narmadeshwar Shivling for home temple',
         'Narmadeshwar Shivling price',
-        'Bakawan Shivling',
         'शिवलिंग',
         'नर्मदेश्वर शिवलिंग',
         'नर्मदा शिवलिंग',

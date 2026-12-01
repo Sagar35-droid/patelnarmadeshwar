@@ -73,9 +73,14 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({ productId 
 
     const itemNum = product.id.replace('product-', '');
     const pieceLabel = `#${itemNum}`;
+    const dims = parseProductDimensions(product);
 
     const cleanTitle = `${product.name} (${pieceLabel}, ${product.weight}) | Authentic Narmadeshwar`;
-    const cleanDesc = `Buy ${product.name} (${pieceLabel}, ${product.weight}) at ₹${pricing.sellingPrice}. ${productType} from Narmada River, Bakawan, MP. Worldwide delivery.`;
+    const cleanDesc = dims.jaladhariDimension.startsWith('Not Included')
+      ? `Natural Narmada Stone ${product.name} (${pieceLabel}): Size ${dims.shivlingDimension}, Weight ${product.weight}, ₹${pricing.sellingPrice}. Handcrafted in Bakawan, MP.`
+      : dims.jaladhariDimension.includes('Akhand')
+      ? `Original Bakawan Shivling ${pieceLabel}: ${dims.shivlingDimension} with single-piece stone Jaladhari, ${product.weight}, ₹${pricing.sellingPrice}. Natural Narmada stone.`
+      : `Original Bakawan Shivling ${pieceLabel}: ${dims.shivlingDimension}, Jaladhari: ${dims.jaladhariDimension}, Weight ${product.weight}, ₹${pricing.sellingPrice}. Natural Narmada stone.`;
 
     updatePageSEO({
       title: cleanTitle,
@@ -85,21 +90,24 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({ productId 
         `${product.name} ${pieceLabel}`,
         product.nameHindi,
         product.markingType,
+        'Original Narmadeshwar Shivling',
+        'Natural Narmada Shivling',
+        'Bakawan Shivling',
+        'बकावा शिवलिंग',
+        'Narmadeshwar Shivling Jaladhari',
         'Narmadeshwar Shivling',
-        'Narmada Shivling',
         'Shivling with Jaladhari',
         'Narmada stone Shivling',
         'Akhand Shivling',
         'Shivling for home temple',
         'Narmadeshwar Shivling price',
-        'Bakawan Shivling',
         'शिवलिंग',
         'नर्मदेश्वर शिवलिंग',
         'नर्मदा शिवलिंग',
       ],
       canonicalPath: `/products/${product.id}`,
       ogImage: product.mainImage,
-      imageAlt: `${product.name} (${pieceLabel}) - ${productType} (${product.size}, ${product.weight}) from Bakawan, Madhya Pradesh`,
+      imageAlt: `${product.name} (${pieceLabel}) - ${productType} (Shivling: ${dims.shivlingDimension}; Jaladhari: ${dims.jaladhariDimension}; Weight: ${product.weight}) from Bakawan, MP`,
       ogType: 'product',
       webPageType: 'ItemPage',
       breadcrumbs: [
@@ -119,6 +127,8 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({ productId 
         inStock: isInStock,
         category: product.category || 'Natural Narmadeshwar Shivling',
         size: product.size,
+        shivlingDimension: dims.shivlingDimension,
+        jaladhariDimension: dims.jaladhariDimension,
         weight: product.weight,
       },
     });
@@ -259,6 +269,18 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({ productId 
               {product.nameHindi && (
                 <p className="text-sm font-medium text-stone-600 font-serif">{product.nameHindi}</p>
               )}
+              {(() => {
+                const dims = parseProductDimensions(product);
+                return (
+                  <p className="text-xs text-stone-600 pt-0.5 tabular-nums">
+                    <span className="font-semibold text-[#1A1A1A]">Shivling:</span> {dims.shivlingDimension}
+                    {' · '}
+                    <span className="font-semibold text-[#1A1A1A]">Jaladhari:</span> {dims.jaladhariDimension}
+                    {' · '}
+                    <span className="font-semibold text-[#1A1A1A]">Weight:</span> {product.weight}
+                  </p>
+                );
+              })()}
             </div>
 
             {/* Price, Discount & Stock Status */}
