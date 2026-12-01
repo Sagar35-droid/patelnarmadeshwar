@@ -5,6 +5,7 @@ import { HomeCategorySection } from '../components/home/HomeCategorySection';
 import { FeaturedProducts } from '../components/home/FeaturedProducts';
 import { WhyChooseUs } from '../components/home/WhyChooseUs';
 import { CustomerReviewsSection } from '../components/common/CustomerReviewsSection';
+import { AssociatedWebsiteSection } from '../components/common/AssociatedWebsiteSection';
 import { HomeBlogPreviewSection } from '../components/home/HomeBlogPreviewSection';
 import { CustomSizeEnquirySection } from '../components/home/CustomSizeEnquirySection';
 import { AboutPreviewSection } from '../components/home/AboutPreviewSection';
@@ -76,6 +77,9 @@ export const HomePage: React.FC = () => {
 
       {/* 5. Customer Reviews Section with Genuine Devotee Testimonials */}
       <CustomerReviewsSection />
+
+      {/* 5b. Our Associated Website (Keshrilal Patel's Official Websites Disclosure) */}
+      <AssociatedWebsiteSection variant="light" />
 
       {/* 6. Sacred Knowledge & Devotee Guides (Blog Preview with English & Hindi links) */}
       <HomeBlogPreviewSection />

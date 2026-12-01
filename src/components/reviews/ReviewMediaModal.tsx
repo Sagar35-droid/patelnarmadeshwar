@@ -1,6 +1,7 @@
 import React from 'react';
-import { X, MapPin, Package, Video, Image as ImageIcon, Star } from 'lucide-react';
+import { X, MapPin, Package, Video, Image as ImageIcon, Star, Globe } from 'lucide-react';
 import type { CustomerReviewItem } from '../../data/reviewsData';
+import { getPurchaseWebsiteLabel } from '../../../shared/reviewsValidation';
 
 interface ReviewMediaModalProps {
   review: CustomerReviewItem | null;
@@ -56,6 +57,11 @@ export const ReviewMediaModal: React.FC<ReviewMediaModalProps> = ({
                 {Array.from({ length: rating }).map((_, i) => (
                   <Star key={i} className="w-3 h-3 fill-[#C5A059] text-[#C5A059]" />
                 ))}
+              </span>
+              <span className="inline-flex items-center gap-1 text-stone-300 font-medium">
+                <Globe className="w-3 h-3 text-[#C5A059]" />
+                Purchased from{' '}
+                {review.purchaseWebsiteLabel || getPurchaseWebsiteLabel(review.purchaseWebsite)}
               </span>
             </div>
           </div>

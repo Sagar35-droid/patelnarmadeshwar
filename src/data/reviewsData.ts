@@ -1,5 +1,7 @@
+import type { ModerationStatus, PurchaseWebsite } from '../../shared/reviewsValidation';
+
 export type ReviewMediaType = 'image' | 'video' | 'photo' | 'both' | 'text';
-export type ReviewStatus = 'pending' | 'approved' | 'rejected';
+export type ReviewStatus = ModerationStatus;
 export type ReviewSource = 'admin' | 'customer';
 
 export interface CustomerReviewItem {
@@ -13,8 +15,8 @@ export interface CustomerReviewItem {
   remoteImage?: string;
   videoUrl?: string;
   videoThumbnail?: string;
-  videoKey?: string | null;
-  photoKey?: string | null;
+  videoFileId?: string | null;
+  photoFileId?: string | null;
   videoMime?: string | null;
   photoMime?: string | null;
   videoSize?: number | null;
@@ -22,6 +24,9 @@ export interface CustomerReviewItem {
   imageAlt?: string;
   reviewText?: string;
   rating?: number; // 1 to 5
+  purchaseWebsite?: PurchaseWebsite;
+  purchaseWebsiteLabel?: string;
+  websiteVerified?: boolean;
   displayOrder?: number;
   isPublished?: boolean;
   permissionConfirmed?: boolean;

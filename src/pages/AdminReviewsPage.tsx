@@ -20,6 +20,7 @@ import {
   Clock,
   XCircle,
   Check,
+  Globe,
 } from 'lucide-react';
 import type { CustomerReviewItem } from '../data/reviewsData';
 import { PRODUCTS } from '../data/products';
@@ -39,7 +40,13 @@ import {
   updateAdminReview,
   uploadAdminMedia,
 } from '../utils/reviewsApi';
-import { MAX_PHOTO_BYTES, MAX_VIDEO_BYTES } from '../../shared/reviewsValidation';
+import {
+  MAX_PHOTO_BYTES,
+  MAX_VIDEO_BYTES,
+  PURCHASE_WEBSITE_OPTIONS,
+  PurchaseWebsite,
+  getPurchaseWebsiteLabel,
+} from '../../shared/reviewsValidation';
 import { ReviewCard } from '../components/reviews/ReviewCard';
 import { ReviewMediaModal } from '../components/reviews/ReviewMediaModal';
 
@@ -67,15 +74,17 @@ export const AdminReviewsPage: React.FC = () => {
   const [location, setLocation] = useState('');
   const [reviewText, setReviewText] = useState('');
   const [rating, setRating] = useState<number>(5);
+  const [purchaseWebsite, setPurchaseWebsite] = useState<PurchaseWebsite>('authentic_narmadeshwar');
+  const [websiteVerified, setWebsiteVerified] = useState<boolean>(false);
   const [isPublished, setIsPublished] = useState<boolean>(false);
   const [permissionConfirmed, setPermissionConfirmed] = useState<boolean>(false);
 
-  const [videoKey, setVideoKey] = useState<string | null>(null);
+  const [videoFileId, setVideoFileId] = useState<string | null>(null);
   const [videoUrl, setVideoUrl] = useState<string | undefined>(undefined);
   const [videoSize, setVideoSize] = useState<number | null>(null);
   const [videoProgress, setVideoProgress] = useState<number | null>(null);
 
-  const [photoKey, setPhotoKey] = useState<string | null>(null);
+  const [photoFileId, setPhotoFileId] = useState<string | null>(null);
   const [photoUrl, setPhotoUrl] = useState<string | undefined>(undefined);
   const [photoSize, setPhotoSize] = useState<number | null>(null);
   const [photoProgress, setPhotoProgress] = useState<number | null>(null);
@@ -85,6 +94,7 @@ export const AdminReviewsPage: React.FC = () => {
 
   // List Controls
   const [filter, setFilter] = useState<AdminFilter>('all');
+  const [websiteOverrides, setWebsiteOverrides] = useState<Record<string, PurchaseWebsite>>({});
   const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
   const [busyId, setBusyId] = useState<string | null>(null);
   const [modalReview, setModalReview] = useState<CustomerReviewItem | null>(null);
@@ -192,13 +202,15 @@ export const AdminReviewsPage: React.FC = () => {
     setLocation('');
     setReviewText('');
     setRating(5);
+    setPurchaseWebsite('authentic_narmadeshwar');
+    setWebsiteVerified(false);
     setIsPublished(false);
     setPermissionConfirmed(false);
-    setVideoKey(null);
+    setVideoFileId(null);
     setVideoUrl(undefined);
     setVideoSize(null);
     setVideoProgress(null);
-    setPhotoKey(null);
+    setPhotoFileId(null);
     setPhotoUrl(undefined);
     setPhotoSize(null);
     setPhotoProgress(null);
@@ -214,12 +226,18 @@ export const AdminReviewsPage: React.FC = () => {
     setLocation(item.location || '');
     setReviewText(item.reviewText || '');
     setRating(item.rating || 5);
+    setPurchaseWebsite(
+      item.purchaseWebsite === 'sagar_narmadeshwar_shivling'
+        ? 'sagar_narmadeshwar_shivling'
+        : 'authentic_narmadeshwar'
+    );
+    setWebsiteVerified(Boolean(item.websiteVerified));
     setIsPublished(Boolean(item.isPublished));
     setPermissionConfirmed(Boolean(item.permissionConfirmed));
-    setVideoKey(item.videoKey || null);
+    setVideoFileId(item.videoFileId || null);
     setVideoUrl(item.videoUrl);
     setVideoSize(item.videoSize ?? null);
-    setPhotoKey(item.photoKey || null);
+    setPhotoFileId(item.photoFileId || null);
     setPhotoUrl(item.photoUrl || item.image);
     setPhotoSize(item.photoSize ?? null);
     setShowLivePreview(true);
@@ -246,10 +264,10 @@ export const AdminReviewsPage: React.FC = () => {
     setVideoProgress(0);
     try {
       const uploaded = await uploadAdminMedia(file, 'video', (pct) => setVideoProgress(pct));
-      setVideoKey(uploaded.key);
+      setVideoFileId(uploaded.fileId);
       setVideoUrl(uploaded.url);
       setVideoSize(uploaded.size);
-      setBannerMessage({ type: 'success', text: 'Customer MP4 video uploaded to cloud storage.' });
+      setBannerMessage({ type: 'success', text: 'Customer MP4 video uploaded to ImageKit.' });
     } catch (err) {
       setBannerMessage({
         type: 'error',
@@ -280,10 +298,10 @@ export const AdminReviewsPage: React.FC = () => {
     setPhotoProgress(0);
     try {
       const uploaded = await uploadAdminMedia(file, 'photo', (pct) => setPhotoProgress(pct));
-      setPhotoKey(uploaded.key);
+      setPhotoFileId(uploaded.fileId);
       setPhotoUrl(uploaded.url);
       setPhotoSize(uploaded.size);
-      setBannerMessage({ type: 'success', text: 'Customer photo uploaded to cloud storage.' });
+      setBannerMessage({ type: 'success', text: 'Customer photo uploaded to ImageKit.' });
     } catch (err) {
       setBannerMessage({
         type: 'error',
@@ -306,7 +324,7 @@ export const AdminReviewsPage: React.FC = () => {
       setBannerMessage({ type: 'error', text: 'Please enter the purchased product name.' });
       return;
     }
-    if (!reviewText.trim() && !videoKey && !photoKey) {
+    if (!reviewText.trim() && !videoUrl && !photoUrl) {
       setBannerMessage({
         type: 'error',
         text: 'Add written review feedback or upload a customer video/photo.',
@@ -320,6 +338,13 @@ export const AdminReviewsPage: React.FC = () => {
       });
       return;
     }
+    if (targetPublish && !websiteVerified) {
+      setBannerMessage({
+        type: 'error',
+        text: 'Please verify the selected purchase website before publishing this review.',
+      });
+      return;
+    }
 
     setSavingReview(true);
     try {
@@ -329,8 +354,12 @@ export const AdminReviewsPage: React.FC = () => {
         location: location.trim(),
         reviewText: reviewText.trim(),
         rating,
-        videoKey,
-        photoKey,
+        purchaseWebsite,
+        websiteVerified,
+        videoUrl: videoUrl || null,
+        photoUrl: photoUrl || null,
+        videoFileId,
+        photoFileId,
         videoSize,
         photoSize,
         isPublished: targetPublish,
@@ -369,14 +398,25 @@ export const AdminReviewsPage: React.FC = () => {
   ) {
     setBannerMessage(null);
     setBusyId(item.id);
+    const chosenWebsite: PurchaseWebsite =
+      websiteOverrides[item.id] ||
+      (item.purchaseWebsite === 'sagar_narmadeshwar_shivling'
+        ? 'sagar_narmadeshwar_shivling'
+        : 'authentic_narmadeshwar');
     try {
-      await moderateAdminReview(item.id, action);
+      await moderateAdminReview(
+        item.id,
+        action,
+        action === 'approve'
+          ? { purchaseWebsite: chosenWebsite, websiteVerified: true }
+          : { purchaseWebsite: chosenWebsite }
+      );
       await loadReviews();
       setBannerMessage({
         type: 'success',
         text:
           action === 'approve'
-            ? `"${item.customerName}" review approved & published to website.`
+            ? `"${item.customerName}" (${getPurchaseWebsiteLabel(chosenWebsite)}) verified, approved & published.`
             : `"${item.customerName}" review marked as Rejected (hidden from public).`,
       });
     } catch (err) {
@@ -394,7 +434,7 @@ export const AdminReviewsPage: React.FC = () => {
     setBusyId(item.id);
     try {
       const next = !item.isPublished;
-      await toggleReviewPublish(item.id, next);
+      await toggleReviewPublish(item.id, next, next ? Boolean(item.websiteVerified) : undefined);
       await loadReviews();
       setBannerMessage({
         type: 'success',
@@ -420,7 +460,7 @@ export const AdminReviewsPage: React.FC = () => {
       if (editingId === id) resetForm();
       setConfirmDeleteId(null);
       await loadReviews();
-      setBannerMessage({ type: 'success', text: 'Review and associated media deleted permanently.' });
+      setBannerMessage({ type: 'success', text: 'Review and associated ImageKit media deleted permanently.' });
     } catch (err) {
       setBannerMessage({
         type: 'error',
@@ -437,6 +477,8 @@ export const AdminReviewsPage: React.FC = () => {
       customerName: customerName.trim() || 'Customer Name',
       productName: productName.trim() || 'Natural Narmadeshwar Shivling',
       location: location.trim(),
+      purchaseWebsite,
+      purchaseWebsiteLabel: getPurchaseWebsiteLabel(purchaseWebsite),
       reviewText:
         reviewText.trim() || 'Customer written review preview will appear here.',
       rating,
@@ -444,7 +486,7 @@ export const AdminReviewsPage: React.FC = () => {
       image: photoUrl,
       photoUrl,
     }),
-    [editingId, customerName, productName, location, reviewText, rating, videoUrl, photoUrl]
+    [editingId, customerName, productName, location, purchaseWebsite, reviewText, rating, videoUrl, photoUrl]
   );
 
   const getEffectiveStatus = (r: CustomerReviewItem) => {
@@ -507,9 +549,11 @@ export const AdminReviewsPage: React.FC = () => {
 
           {session && !session.storageConfigured && (
             <div className="p-3.5 rounded-xl bg-amber-950/60 border border-[#C5A059]/50 text-xs text-amber-200 space-y-1">
-              <p className="font-bold text-[#C5A059]">Cloudflare D1 / R2 Setup Required</p>
+              <p className="font-bold text-[#C5A059]">Cloudflare D1 / ImageKit Setup Notice</p>
               <p>
-                Database or media storage bindings are not active yet. Complete Cloudflare D1 &amp; R2 setup before deploying to production.
+                {!session.dbConfigured
+                  ? 'Cloudflare D1 database binding (DB) is not active yet.'
+                  : 'IMAGEKIT_PRIVATE_KEY secret is not configured yet. Set it to enable photo & video uploads.'}
               </p>
             </div>
           )}
@@ -601,10 +645,16 @@ export const AdminReviewsPage: React.FC = () => {
               <span className="px-2.5 py-0.5 rounded-md bg-[#C5A059]/20 border border-[#C5A059]/45 text-[#C5A059] text-[11px] font-bold uppercase tracking-wider">
                 Admin Only
               </span>
-              <span className="px-2.5 py-0.5 rounded-md bg-emerald-950/70 border border-emerald-500/40 text-emerald-300 text-[11px] font-semibold">
-                {session.storageProvider === 'cloudflare-d1-r2'
-                  ? 'Cloudflare D1 + R2 Storage'
-                  : 'Local Preview Storage'}
+              <span
+                className={`px-2.5 py-0.5 rounded-md border text-[11px] font-semibold ${
+                  session.imagekitConfigured
+                    ? 'bg-emerald-950/70 border-emerald-500/40 text-emerald-300'
+                    : 'bg-amber-950/70 border-amber-500/40 text-amber-300'
+                }`}
+              >
+                {session.storageProvider === 'cloudflare-d1-imagekit'
+                  ? `Cloudflare D1 + ImageKit${session.imagekitConfigured ? '' : ' (Key Missing)'}`
+                  : `Local D1 + ImageKit${session.imagekitConfigured ? '' : ' (Key Missing)'}`}
               </span>
             </div>
             <h1 className="text-2xl sm:text-3xl font-serif font-bold text-white">
@@ -635,6 +685,14 @@ export const AdminReviewsPage: React.FC = () => {
       </header>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 space-y-8">
+        {!session.imagekitConfigured && (
+          <div className="p-4 rounded-xl border bg-amber-950/60 border-amber-500/45 text-amber-200 text-xs sm:text-sm flex items-start gap-2.5">
+            <AlertCircle className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
+            <span>
+              <strong>ImageKit secret missing:</strong> Configure the <code>IMAGEKIT_PRIVATE_KEY</code> environment/Worker secret to enable photo &amp; MP4 video uploads and ImageKit deletion. Text review moderation remains active.
+            </span>
+          </div>
+        )}
         {bannerMessage && (
           <div
             className={`p-4 rounded-xl border flex items-center justify-between gap-3 text-sm ${
@@ -772,6 +830,39 @@ export const AdminReviewsPage: React.FC = () => {
               </div>
 
               <div>
+                <label className="block text-xs font-semibold text-stone-300 mb-2">
+                  Purchase Source Website *
+                </label>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  {PURCHASE_WEBSITE_OPTIONS.map((site) => {
+                    const selected = purchaseWebsite === site.id;
+                    return (
+                      <button
+                        key={site.id}
+                        type="button"
+                        onClick={() => setPurchaseWebsite(site.id)}
+                        className={`p-3 rounded-xl border text-left transition-all cursor-pointer flex items-start gap-2.5 ${
+                          selected
+                            ? 'bg-[#C5A059]/15 border-[#C5A059] text-white'
+                            : 'bg-[#121212] border-[#C5A059]/25 text-stone-300 hover:border-[#C5A059]/60'
+                        }`}
+                      >
+                        <Globe
+                          className={`w-4 h-4 mt-0.5 shrink-0 ${
+                            selected ? 'text-[#C5A059]' : 'text-stone-500'
+                          }`}
+                        />
+                        <div>
+                          <div className="text-xs font-bold">{site.label}</div>
+                          <div className="text-[11px] text-stone-400">{site.domain}</div>
+                        </div>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <div>
                 <label className="block text-xs font-semibold text-stone-300 mb-1.5">
                   Customer Written Review
                 </label>
@@ -784,7 +875,7 @@ export const AdminReviewsPage: React.FC = () => {
                 />
               </div>
 
-              {/* Direct File Uploads */}
+              {/* Direct File Uploads (ImageKit) */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {/* MP4 Video Upload Box */}
                 <div className="p-4 rounded-xl bg-[#121212] border border-[#C5A059]/30 space-y-3">
@@ -797,7 +888,7 @@ export const AdminReviewsPage: React.FC = () => {
                       <button
                         type="button"
                         onClick={() => {
-                          setVideoKey(null);
+                          setVideoFileId(null);
                           setVideoUrl(undefined);
                           setVideoSize(null);
                           if (videoInputRef.current) videoInputRef.current.value = '';
@@ -862,7 +953,7 @@ export const AdminReviewsPage: React.FC = () => {
                       <button
                         type="button"
                         onClick={() => {
-                          setPhotoKey(null);
+                          setPhotoFileId(null);
                           setPhotoUrl(undefined);
                           setPhotoSize(null);
                           if (photoInputRef.current) photoInputRef.current.value = '';
@@ -915,7 +1006,7 @@ export const AdminReviewsPage: React.FC = () => {
                 </div>
               </div>
 
-              {/* Permission & Publish Controls */}
+              {/* Permission, Website Verification & Publish Controls */}
               <div className="p-4 rounded-xl bg-[#121212] border border-[#C5A059]/25 space-y-3">
                 <label className="flex items-start gap-2.5 text-xs text-stone-200 cursor-pointer">
                   <input
@@ -926,6 +1017,18 @@ export const AdminReviewsPage: React.FC = () => {
                   />
                   <span>
                     I confirm that the customer granted permission to publish their name, feedback, and uploaded photo/video (no customer phone numbers included).
+                  </span>
+                </label>
+
+                <label className="flex items-start gap-2.5 text-xs text-stone-200 cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={websiteVerified}
+                    onChange={(e) => setWebsiteVerified(e.target.checked)}
+                    className="mt-0.5 accent-[#C5A059]"
+                  />
+                  <span>
+                    I verify that this purchase came from <strong className="text-[#C5A059]">{getPurchaseWebsiteLabel(purchaseWebsite)}</strong> and approve displaying that source publicly.
                   </span>
                 </label>
 
@@ -1108,6 +1211,27 @@ export const AdminReviewsPage: React.FC = () => {
                           </span>
                         </div>
 
+                        <div className="flex flex-wrap items-center gap-2">
+                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-semibold bg-[#1D1D1D] text-stone-200 border border-[#C5A059]/30">
+                            <Globe className="w-3 h-3 text-[#C5A059]" />
+                            <span>
+                              Website:{' '}
+                              {getPurchaseWebsiteLabel(
+                                websiteOverrides[item.id] || item.purchaseWebsite
+                              )}
+                            </span>
+                          </span>
+                          <span
+                            className={`px-2 py-0.5 rounded-md text-[10px] font-semibold ${
+                              item.websiteVerified
+                                ? 'bg-emerald-950/60 text-emerald-300 border border-emerald-500/35'
+                                : 'bg-amber-950/60 text-amber-300 border border-amber-500/35'
+                            }`}
+                          >
+                            {item.websiteVerified ? 'Source Verified' : 'Verify Source Before Publish'}
+                          </span>
+                        </div>
+
                         <p className="text-xs text-[#C5A059] font-medium">
                           {item.productName}
                           {item.location ? ` · ${item.location}` : ''}
@@ -1122,6 +1246,31 @@ export const AdminReviewsPage: React.FC = () => {
                     </div>
 
                     <div className="flex flex-wrap items-center gap-2 shrink-0">
+                      {(effectiveStatus === 'pending' || effectiveStatus === 'rejected') && (
+                        <select
+                          aria-label={`Verify purchase website for ${item.customerName}`}
+                          value={
+                            websiteOverrides[item.id] ||
+                            (item.purchaseWebsite === 'sagar_narmadeshwar_shivling'
+                              ? 'sagar_narmadeshwar_shivling'
+                              : 'authentic_narmadeshwar')
+                          }
+                          onChange={(e) =>
+                            setWebsiteOverrides((prev) => ({
+                              ...prev,
+                              [item.id]: e.target.value as PurchaseWebsite,
+                            }))
+                          }
+                          className="px-2.5 py-2 rounded-lg bg-[#1F1F1F] border border-[#C5A059]/40 text-xs text-white focus:outline-none focus:border-[#C5A059]"
+                        >
+                          {PURCHASE_WEBSITE_OPTIONS.map((site) => (
+                            <option key={site.id} value={site.id}>
+                              {site.label}
+                            </option>
+                          ))}
+                        </select>
+                      )}
+
                       {(item.videoUrl || photo) && (
                         <button
                           type="button"
@@ -1144,7 +1293,7 @@ export const AdminReviewsPage: React.FC = () => {
                           className="px-3 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
                         >
                           <Check className="w-3.5 h-3.5" />
-                          <span>Approve &amp; Publish</span>
+                          <span>Verify Source &amp; Approve</span>
                         </button>
                       )}
 

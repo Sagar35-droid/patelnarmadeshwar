@@ -1,13 +1,16 @@
-import type { D1Database, R2Bucket, Fetcher, ExecutionContext } from '@cloudflare/workers-types';
+import type { D1Database, Fetcher, ExecutionContext } from '@cloudflare/workers-types';
 import {
   ALLOWED_PHOTO_MIMES,
   ALLOWED_VIDEO_MIMES,
   MAX_PHOTO_BYTES,
   MAX_VIDEO_BYTES,
-  SAFE_MEDIA_KEY_REGEX,
+  PurchaseWebsite,
   deriveMediaType,
   extForMime,
-  mimeForKey,
+  getPurchaseWebsiteLabel,
+  isValidImageKitFileId,
+  isValidImageKitUrl,
+  isValidPurchaseWebsite,
   validatePublicReviewInput,
   validateReviewInput,
   verifyMediaMagicBytes,
@@ -16,9 +19,9 @@ import {
 export interface Env {
   ASSETS: Fetcher;
   DB?: D1Database;
-  MEDIA_BUCKET?: R2Bucket;
   ADMIN_PASSWORD?: string;
   ADMIN_SESSION_SECRET?: string;
+  IMAGEKIT_PRIVATE_KEY?: string;
 }
 
 interface ReviewRow {
@@ -31,10 +34,16 @@ interface ReviewRow {
   media_type: 'video' | 'photo' | 'both' | 'text';
   video_key: string | null;
   photo_key: string | null;
+  video_url: string | null;
+  photo_url: string | null;
+  video_file_id: string | null;
+  photo_file_id: string | null;
   video_mime: string | null;
   photo_mime: string | null;
   video_size: number | null;
   photo_size: number | null;
+  purchase_website?: PurchaseWebsite | string | null;
+  website_verified?: number;
   status?: 'pending' | 'approved' | 'rejected';
   source?: 'admin' | 'customer';
   is_published: number;
@@ -46,6 +55,8 @@ interface ReviewRow {
 
 const SESSION_COOKIE_NAME = 'an_admin_session';
 const SESSION_TTL_SECONDS = 60 * 60 * 12; // 12 hours
+const IMAGEKIT_UPLOAD_URL = 'https://upload.imagekit.io/api/v1/files/upload';
+const IMAGEKIT_FILES_API_URL = 'https://api.imagekit.io/v1/files';
 
 // Ephemeral fallback key when ADMIN_SESSION_SECRET is not provisioned in Worker secrets yet.
 let runtimeEphemeralSecret: string | null = null;
@@ -238,6 +249,114 @@ function buildSessionSetCookie(request: Request, token: string | null): string {
   return isHttps ? `${base}; Secure; SameSite=None; Partitioned` : `${base}; SameSite=Lax`;
 }
 
+function buildImageKitBasicAuth(privateKey: string): string {
+  return `Basic ${btoa(`${privateKey.trim()}:`)}`;
+}
+
+async function deleteImageKitFile(fileId: string | null | undefined, privateKey?: string): Promise<void> {
+  if (!fileId || !privateKey?.trim()) return;
+  const trimmedId = fileId.trim();
+  if (!isValidImageKitFileId(trimmedId)) return;
+
+  try {
+    const res = await fetch(`${IMAGEKIT_FILES_API_URL}/${encodeURIComponent(trimmedId)}`, {
+      method: 'DELETE',
+      headers: {
+        Authorization: buildImageKitBasicAuth(privateKey),
+      },
+    });
+    if (!res.ok && res.status !== 404) {
+      console.warn(`ImageKit file deletion warning for ${trimmedId}: HTTP ${res.status}`);
+    }
+  } catch (err) {
+    console.warn(`ImageKit file deletion error for ${trimmedId}:`, err);
+  }
+}
+
+async function handleImageKitUpload(request: Request, url: URL, env: Env): Promise<Response> {
+  const privateKey = env.IMAGEKIT_PRIVATE_KEY?.trim();
+  if (!privateKey) {
+    return jsonResponse(
+      { error: 'ImageKit media storage (IMAGEKIT_PRIVATE_KEY) is not configured.' },
+      503
+    );
+  }
+
+  const kind = url.searchParams.get('kind') === 'video' ? 'video' : 'photo';
+  const contentType = (request.headers.get('Content-Type') || '').split(';')[0].trim().toLowerCase();
+
+  if (kind === 'video' && !ALLOWED_VIDEO_MIMES.has(contentType)) {
+    return jsonResponse({ error: 'Only MP4 video files are supported (video/mp4).' }, 400);
+  }
+  if (kind === 'photo' && !ALLOWED_PHOTO_MIMES.has(contentType)) {
+    return jsonResponse({ error: 'Only JPG, PNG, and WebP photos are supported.' }, 400);
+  }
+
+  const maxBytes = kind === 'video' ? MAX_VIDEO_BYTES : MAX_PHOTO_BYTES;
+  const declaredLen = Number(request.headers.get('Content-Length') || 0);
+  if (declaredLen > maxBytes) {
+    return jsonResponse(
+      { error: `${kind === 'video' ? 'Video' : 'Photo'} exceeds maximum allowed size (${kind === 'video' ? '50 MB' : '10 MB'}).` },
+      413
+    );
+  }
+
+  const buffer = await request.arrayBuffer();
+  if (buffer.byteLength === 0) {
+    return jsonResponse({ error: 'Uploaded file is empty.' }, 400);
+  }
+  if (buffer.byteLength > maxBytes) {
+    return jsonResponse(
+      { error: `${kind === 'video' ? 'Video' : 'Photo'} exceeds maximum allowed size (${kind === 'video' ? '50 MB' : '10 MB'}).` },
+      413
+    );
+  }
+
+  const bytes = new Uint8Array(buffer);
+  if (!verifyMediaMagicBytes(bytes, contentType)) {
+    return jsonResponse({ error: 'File contents do not match declared format.' }, 400);
+  }
+
+  const ext = extForMime(contentType);
+  if (!ext) {
+    return jsonResponse({ error: 'Unsupported media file type.' }, 400);
+  }
+
+  const folder = `/authentic-narmadeshwar/reviews/${kind === 'video' ? 'videos' : 'photos'}`;
+  const fileName = `review-${crypto.randomUUID()}.${ext}`;
+  const formData = new FormData();
+  formData.append('file', new Blob([bytes], { type: contentType }), fileName);
+  formData.append('fileName', fileName);
+  formData.append('folder', folder);
+  formData.append('useUniqueFileName', 'true');
+
+  const ikRes = await fetch(IMAGEKIT_UPLOAD_URL, {
+    method: 'POST',
+    headers: {
+      Authorization: buildImageKitBasicAuth(privateKey),
+    },
+    body: formData,
+  });
+
+  const ikBody = (await ikRes.json().catch(() => ({}))) as {
+    fileId?: string;
+    url?: string;
+    message?: string;
+  };
+
+  if (!ikRes.ok || !ikBody.fileId || !ikBody.url || !isValidImageKitUrl(ikBody.url)) {
+    const errMsg = ikBody.message || `ImageKit upload failed (HTTP ${ikRes.status}).`;
+    return jsonResponse({ error: errMsg }, ikRes.status >= 400 && ikRes.status < 500 ? 400 : 502);
+  }
+
+  return jsonResponse({
+    fileId: ikBody.fileId,
+    url: ikBody.url,
+    mimeType: contentType,
+    size: buffer.byteLength,
+  });
+}
+
 async function ensureSchema(db: D1Database): Promise<void> {
   await db
     .prepare(
@@ -251,10 +370,16 @@ async function ensureSchema(db: D1Database): Promise<void> {
         media_type TEXT NOT NULL CHECK (media_type IN ('video', 'photo', 'both', 'text')),
         video_key TEXT,
         photo_key TEXT,
+        video_url TEXT,
+        photo_url TEXT,
+        video_file_id TEXT,
+        photo_file_id TEXT,
         video_mime TEXT,
         photo_mime TEXT,
         video_size INTEGER,
         photo_size INTEGER,
+        purchase_website TEXT NOT NULL DEFAULT 'authentic_narmadeshwar',
+        website_verified INTEGER NOT NULL DEFAULT 0,
         is_published INTEGER NOT NULL DEFAULT 0 CHECK (is_published IN (0, 1)),
         permission_confirmed INTEGER NOT NULL DEFAULT 1 CHECK (permission_confirmed IN (0, 1)),
         display_order INTEGER NOT NULL DEFAULT 0,
@@ -266,9 +391,10 @@ async function ensureSchema(db: D1Database): Promise<void> {
     )
     .run();
 
-  // Safely add moderation columns to pre-existing D1 databases if upgraded
+  // Safely add columns to pre-existing D1 databases without deleting existing rows
   const cols = await db.prepare(`PRAGMA table_info(customer_reviews)`).all<{ name: string }>();
   const colNames = new Set((cols.results || []).map((c) => c.name));
+
   if (!colNames.has('status')) {
     await db
       .prepare(`ALTER TABLE customer_reviews ADD COLUMN status TEXT NOT NULL DEFAULT 'approved'`)
@@ -277,6 +403,36 @@ async function ensureSchema(db: D1Database): Promise<void> {
   if (!colNames.has('source')) {
     await db
       .prepare(`ALTER TABLE customer_reviews ADD COLUMN source TEXT NOT NULL DEFAULT 'admin'`)
+      .run();
+  }
+  if (!colNames.has('video_url')) {
+    await db.prepare(`ALTER TABLE customer_reviews ADD COLUMN video_url TEXT`).run();
+  }
+  if (!colNames.has('photo_url')) {
+    await db.prepare(`ALTER TABLE customer_reviews ADD COLUMN photo_url TEXT`).run();
+  }
+  if (!colNames.has('video_file_id')) {
+    await db.prepare(`ALTER TABLE customer_reviews ADD COLUMN video_file_id TEXT`).run();
+  }
+  if (!colNames.has('photo_file_id')) {
+    await db.prepare(`ALTER TABLE customer_reviews ADD COLUMN photo_file_id TEXT`).run();
+  }
+  if (!colNames.has('purchase_website')) {
+    await db
+      .prepare(
+        `ALTER TABLE customer_reviews ADD COLUMN purchase_website TEXT NOT NULL DEFAULT 'authentic_narmadeshwar'`
+      )
+      .run();
+  }
+  if (!colNames.has('website_verified')) {
+    await db
+      .prepare(`ALTER TABLE customer_reviews ADD COLUMN website_verified INTEGER NOT NULL DEFAULT 0`)
+      .run();
+    // Preserve publishability of pre-existing admin/published reviews on upgrade
+    await db
+      .prepare(
+        `UPDATE customer_reviews SET website_verified = 1 WHERE source = 'admin' OR is_published = 1`
+      )
       .run();
   }
 
@@ -298,7 +454,15 @@ async function ensureSchema(db: D1Database): Promise<void> {
     .run();
 }
 
+function resolvePurchaseWebsite(val?: string | null): PurchaseWebsite {
+  return isValidPurchaseWebsite(val) ? val : 'authentic_narmadeshwar';
+}
+
 function serializeReviewRow(row: ReviewRow, includeAdminFields: boolean) {
+  const videoUrl = row.video_url && row.video_url.trim() ? row.video_url.trim() : undefined;
+  const photoUrl = row.photo_url && row.photo_url.trim() ? row.photo_url.trim() : undefined;
+  const purchaseWebsite = resolvePurchaseWebsite(row.purchase_website);
+
   const base = {
     id: row.id,
     customerName: row.customer_name,
@@ -307,9 +471,11 @@ function serializeReviewRow(row: ReviewRow, includeAdminFields: boolean) {
     reviewText: row.review_text,
     rating: row.rating,
     mediaType: row.media_type,
-    videoUrl: row.video_key ? `/media/${row.video_key}` : undefined,
-    image: row.photo_key ? `/media/${row.photo_key}` : undefined,
-    photoUrl: row.photo_key ? `/media/${row.photo_key}` : undefined,
+    videoUrl,
+    image: photoUrl,
+    photoUrl,
+    purchaseWebsite,
+    purchaseWebsiteLabel: getPurchaseWebsiteLabel(purchaseWebsite),
     createdAt: row.created_at,
   };
 
@@ -324,12 +490,13 @@ function serializeReviewRow(row: ReviewRow, includeAdminFields: boolean) {
 
   return {
     ...base,
-    videoKey: row.video_key,
-    photoKey: row.photo_key,
+    videoFileId: row.video_file_id || null,
+    photoFileId: row.photo_file_id || null,
     videoMime: row.video_mime,
     photoMime: row.photo_mime,
     videoSize: row.video_size,
     photoSize: row.photo_size,
+    websiteVerified: row.website_verified === 1,
     status: resolvedStatus,
     source: row.source === 'customer' ? 'customer' : 'admin',
     isPublished: row.is_published === 1,
@@ -347,102 +514,32 @@ async function isAdminAuthorized(request: Request, env: Env): Promise<boolean> {
   return verifySessionToken(token, getSessionSecret(env));
 }
 
-async function handleMediaGet(request: Request, env: Env, key: string): Promise<Response> {
-  if (!SAFE_MEDIA_KEY_REGEX.test(key)) {
-    return jsonResponse({ error: 'Invalid media key' }, 400);
-  }
-  if (!env.MEDIA_BUCKET) {
-    return jsonResponse({ error: 'R2 media storage bucket is not configured.' }, 503);
-  }
-
-  const rangeHeader = request.headers.get('Range');
-  if (rangeHeader) {
-    const headObj = await env.MEDIA_BUCKET.head(key);
-    if (!headObj) {
-      return new Response('Not Found', { status: 404 });
-    }
-    const size = headObj.size;
-    const match = rangeHeader.match(/^bytes=(\d+)-(\d*)$/);
-    if (!match) {
-      return new Response('Requested Range Not Satisfiable', {
-        status: 416,
-        headers: { 'Content-Range': `bytes */${size}` },
-      });
-    }
-    const start = parseInt(match[1], 10);
-    const requestedEnd = match[2] ? parseInt(match[2], 10) : size - 1;
-    const end = Math.min(requestedEnd, size - 1);
-    if (start >= size || start > end) {
-      return new Response('Requested Range Not Satisfiable', {
-        status: 416,
-        headers: { 'Content-Range': `bytes */${size}` },
-      });
-    }
-    const length = end - start + 1;
-    const r2Obj = await env.MEDIA_BUCKET.get(key, { range: { offset: start, length } });
-    if (!r2Obj) {
-      return new Response('Not Found', { status: 404 });
-    }
-    const contentType = r2Obj.httpMetadata?.contentType || mimeForKey(key);
-    return new Response(r2Obj.body as unknown as BodyInit, {
-      status: 206,
-      headers: {
-        'Content-Type': contentType,
-        'Content-Length': String(length),
-        'Content-Range': `bytes ${start}-${end}/${size}`,
-        'Accept-Ranges': 'bytes',
-        'Cache-Control': 'public, max-age=31536000, immutable',
-        'X-Content-Type-Options': 'nosniff',
-      },
-    });
-  }
-
-  const object = await env.MEDIA_BUCKET.get(key);
-  if (!object) {
-    return new Response('Not Found', { status: 404 });
-  }
-  const contentType = object.httpMetadata?.contentType || mimeForKey(key);
-  return new Response(object.body as unknown as BodyInit, {
-    status: 200,
-    headers: {
-      'Content-Type': contentType,
-      'Content-Length': String(object.size),
-      'Accept-Ranges': 'bytes',
-      'Cache-Control': 'public, max-age=31536000, immutable',
-      'X-Content-Type-Options': 'nosniff',
-    },
-  });
-}
-
 export default {
   async fetch(request: Request, env: Env, _ctx: ExecutionContext): Promise<Response> {
     const url = new URL(request.url);
     const { pathname } = url;
 
-    // 1. Persistent R2 Media Delivery with Range Support
-    if (pathname.startsWith('/media/')) {
-      if (request.method !== 'GET' && request.method !== 'HEAD') {
-        return new Response('Method Not Allowed', { status: 405 });
-      }
-      const key = decodeURIComponent(pathname.slice('/media/'.length));
-      return handleMediaGet(request, env, key);
-    }
-
-    // 2. Backend API Routes
+    // 1. Backend API Routes
     if (pathname.startsWith('/api/')) {
       try {
         if (pathname === '/api/health') {
+          const imagekitConfigured = Boolean(env.IMAGEKIT_PRIVATE_KEY && env.IMAGEKIT_PRIVATE_KEY.trim());
           return jsonResponse({
             ok: true,
             runtime: 'cloudflare-workers',
             dbBound: Boolean(env.DB),
-            r2Bound: Boolean(env.MEDIA_BUCKET),
+            imagekitConfigured,
+            mediaProvider: 'imagekit',
           });
         }
 
         if (pathname === '/api/reviews' && request.method === 'GET') {
           if (!env.DB) {
-            return jsonResponse({ reviews: [], configured: false, storageProvider: 'cloudflare-d1-r2' });
+            return jsonResponse({
+              reviews: [],
+              configured: false,
+              storageProvider: 'cloudflare-d1-imagekit',
+            });
           }
           await ensureSchema(env.DB);
           const result = await env.DB.prepare(
@@ -454,78 +551,20 @@ export default {
           return jsonResponse({
             reviews: rows.map((r) => serializeReviewRow(r, false)),
             configured: true,
-            storageProvider: 'cloudflare-d1-r2',
+            storageProvider: 'cloudflare-d1-imagekit',
           });
         }
 
-        // Public customer media upload for pending review submission (strictly validated + rate-limited)
+        // Public customer media upload to ImageKit (strictly validated + rate-limited)
         if (pathname === '/api/reviews/upload' && request.method === 'POST') {
           const clientIp = request.headers.get('CF-Connecting-IP') || 'unknown';
           if (!checkPublicRateLimit(`upload:${clientIp}`, 12, 15 * 60 * 1000)) {
             return jsonResponse({ error: 'Too many uploads. Please wait a few minutes.' }, 429);
           }
-          if (!env.MEDIA_BUCKET) {
-            return jsonResponse({ error: 'Cloudflare R2 storage bucket binding (MEDIA_BUCKET) is missing.' }, 503);
-          }
-          const kind = url.searchParams.get('kind') === 'video' ? 'video' : 'photo';
-          const contentType = (request.headers.get('Content-Type') || '').split(';')[0].trim().toLowerCase();
-
-          if (kind === 'video' && !ALLOWED_VIDEO_MIMES.has(contentType)) {
-            return jsonResponse({ error: 'Only MP4 video files are supported (video/mp4).' }, 400);
-          }
-          if (kind === 'photo' && !ALLOWED_PHOTO_MIMES.has(contentType)) {
-            return jsonResponse({ error: 'Only JPG, PNG, and WebP photos are supported.' }, 400);
-          }
-
-          const maxBytes = kind === 'video' ? MAX_VIDEO_BYTES : MAX_PHOTO_BYTES;
-          const declaredLen = Number(request.headers.get('Content-Length') || 0);
-          if (declaredLen > maxBytes) {
-            return jsonResponse(
-              { error: `${kind === 'video' ? 'Video' : 'Photo'} exceeds maximum allowed size (${kind === 'video' ? '50 MB' : '10 MB'}).` },
-              413
-            );
-          }
-
-          const buffer = await request.arrayBuffer();
-          if (buffer.byteLength === 0) {
-            return jsonResponse({ error: 'Uploaded file is empty.' }, 400);
-          }
-          if (buffer.byteLength > maxBytes) {
-            return jsonResponse(
-              { error: `${kind === 'video' ? 'Video' : 'Photo'} exceeds maximum allowed size (${kind === 'video' ? '50 MB' : '10 MB'}).` },
-              413
-            );
-          }
-
-          const bytes = new Uint8Array(buffer);
-          if (!verifyMediaMagicBytes(bytes, contentType)) {
-            return jsonResponse({ error: 'File contents do not match declared format.' }, 400);
-          }
-
-          const ext = extForMime(contentType);
-          if (!ext) {
-            return jsonResponse({ error: 'Unsupported media file type.' }, 400);
-          }
-
-          const folder = kind === 'video' ? 'videos' : 'photos';
-          const key = `${folder}/${crypto.randomUUID()}.${ext}`;
-
-          await env.MEDIA_BUCKET.put(key, buffer, {
-            httpMetadata: {
-              contentType,
-              cacheControl: 'public, max-age=31536000, immutable',
-            },
-          });
-
-          return jsonResponse({
-            key,
-            url: `/media/${key}`,
-            mimeType: contentType,
-            size: buffer.byteLength,
-          });
+          return handleImageKitUpload(request, url, env);
         }
 
-        // Public customer review submission — ALWAYS forced to status = 'pending', is_published = 0
+        // Public customer review submission — ALWAYS forced to status = 'pending', is_published = 0, website_verified = 0
         if (pathname === '/api/reviews' && request.method === 'POST') {
           const clientIp = request.headers.get('CF-Connecting-IP') || 'unknown';
           if (!checkPublicRateLimit(`submit:${clientIp}`, 6, 15 * 60 * 1000)) {
@@ -545,14 +584,16 @@ export default {
           const d = validated.data;
           const id = crypto.randomUUID();
           const now = new Date().toISOString();
-          const mediaType = deriveMediaType(d.videoKey, d.photoKey);
+          const mediaType = deriveMediaType(d.videoUrl, d.photoUrl);
 
           await env.DB.prepare(
             `INSERT INTO customer_reviews (
               id, customer_name, product_name, location, review_text, rating,
-              media_type, video_key, photo_key, video_mime, photo_mime, video_size, photo_size,
+              media_type, video_url, photo_url, video_file_id, photo_file_id,
+              video_mime, photo_mime, video_size, photo_size,
+              purchase_website, website_verified,
               status, source, is_published, permission_confirmed, display_order, created_at, updated_at
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'pending', 'customer', 0, 1, 0, ?, ?)`
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0, 'pending', 'customer', 0, 1, 0, ?, ?)`
           )
             .bind(
               id,
@@ -562,12 +603,15 @@ export default {
               d.reviewText,
               d.rating,
               mediaType,
-              d.videoKey,
-              d.photoKey,
+              d.videoUrl,
+              d.photoUrl,
+              d.videoFileId,
+              d.photoFileId,
               d.videoMime,
               d.photoMime,
               d.videoSize,
               d.photoSize,
+              d.purchaseWebsite,
               now,
               now
             )
@@ -577,7 +621,8 @@ export default {
             {
               ok: true,
               status: 'pending',
-              message: 'Thank you! Your review has been submitted and is pending admin approval.',
+              message:
+                'Thank you! Your review and purchase website selection have been submitted and are pending admin verification & approval.',
             },
             201
           );
@@ -593,14 +638,16 @@ export default {
           }
           const setupRequired = !hasEnvPass && !hasDbHash && Boolean(env.DB);
           const authenticated = await isAdminAuthorized(request, env);
+          const imagekitConfigured = Boolean(env.IMAGEKIT_PRIVATE_KEY && env.IMAGEKIT_PRIVATE_KEY.trim());
           return jsonResponse({
             authenticated,
             setupRequired,
             authMode: hasEnvPass ? 'worker-secret' : 'db-bootstrap',
-            storageProvider: 'cloudflare-d1-r2',
-            storageConfigured: Boolean(env.DB && env.MEDIA_BUCKET),
+            storageProvider: 'cloudflare-d1-imagekit',
+            storageConfigured: Boolean(env.DB && imagekitConfigured),
             dbConfigured: Boolean(env.DB),
-            mediaConfigured: Boolean(env.MEDIA_BUCKET),
+            mediaConfigured: imagekitConfigured,
+            imagekitConfigured,
           });
         }
 
@@ -699,6 +746,10 @@ export default {
           return jsonResponse({ error: 'Unauthorized. Please sign in.' }, 401);
         }
 
+        if (pathname === '/api/admin/upload' && request.method === 'POST') {
+          return handleImageKitUpload(request, url, env);
+        }
+
         if (!env.DB) {
           return jsonResponse({ error: 'Cloudflare D1 database binding (DB) is missing.' }, 503);
         }
@@ -712,68 +763,6 @@ export default {
           return jsonResponse({ reviews: rows.map((r) => serializeReviewRow(r, true)) });
         }
 
-        if (pathname === '/api/admin/upload' && request.method === 'POST') {
-          if (!env.MEDIA_BUCKET) {
-            return jsonResponse({ error: 'Cloudflare R2 storage bucket binding (MEDIA_BUCKET) is missing.' }, 503);
-          }
-          const kind = url.searchParams.get('kind') === 'video' ? 'video' : 'photo';
-          const contentType = (request.headers.get('Content-Type') || '').split(';')[0].trim().toLowerCase();
-
-          if (kind === 'video' && !ALLOWED_VIDEO_MIMES.has(contentType)) {
-            return jsonResponse({ error: 'Only MP4 video files are supported (video/mp4).' }, 400);
-          }
-          if (kind === 'photo' && !ALLOWED_PHOTO_MIMES.has(contentType)) {
-            return jsonResponse({ error: 'Only JPG, PNG, and WebP photos are supported.' }, 400);
-          }
-
-          const maxBytes = kind === 'video' ? MAX_VIDEO_BYTES : MAX_PHOTO_BYTES;
-          const declaredLen = Number(request.headers.get('Content-Length') || 0);
-          if (declaredLen > maxBytes) {
-            return jsonResponse(
-              { error: `${kind === 'video' ? 'Video' : 'Photo'} exceeds maximum allowed size (${kind === 'video' ? '50 MB' : '10 MB'}).` },
-              413
-            );
-          }
-
-          const buffer = await request.arrayBuffer();
-          if (buffer.byteLength === 0) {
-            return jsonResponse({ error: 'Uploaded file is empty.' }, 400);
-          }
-          if (buffer.byteLength > maxBytes) {
-            return jsonResponse(
-              { error: `${kind === 'video' ? 'Video' : 'Photo'} exceeds maximum allowed size (${kind === 'video' ? '50 MB' : '10 MB'}).` },
-              413
-            );
-          }
-
-          const bytes = new Uint8Array(buffer);
-          if (!verifyMediaMagicBytes(bytes, contentType)) {
-            return jsonResponse({ error: 'File contents do not match declared format.' }, 400);
-          }
-
-          const ext = extForMime(contentType);
-          if (!ext) {
-            return jsonResponse({ error: 'Unsupported media file type.' }, 400);
-          }
-
-          const folder = kind === 'video' ? 'videos' : 'photos';
-          const key = `${folder}/${crypto.randomUUID()}.${ext}`;
-
-          await env.MEDIA_BUCKET.put(key, buffer, {
-            httpMetadata: {
-              contentType,
-              cacheControl: 'public, max-age=31536000, immutable',
-            },
-          });
-
-          return jsonResponse({
-            key,
-            url: `/media/${key}`,
-            mimeType: contentType,
-            size: buffer.byteLength,
-          });
-        }
-
         if (pathname === '/api/admin/reviews' && request.method === 'POST') {
           const body = (await request.json().catch(() => null)) as Record<string, unknown> | null;
           if (!body) return jsonResponse({ error: 'Invalid JSON payload.' }, 400);
@@ -784,14 +773,16 @@ export default {
           const d = validated.data;
           const id = crypto.randomUUID();
           const now = new Date().toISOString();
-          const mediaType = deriveMediaType(d.videoKey, d.photoKey);
+          const mediaType = deriveMediaType(d.videoUrl, d.photoUrl);
 
           await env.DB.prepare(
             `INSERT INTO customer_reviews (
               id, customer_name, product_name, location, review_text, rating,
-              media_type, video_key, photo_key, video_mime, photo_mime, video_size, photo_size,
+              media_type, video_url, photo_url, video_file_id, photo_file_id,
+              video_mime, photo_mime, video_size, photo_size,
+              purchase_website, website_verified,
               status, source, is_published, permission_confirmed, display_order, created_at, updated_at
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'admin', ?, ?, ?, ?, ?)`
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'admin', ?, ?, ?, ?, ?)`
           )
             .bind(
               id,
@@ -801,12 +792,16 @@ export default {
               d.reviewText,
               d.rating,
               mediaType,
-              d.videoKey,
-              d.photoKey,
+              d.videoUrl,
+              d.photoUrl,
+              d.videoFileId,
+              d.photoFileId,
               d.videoMime,
               d.photoMime,
               d.videoSize,
               d.photoSize,
+              d.purchaseWebsite,
+              d.websiteVerified ? 1 : 0,
               d.status,
               d.isPublished ? 1 : 0,
               d.permissionConfirmed ? 1 : 0,
@@ -840,14 +835,16 @@ export default {
             if (validated.ok === false) return jsonResponse({ error: validated.error }, 400);
 
             const d = validated.data;
-            const mediaType = deriveMediaType(d.videoKey, d.photoKey);
+            const mediaType = deriveMediaType(d.videoUrl, d.photoUrl);
             const now = new Date().toISOString();
 
             await env.DB.prepare(
               `UPDATE customer_reviews
                SET customer_name = ?, product_name = ?, location = ?, review_text = ?, rating = ?,
-                   media_type = ?, video_key = ?, photo_key = ?, video_mime = ?, photo_mime = ?,
-                   video_size = ?, photo_size = ?, status = ?, is_published = ?, permission_confirmed = ?,
+                   media_type = ?, video_url = ?, photo_url = ?, video_file_id = ?, photo_file_id = ?,
+                   video_mime = ?, photo_mime = ?, video_size = ?, photo_size = ?,
+                   purchase_website = ?, website_verified = ?,
+                   status = ?, is_published = ?, permission_confirmed = ?,
                    display_order = ?, updated_at = ?
                WHERE id = ?`
             )
@@ -858,12 +855,16 @@ export default {
                 d.reviewText,
                 d.rating,
                 mediaType,
-                d.videoKey,
-                d.photoKey,
+                d.videoUrl,
+                d.photoUrl,
+                d.videoFileId,
+                d.photoFileId,
                 d.videoMime,
                 d.photoMime,
                 d.videoSize,
                 d.photoSize,
+                d.purchaseWebsite,
+                d.websiteVerified ? 1 : 0,
                 d.status,
                 d.isPublished ? 1 : 0,
                 d.permissionConfirmed ? 1 : 0,
@@ -873,13 +874,11 @@ export default {
               )
               .run();
 
-            if (env.MEDIA_BUCKET) {
-              if (existing.video_key && existing.video_key !== d.videoKey) {
-                await env.MEDIA_BUCKET.delete(existing.video_key);
-              }
-              if (existing.photo_key && existing.photo_key !== d.photoKey) {
-                await env.MEDIA_BUCKET.delete(existing.photo_key);
-              }
+            if (existing.video_file_id && existing.video_file_id !== d.videoFileId) {
+              await deleteImageKitFile(existing.video_file_id, env.IMAGEKIT_PRIVATE_KEY);
+            }
+            if (existing.photo_file_id && existing.photo_file_id !== d.photoFileId) {
+              await deleteImageKitFile(existing.photo_file_id, env.IMAGEKIT_PRIVATE_KEY);
             }
 
             const updated = await env.DB.prepare('SELECT * FROM customer_reviews WHERE id = ?')
@@ -890,10 +889,8 @@ export default {
 
           if (request.method === 'DELETE') {
             await env.DB.prepare('DELETE FROM customer_reviews WHERE id = ?').bind(id).run();
-            if (env.MEDIA_BUCKET) {
-              if (existing.video_key) await env.MEDIA_BUCKET.delete(existing.video_key);
-              if (existing.photo_key) await env.MEDIA_BUCKET.delete(existing.photo_key);
-            }
+            await deleteImageKitFile(existing.video_file_id, env.IMAGEKIT_PRIVATE_KEY);
+            await deleteImageKitFile(existing.photo_file_id, env.IMAGEKIT_PRIVATE_KEY);
             return jsonResponse({ ok: true });
           }
         }
@@ -908,14 +905,33 @@ export default {
             return jsonResponse({ error: 'Review not found.' }, 404);
           }
 
-          const body = (await request.json().catch(() => ({}))) as { action?: unknown };
+          const body = (await request.json().catch(() => ({}))) as {
+            action?: unknown;
+            purchaseWebsite?: unknown;
+            websiteVerified?: unknown;
+          };
           const action = typeof body.action === 'string' ? body.action : '';
           let nextStatus: 'pending' | 'approved' | 'rejected' = existing.status || 'pending';
           let nextPublished = existing.is_published === 1;
+          let nextWebsite = resolvePurchaseWebsite(existing.purchase_website);
+          let nextWebsiteVerified = existing.website_verified === 1;
+
+          if (isValidPurchaseWebsite(body.purchaseWebsite)) {
+            nextWebsite = body.purchaseWebsite;
+          }
+          if (typeof body.websiteVerified === 'boolean') {
+            nextWebsiteVerified = body.websiteVerified;
+          }
 
           if (action === 'approve' || action === 'publish') {
             if (existing.permission_confirmed !== 1) {
               return jsonResponse({ error: 'Confirm customer permission before publishing this review.' }, 400);
+            }
+            if (!nextWebsiteVerified) {
+              return jsonResponse(
+                { error: 'Please verify the customer purchase website before approving and publishing.' },
+                400
+              );
             }
             nextStatus = 'approved';
             nextPublished = true;
@@ -934,9 +950,18 @@ export default {
 
           const now = new Date().toISOString();
           await env.DB.prepare(
-            `UPDATE customer_reviews SET status = ?, is_published = ?, updated_at = ? WHERE id = ?`
+            `UPDATE customer_reviews
+             SET status = ?, is_published = ?, purchase_website = ?, website_verified = ?, updated_at = ?
+             WHERE id = ?`
           )
-            .bind(nextStatus, nextPublished ? 1 : 0, now, id)
+            .bind(
+              nextStatus,
+              nextPublished ? 1 : 0,
+              nextWebsite,
+              nextWebsiteVerified ? 1 : 0,
+              now,
+              id
+            )
             .run();
 
           const updated = await env.DB.prepare('SELECT * FROM customer_reviews WHERE id = ?')
@@ -955,11 +980,23 @@ export default {
             return jsonResponse({ error: 'Review not found.' }, 404);
           }
 
-          const body = (await request.json().catch(() => ({}))) as { isPublished?: unknown };
+          const body = (await request.json().catch(() => ({}))) as {
+            isPublished?: unknown;
+            websiteVerified?: unknown;
+          };
           const nextPublished = Boolean(body.isPublished);
+          const nextWebsiteVerified =
+            typeof body.websiteVerified === 'boolean' ? body.websiteVerified : existing.website_verified === 1;
+
           if (nextPublished && existing.permission_confirmed !== 1) {
             return jsonResponse(
               { error: 'Confirm customer permission before publishing this review.' },
+              400
+            );
+          }
+          if (nextPublished && !nextWebsiteVerified) {
+            return jsonResponse(
+              { error: 'Verify the selected purchase website before publishing this review.' },
               400
             );
           }
@@ -974,9 +1011,11 @@ export default {
 
           const now = new Date().toISOString();
           await env.DB.prepare(
-            `UPDATE customer_reviews SET status = ?, is_published = ?, updated_at = ? WHERE id = ?`
+            `UPDATE customer_reviews
+             SET status = ?, is_published = ?, website_verified = ?, updated_at = ?
+             WHERE id = ?`
           )
-            .bind(nextStatus, nextPublished ? 1 : 0, now, id)
+            .bind(nextStatus, nextPublished ? 1 : 0, nextWebsiteVerified ? 1 : 0, now, id)
             .run();
 
           const updated = await env.DB.prepare('SELECT * FROM customer_reviews WHERE id = ?')
@@ -992,7 +1031,7 @@ export default {
       }
     }
 
-    // 3. Static Assets Fallback (serves ./dist and SPA fallbacks)
+    // 2. Static Assets Fallback (serves ./dist and SPA fallbacks)
     return env.ASSETS.fetch(request as unknown as Parameters<Fetcher['fetch']>[0]) as unknown as Promise<Response>;
   },
 };

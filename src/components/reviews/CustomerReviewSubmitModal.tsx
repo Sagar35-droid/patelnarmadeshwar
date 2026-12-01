@@ -9,9 +9,15 @@ import {
   AlertCircle,
   Loader2,
   ShieldCheck,
+  Globe,
 } from 'lucide-react';
 import { PRODUCTS } from '../../data/products';
-import { MAX_PHOTO_BYTES, MAX_VIDEO_BYTES } from '../../../shared/reviewsValidation';
+import {
+  MAX_PHOTO_BYTES,
+  MAX_VIDEO_BYTES,
+  PURCHASE_WEBSITE_OPTIONS,
+  PurchaseWebsite,
+} from '../../../shared/reviewsValidation';
 import { submitPublicReview, uploadPublicReviewMedia } from '../../utils/reviewsApi';
 
 interface CustomerReviewSubmitModalProps {
@@ -28,16 +34,17 @@ export const CustomerReviewSubmitModal: React.FC<CustomerReviewSubmitModalProps>
   const [customerName, setCustomerName] = useState('');
   const [productName, setProductName] = useState('');
   const [location, setLocation] = useState('');
+  const [purchaseWebsite, setPurchaseWebsite] = useState<PurchaseWebsite>('authentic_narmadeshwar');
   const [rating, setRating] = useState<number>(5);
   const [reviewText, setReviewText] = useState('');
   const [permissionConfirmed, setPermissionConfirmed] = useState(false);
 
-  const [photoKey, setPhotoKey] = useState<string | null>(null);
+  const [photoFileId, setPhotoFileId] = useState<string | null>(null);
   const [photoUrl, setPhotoUrl] = useState<string | null>(null);
   const [photoSize, setPhotoSize] = useState<number | null>(null);
   const [photoProgress, setPhotoProgress] = useState<number | null>(null);
 
-  const [videoKey, setVideoKey] = useState<string | null>(null);
+  const [videoFileId, setVideoFileId] = useState<string | null>(null);
   const [videoUrl, setVideoUrl] = useState<string | null>(null);
   const [videoSize, setVideoSize] = useState<number | null>(null);
   const [videoProgress, setVideoProgress] = useState<number | null>(null);
@@ -55,14 +62,15 @@ export const CustomerReviewSubmitModal: React.FC<CustomerReviewSubmitModalProps>
     setCustomerName('');
     setProductName('');
     setLocation('');
+    setPurchaseWebsite('authentic_narmadeshwar');
     setRating(5);
     setReviewText('');
     setPermissionConfirmed(false);
-    setPhotoKey(null);
+    setPhotoFileId(null);
     setPhotoUrl(null);
     setPhotoSize(null);
     setPhotoProgress(null);
-    setVideoKey(null);
+    setVideoFileId(null);
     setVideoUrl(null);
     setVideoSize(null);
     setVideoProgress(null);
@@ -97,7 +105,7 @@ export const CustomerReviewSubmitModal: React.FC<CustomerReviewSubmitModalProps>
     setPhotoProgress(0);
     try {
       const uploaded = await uploadPublicReviewMedia(file, 'photo', (pct) => setPhotoProgress(pct));
-      setPhotoKey(uploaded.key);
+      setPhotoFileId(uploaded.fileId);
       setPhotoUrl(uploaded.url);
       setPhotoSize(uploaded.size);
     } catch (err) {
@@ -126,7 +134,7 @@ export const CustomerReviewSubmitModal: React.FC<CustomerReviewSubmitModalProps>
     setVideoProgress(0);
     try {
       const uploaded = await uploadPublicReviewMedia(file, 'video', (pct) => setVideoProgress(pct));
-      setVideoKey(uploaded.key);
+      setVideoFileId(uploaded.fileId);
       setVideoUrl(uploaded.url);
       setVideoSize(uploaded.size);
     } catch (err) {
@@ -163,10 +171,13 @@ export const CustomerReviewSubmitModal: React.FC<CustomerReviewSubmitModalProps>
         customerName: customerName.trim(),
         productName: productName.trim(),
         location: location.trim(),
+        purchaseWebsite,
         reviewText: reviewText.trim(),
         rating,
-        photoKey,
-        videoKey,
+        photoFileId,
+        photoUrl,
+        videoFileId,
+        videoUrl,
         photoSize,
         videoSize,
         permissionConfirmed,
@@ -222,7 +233,7 @@ export const CustomerReviewSubmitModal: React.FC<CustomerReviewSubmitModalProps>
               </h3>
               <p className="text-sm text-stone-300 leading-relaxed">{successMessage}</p>
               <p className="text-xs text-[#C5A059]">
-                Your review is saved as Pending and will appear publicly once verified and approved by our team.
+                Your review and purchase website selection are saved as Pending and will appear publicly once verified and approved by our team.
               </p>
             </div>
             <div className="flex items-center justify-center gap-3 pt-2">
@@ -277,6 +288,40 @@ export const CustomerReviewSubmitModal: React.FC<CustomerReviewSubmitModalProps>
                   placeholder="e.g., Bhopal, MP"
                   className="w-full px-4 py-2.5 rounded-xl bg-[#121212] border border-[#C5A059]/30 text-sm text-white placeholder:text-stone-500 focus:outline-none focus:border-[#C5A059]"
                 />
+              </div>
+            </div>
+
+            {/* Required Purchase Website Selector */}
+            <div>
+              <label className="block text-xs font-semibold text-stone-300 mb-2">
+                Which official website did you purchase from? *
+              </label>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                {PURCHASE_WEBSITE_OPTIONS.map((site) => {
+                  const selected = purchaseWebsite === site.id;
+                  return (
+                    <button
+                      key={site.id}
+                      type="button"
+                      onClick={() => setPurchaseWebsite(site.id)}
+                      className={`p-3 rounded-xl border text-left transition-all cursor-pointer flex items-start gap-2.5 ${
+                        selected
+                          ? 'bg-[#C5A059]/15 border-[#C5A059] text-white'
+                          : 'bg-[#121212] border-[#C5A059]/25 text-stone-300 hover:border-[#C5A059]/60'
+                      }`}
+                    >
+                      <Globe
+                        className={`w-4 h-4 mt-0.5 shrink-0 ${
+                          selected ? 'text-[#C5A059]' : 'text-stone-500'
+                        }`}
+                      />
+                      <div>
+                        <div className="text-xs font-bold">{site.label}</div>
+                        <div className="text-[11px] text-stone-400">{site.domain}</div>
+                      </div>
+                    </button>
+                  );
+                })}
               </div>
             </div>
 
@@ -340,7 +385,7 @@ export const CustomerReviewSubmitModal: React.FC<CustomerReviewSubmitModalProps>
               />
             </div>
 
-            {/* Optional Media Uploads */}
+            {/* Optional Media Uploads (ImageKit CDN) */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {/* Optional Photo Upload */}
               <div className="p-3.5 rounded-xl bg-[#121212] border border-[#C5A059]/25 space-y-2.5">
@@ -353,7 +398,7 @@ export const CustomerReviewSubmitModal: React.FC<CustomerReviewSubmitModalProps>
                     <button
                       type="button"
                       onClick={() => {
-                        setPhotoKey(null);
+                        setPhotoFileId(null);
                         setPhotoUrl(null);
                         setPhotoSize(null);
                         if (photoInputRef.current) photoInputRef.current.value = '';
@@ -416,7 +461,7 @@ export const CustomerReviewSubmitModal: React.FC<CustomerReviewSubmitModalProps>
                     <button
                       type="button"
                       onClick={() => {
-                        setVideoKey(null);
+                        setVideoFileId(null);
                         setVideoUrl(null);
                         setVideoSize(null);
                         if (videoInputRef.current) videoInputRef.current.value = '';
@@ -482,7 +527,7 @@ export const CustomerReviewSubmitModal: React.FC<CustomerReviewSubmitModalProps>
                   className="mt-0.5 accent-[#C5A059]"
                 />
                 <span>
-                  I confirm that this review and any uploaded photo/video are genuine, contain no personal phone numbers, and I grant permission to Authentic Narmadeshwar to publish my submission after admin review. *
+                  I confirm that this review and any uploaded photo/video are genuine, contain no personal phone numbers, and I grant permission to Keshrilal Patel (Authentic Narmadeshwar &amp; Sagar Narmadeshwar Shivling) to publish my submission after admin verification. *
                 </span>
               </label>
               <div className="flex items-center gap-1.5 text-[11px] text-stone-400 pl-6">

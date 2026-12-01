@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Video, Image as ImageIcon, Maximize2, MapPin, Package, Quote, Star } from 'lucide-react';
+import { Video, Image as ImageIcon, Maximize2, MapPin, Package, Quote, Star, Globe } from 'lucide-react';
 import type { CustomerReviewItem } from '../../data/reviewsData';
+import { getPurchaseWebsiteLabel } from '../../../shared/reviewsValidation';
 
 interface ReviewCardProps {
   review: CustomerReviewItem;
@@ -159,7 +160,7 @@ export const ReviewCard: React.FC<ReviewCardProps> = ({ review, onOpenMedia }) =
           ) : null}
         </div>
 
-        {/* Customer & Product Details (Phone numbers strictly excluded) */}
+        {/* Customer, Product & Purchase Website Details (Phone numbers strictly excluded) */}
         <div className="pt-3 border-t border-[#C5A059]/20 space-y-1.5">
           <h3 className="font-serif font-bold text-base text-white leading-snug">
             {review.customerName}
@@ -178,6 +179,22 @@ export const ReviewCard: React.FC<ReviewCardProps> = ({ review, onOpenMedia }) =
               <span>{review.location}</span>
             </p>
           ) : null}
+
+          <div className="pt-1">
+            <span
+              className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-semibold border ${
+                review.purchaseWebsite === 'sagar_narmadeshwar_shivling'
+                  ? 'bg-[#C5A059]/15 text-[#C5A059] border-[#C5A059]/45'
+                  : 'bg-[#242424] text-stone-200 border-[#C5A059]/25'
+              }`}
+            >
+              <Globe className="w-3 h-3 text-[#C5A059] shrink-0" />
+              <span>
+                Purchased from{' '}
+                {review.purchaseWebsiteLabel || getPurchaseWebsiteLabel(review.purchaseWebsite)}
+              </span>
+            </span>
+          </div>
         </div>
       </div>
     </article>

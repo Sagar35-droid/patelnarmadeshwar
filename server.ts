@@ -9,11 +9,14 @@ import {
   ALLOWED_VIDEO_MIMES,
   MAX_PHOTO_BYTES,
   MAX_VIDEO_BYTES,
-  SAFE_MEDIA_KEY_REGEX,
   ModerationStatus,
+  PurchaseWebsite,
   deriveMediaType,
   extForMime,
-  mimeForKey,
+  getPurchaseWebsiteLabel,
+  isValidImageKitFileId,
+  isValidImageKitUrl,
+  isValidPurchaseWebsite,
   validatePublicReviewInput,
   validateReviewInput,
   verifyMediaMagicBytes,
@@ -26,10 +29,11 @@ const PORT = Number(process.env.PORT || 3000);
 const LOCAL_WRANGLER_DIR = path.resolve(__dirname, '.wrangler');
 const LOCAL_DB_DIR = path.resolve(LOCAL_WRANGLER_DIR, 'local-d1');
 const LOCAL_DB_FILE = path.resolve(LOCAL_DB_DIR, 'reviews-store.json');
-const LOCAL_MEDIA_DIR = path.resolve(LOCAL_WRANGLER_DIR, 'local-r2');
 
 const SESSION_COOKIE_NAME = 'an_admin_session';
 const SESSION_TTL_SECONDS = 60 * 60 * 12;
+const IMAGEKIT_UPLOAD_URL = 'https://upload.imagekit.io/api/v1/files/upload';
+const IMAGEKIT_FILES_API_URL = 'https://api.imagekit.io/v1/files';
 
 interface StoredReview {
   id: string;
@@ -39,12 +43,16 @@ interface StoredReview {
   reviewText: string;
   rating: number;
   mediaType: 'video' | 'photo' | 'both' | 'text';
-  videoKey: string | null;
-  photoKey: string | null;
+  videoUrl: string | null;
+  photoUrl: string | null;
+  videoFileId: string | null;
+  photoFileId: string | null;
   videoMime: string | null;
   photoMime: string | null;
   videoSize: number | null;
   photoSize: number | null;
+  purchaseWebsite?: PurchaseWebsite;
+  websiteVerified?: boolean;
   isPublished: boolean;
   permissionConfirmed: boolean;
   displayOrder: number;
@@ -59,10 +67,8 @@ interface LocalStoreData {
   reviews: StoredReview[];
 }
 
-function ensureLocalStorageDirs(): void {
+function ensureLocalStorageDir(): void {
   fs.mkdirSync(LOCAL_DB_DIR, { recursive: true });
-  fs.mkdirSync(path.resolve(LOCAL_MEDIA_DIR, 'videos'), { recursive: true });
-  fs.mkdirSync(path.resolve(LOCAL_MEDIA_DIR, 'photos'), { recursive: true });
   if (!fs.existsSync(LOCAL_DB_FILE)) {
     const initial: LocalStoreData = { adminPasswordHash: null, reviews: [] };
     fs.writeFileSync(LOCAL_DB_FILE, JSON.stringify(initial, null, 2), 'utf8');
@@ -70,7 +76,7 @@ function ensureLocalStorageDirs(): void {
 }
 
 function readLocalStore(): LocalStoreData {
-  ensureLocalStorageDirs();
+  ensureLocalStorageDir();
   try {
     const raw = fs.readFileSync(LOCAL_DB_FILE, 'utf8');
     const parsed = JSON.parse(raw) as Partial<LocalStoreData>;
@@ -84,7 +90,7 @@ function readLocalStore(): LocalStoreData {
 }
 
 function writeLocalStore(data: LocalStoreData): void {
-  ensureLocalStorageDirs();
+  ensureLocalStorageDir();
   const tmpFile = `${LOCAL_DB_FILE}.tmp`;
   fs.writeFileSync(tmpFile, JSON.stringify(data, null, 2), 'utf8');
   fs.renameSync(tmpFile, LOCAL_DB_FILE);
@@ -94,6 +100,33 @@ const EPHEMERAL_SESSION_SECRET = crypto.randomBytes(32).toString('base64url');
 function getSessionSecret(): string {
   const configured = process.env.ADMIN_SESSION_SECRET?.trim();
   return configured && configured.length >= 16 ? configured : EPHEMERAL_SESSION_SECRET;
+}
+
+function getImageKitPrivateKey(): string | null {
+  const key = process.env.IMAGEKIT_PRIVATE_KEY?.trim();
+  return key && key.length > 0 ? key : null;
+}
+
+function buildImageKitBasicAuth(privateKey: string): string {
+  return `Basic ${Buffer.from(`${privateKey}:`).toString('base64')}`;
+}
+
+async function deleteImageKitFile(fileId: string | null | undefined): Promise<void> {
+  const privateKey = getImageKitPrivateKey();
+  if (!fileId || !privateKey) return;
+  const trimmed = fileId.trim();
+  if (!isValidImageKitFileId(trimmed)) return;
+  try {
+    const res = await fetch(`${IMAGEKIT_FILES_API_URL}/${encodeURIComponent(trimmed)}`, {
+      method: 'DELETE',
+      headers: { Authorization: buildImageKitBasicAuth(privateKey) },
+    });
+    if (!res.ok && res.status !== 404) {
+      console.warn(`ImageKit file deletion warning for ${trimmed}: HTTP ${res.status}`);
+    }
+  } catch (err) {
+    console.warn(`ImageKit file deletion error for ${trimmed}:`, err);
+  }
 }
 
 function hashScryptPassword(password: string, saltHex?: string): string {
@@ -176,26 +209,22 @@ function setSessionCookieHeader(req: Request, res: Response, token: string | nul
   res.setHeader('Set-Cookie', isHttps ? `${base}; Secure; SameSite=None; Partitioned` : `${base}; SameSite=Lax`);
 }
 
-function resolveConfinedMediaPath(key: string): string | null {
-  if (!SAFE_MEDIA_KEY_REGEX.test(key)) return null;
-  const resolved = path.resolve(LOCAL_MEDIA_DIR, key);
-  if (!resolved.startsWith(LOCAL_MEDIA_DIR + path.sep)) return null;
-  return resolved;
+function resolveStatus(r: StoredReview): ModerationStatus {
+  if (r.status === 'pending' || r.status === 'approved' || r.status === 'rejected') {
+    return r.status;
+  }
+  return r.isPublished ? 'approved' : 'pending';
 }
 
-function deleteLocalMediaFile(key: string | null): void {
-  if (!key) return;
-  const resolved = resolveConfinedMediaPath(key);
-  if (resolved && fs.existsSync(resolved)) {
-    try {
-      fs.unlinkSync(resolved);
-    } catch {
-      // Ignore file removal failures during cleanup
-    }
-  }
+function resolveWebsite(r: StoredReview): PurchaseWebsite {
+  return isValidPurchaseWebsite(r.purchaseWebsite) ? r.purchaseWebsite : 'authentic_narmadeshwar';
 }
 
 function serializePublicReview(r: StoredReview) {
+  const videoUrl = r.videoUrl && r.videoUrl.trim() ? r.videoUrl.trim() : undefined;
+  const photoUrl = r.photoUrl && r.photoUrl.trim() ? r.photoUrl.trim() : undefined;
+  const purchaseWebsite = resolveWebsite(r);
+
   return {
     id: r.id,
     customerName: r.customerName,
@@ -204,29 +233,25 @@ function serializePublicReview(r: StoredReview) {
     reviewText: r.reviewText,
     rating: r.rating,
     mediaType: r.mediaType,
-    videoUrl: r.videoKey ? `/media/${r.videoKey}` : undefined,
-    image: r.photoKey ? `/media/${r.photoKey}` : undefined,
-    photoUrl: r.photoKey ? `/media/${r.photoKey}` : undefined,
+    videoUrl,
+    image: photoUrl,
+    photoUrl,
+    purchaseWebsite,
+    purchaseWebsiteLabel: getPurchaseWebsiteLabel(purchaseWebsite),
     createdAt: r.createdAt,
   };
-}
-
-function resolveStatus(r: StoredReview): ModerationStatus {
-  if (r.status === 'pending' || r.status === 'approved' || r.status === 'rejected') {
-    return r.status;
-  }
-  return r.isPublished ? 'approved' : 'pending';
 }
 
 function serializeAdminReview(r: StoredReview) {
   return {
     ...serializePublicReview(r),
-    videoKey: r.videoKey,
-    photoKey: r.photoKey,
+    videoFileId: r.videoFileId || null,
+    photoFileId: r.photoFileId || null,
     videoMime: r.videoMime,
     photoMime: r.photoMime,
     videoSize: r.videoSize,
     photoSize: r.photoSize,
+    websiteVerified: typeof r.websiteVerified === 'boolean' ? r.websiteVerified : r.isPublished,
     status: resolveStatus(r),
     source: r.source === 'customer' ? 'customer' : 'admin',
     isPublished: r.isPublished,
@@ -251,7 +276,14 @@ function checkPublicRateLimit(key: string, limit: number, windowMs: number): boo
   return true;
 }
 
-function handleLocalUpload(req: Request, res: Response) {
+async function handleImageKitUpload(req: Request, res: Response) {
+  const privateKey = getImageKitPrivateKey();
+  if (!privateKey) {
+    return res.status(503).json({
+      error: 'ImageKit media storage (IMAGEKIT_PRIVATE_KEY) is not configured.',
+    });
+  }
+
   const kind = req.query.kind === 'video' ? 'video' : 'photo';
   const contentType = String(req.headers['content-type'] || '')
     .split(';')[0]
@@ -277,7 +309,8 @@ function handleLocalUpload(req: Request, res: Response) {
     });
   }
 
-  if (!verifyMediaMagicBytes(new Uint8Array(buf), contentType)) {
+  const bytes = new Uint8Array(buf);
+  if (!verifyMediaMagicBytes(bytes, contentType)) {
     return res.status(400).json({ error: 'File contents do not match declared format.' });
   }
 
@@ -286,100 +319,73 @@ function handleLocalUpload(req: Request, res: Response) {
     return res.status(400).json({ error: 'Unsupported media file type.' });
   }
 
-  const folder = kind === 'video' ? 'videos' : 'photos';
-  const key = `${folder}/${crypto.randomUUID()}.${ext}`;
-  const targetPath = resolveConfinedMediaPath(key);
-  if (!targetPath) {
-    return res.status(400).json({ error: 'Invalid upload destination.' });
-  }
+  const folder = `/authentic-narmadeshwar/reviews/${kind === 'video' ? 'videos' : 'photos'}`;
+  const fileName = `review-${crypto.randomUUID()}.${ext}`;
+  const formData = new FormData();
+  formData.append('file', new Blob([bytes], { type: contentType }), fileName);
+  formData.append('fileName', fileName);
+  formData.append('folder', folder);
+  formData.append('useUniqueFileName', 'true');
 
-  fs.mkdirSync(path.dirname(targetPath), { recursive: true });
-  fs.writeFileSync(targetPath, buf);
-  return res.json({
-    key,
-    url: `/media/${key}`,
-    mimeType: contentType,
-    size: buf.length,
-  });
+  try {
+    const ikRes = await fetch(IMAGEKIT_UPLOAD_URL, {
+      method: 'POST',
+      headers: { Authorization: buildImageKitBasicAuth(privateKey) },
+      body: formData,
+    });
+    const ikBody = (await ikRes.json().catch(() => ({}))) as {
+      fileId?: string;
+      url?: string;
+      message?: string;
+    };
+
+    if (!ikRes.ok || !ikBody.fileId || !ikBody.url || !isValidImageKitUrl(ikBody.url)) {
+      const errMsg = ikBody.message || `ImageKit upload failed (HTTP ${ikRes.status}).`;
+      return res.status(ikRes.status >= 400 && ikRes.status < 500 ? 400 : 502).json({ error: errMsg });
+    }
+
+    return res.json({
+      fileId: ikBody.fileId,
+      url: ikBody.url,
+      mimeType: contentType,
+      size: buf.length,
+    });
+  } catch (err) {
+    console.error('ImageKit upload failed:', err);
+    return res.status(502).json({ error: 'Unable to upload media to ImageKit.' });
+  }
 }
 
 async function startServer() {
-  ensureLocalStorageDirs();
+  ensureLocalStorageDir();
   const app = express();
   app.disable('x-powered-by');
   app.set('trust proxy', 1);
 
-  // Safe security headers
   app.use((_req, res, next) => {
     res.setHeader('X-Content-Type-Options', 'nosniff');
     next();
   });
 
-  // 1. Media Streaming Endpoint (supports HTTP 206 Partial Content Range requests for video playback)
-  app.use('/media', (req: Request, res: Response) => {
-    if (req.method !== 'GET' && req.method !== 'HEAD') {
-      return res.status(405).send('Method Not Allowed');
-    }
-    const rawPath = req.path.replace(/^\/+/, '');
-    const key = decodeURIComponent(rawPath);
-    const filePath = resolveConfinedMediaPath(key);
-    if (!filePath || !fs.existsSync(filePath)) {
-      return res.status(404).send('Not Found');
-    }
-
-    const stat = fs.statSync(filePath);
-    const contentType = mimeForKey(key);
-    const range = req.headers.range;
-
-    res.setHeader('Accept-Ranges', 'bytes');
-    res.setHeader('Content-Type', contentType);
-    res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
-
-    if (range) {
-      const match = range.match(/^bytes=(\d+)-(\d*)$/);
-      if (!match) {
-        res.setHeader('Content-Range', `bytes */${stat.size}`);
-        return res.status(416).end();
-      }
-      const start = parseInt(match[1], 10);
-      const requestedEnd = match[2] ? parseInt(match[2], 10) : stat.size - 1;
-      const end = Math.min(requestedEnd, stat.size - 1);
-      if (start >= stat.size || start > end) {
-        res.setHeader('Content-Range', `bytes */${stat.size}`);
-        return res.status(416).end();
-      }
-      res.status(206);
-      res.setHeader('Content-Range', `bytes ${start}-${end}/${stat.size}`);
-      res.setHeader('Content-Length', String(end - start + 1));
-      fs.createReadStream(filePath, { start, end }).pipe(res);
-      return;
-    }
-
-    res.status(200);
-    res.setHeader('Content-Length', String(stat.size));
-    fs.createReadStream(filePath).pipe(res);
-  });
-
-  // Raw binary body parser for admin and public media upload endpoints
   const rawMediaMiddleware = express.raw({
     type: ['video/mp4', 'image/jpeg', 'image/png', 'image/webp'],
     limit: MAX_VIDEO_BYTES + 1024,
   });
 
-  app.post('/api/admin/upload', rawMediaMiddleware, (req: Request, res: Response) => {
+  app.post('/api/admin/upload', rawMediaMiddleware, async (req: Request, res: Response) => {
     const { token, fromCookie } = extractAuthToken(req);
     if ((fromCookie && !isSameOriginMutation(req)) || !verifySessionToken(token, getSessionSecret())) {
       return res.status(401).json({ error: 'Unauthorized. Please sign in.' });
     }
-    return handleLocalUpload(req, res);
+    return handleImageKitUpload(req, res);
   });
 
-  app.post('/api/reviews/upload', rawMediaMiddleware, (req: Request, res: Response) => {
+  app.post('/api/reviews/upload', rawMediaMiddleware, async (req: Request, res: Response) => {
     const ip = req.ip || 'unknown';
     if (!checkPublicRateLimit(`upload:${ip}`, 12, 15 * 60 * 1000)) {
       return res.status(429).json({ error: 'Too many uploads. Please wait a few minutes.' });
     }
-    return handleLocalUpload(req, res);
+    return handleImageKitUpload(req, res);
   });
 
   app.use('/api', express.json({ limit: '1mb' }));
@@ -396,7 +402,13 @@ async function startServer() {
   };
 
   app.get('/api/health', (_req: Request, res: Response) => {
-    res.json({ ok: true, runtime: 'local-preview-server', storageProvider: 'local-wrangler-store' });
+    res.json({
+      ok: true,
+      runtime: 'local-preview-server',
+      dbBound: true,
+      imagekitConfigured: Boolean(getImageKitPrivateKey()),
+      mediaProvider: 'imagekit',
+    });
   });
 
   app.get('/api/reviews', (_req: Request, res: Response) => {
@@ -407,7 +419,7 @@ async function startServer() {
     res.json({
       reviews: published.map(serializePublicReview),
       configured: true,
-      storageProvider: 'local-wrangler-store',
+      storageProvider: 'local-d1-imagekit',
     });
   });
 
@@ -429,13 +441,17 @@ async function startServer() {
       location: d.location,
       reviewText: d.reviewText,
       rating: d.rating,
-      mediaType: deriveMediaType(d.videoKey, d.photoKey),
-      videoKey: d.videoKey,
-      photoKey: d.photoKey,
+      mediaType: deriveMediaType(d.videoUrl, d.photoUrl),
+      videoUrl: d.videoUrl,
+      photoUrl: d.photoUrl,
+      videoFileId: d.videoFileId,
+      photoFileId: d.photoFileId,
       videoMime: d.videoMime,
       photoMime: d.photoMime,
       videoSize: d.videoSize,
       photoSize: d.photoSize,
+      purchaseWebsite: d.purchaseWebsite,
+      websiteVerified: false,
       status: 'pending',
       source: 'customer',
       isPublished: false,
@@ -452,7 +468,8 @@ async function startServer() {
     return res.status(201).json({
       ok: true,
       status: 'pending',
-      message: 'Thank you! Your review has been submitted and is pending admin approval.',
+      message:
+        'Thank you! Your review and purchase website selection have been submitted and are pending admin verification & approval.',
     });
   });
 
@@ -461,14 +478,16 @@ async function startServer() {
     const hasEnvPass = Boolean(process.env.ADMIN_PASSWORD && process.env.ADMIN_PASSWORD.trim().length > 0);
     const hasDbHash = Boolean(store.adminPasswordHash);
     const { token } = extractAuthToken(req);
+    const imagekitConfigured = Boolean(getImageKitPrivateKey());
     res.json({
       authenticated: verifySessionToken(token, getSessionSecret()),
       setupRequired: !hasEnvPass && !hasDbHash,
       authMode: hasEnvPass ? 'env-secret' : 'db-bootstrap',
-      storageProvider: 'local-wrangler-store',
-      storageConfigured: true,
+      storageProvider: 'local-d1-imagekit',
+      storageConfigured: imagekitConfigured,
       dbConfigured: true,
-      mediaConfigured: true,
+      mediaConfigured: imagekitConfigured,
+      imagekitConfigured,
     });
   });
 
@@ -556,13 +575,17 @@ async function startServer() {
       location: d.location,
       reviewText: d.reviewText,
       rating: d.rating,
-      mediaType: deriveMediaType(d.videoKey, d.photoKey),
-      videoKey: d.videoKey,
-      photoKey: d.photoKey,
+      mediaType: deriveMediaType(d.videoUrl, d.photoUrl),
+      videoUrl: d.videoUrl,
+      photoUrl: d.photoUrl,
+      videoFileId: d.videoFileId,
+      photoFileId: d.photoFileId,
       videoMime: d.videoMime,
       photoMime: d.photoMime,
       videoSize: d.videoSize,
       photoSize: d.photoSize,
+      purchaseWebsite: d.purchaseWebsite,
+      websiteVerified: d.websiteVerified,
       isPublished: d.isPublished,
       permissionConfirmed: d.permissionConfirmed,
       displayOrder: d.displayOrder,
@@ -579,7 +602,7 @@ async function startServer() {
     return res.status(201).json({ review: serializeAdminReview(newReview) });
   });
 
-  app.put('/api/admin/reviews/:id', requireAdmin, (req: Request, res: Response) => {
+  app.put('/api/admin/reviews/:id', requireAdmin, async (req: Request, res: Response) => {
     const id = req.params.id;
     const store = readLocalStore();
     const idx = store.reviews.findIndex((r) => r.id === id);
@@ -597,13 +620,17 @@ async function startServer() {
       location: d.location,
       reviewText: d.reviewText,
       rating: d.rating,
-      mediaType: deriveMediaType(d.videoKey, d.photoKey),
-      videoKey: d.videoKey,
-      photoKey: d.photoKey,
+      mediaType: deriveMediaType(d.videoUrl, d.photoUrl),
+      videoUrl: d.videoUrl,
+      photoUrl: d.photoUrl,
+      videoFileId: d.videoFileId,
+      photoFileId: d.photoFileId,
       videoMime: d.videoMime,
       photoMime: d.photoMime,
       videoSize: d.videoSize,
       photoSize: d.photoSize,
+      purchaseWebsite: d.purchaseWebsite,
+      websiteVerified: d.websiteVerified,
       status: d.status,
       source: existing.source === 'customer' ? 'customer' : 'admin',
       isPublished: d.isPublished,
@@ -615,8 +642,12 @@ async function startServer() {
     store.reviews[idx] = updated;
     writeLocalStore(store);
 
-    if (existing.videoKey && existing.videoKey !== d.videoKey) deleteLocalMediaFile(existing.videoKey);
-    if (existing.photoKey && existing.photoKey !== d.photoKey) deleteLocalMediaFile(existing.photoKey);
+    if (existing.videoFileId && existing.videoFileId !== d.videoFileId) {
+      await deleteImageKitFile(existing.videoFileId);
+    }
+    if (existing.photoFileId && existing.photoFileId !== d.photoFileId) {
+      await deleteImageKitFile(existing.photoFileId);
+    }
 
     return res.json({ review: serializeAdminReview(updated) });
   });
@@ -631,10 +662,24 @@ async function startServer() {
     const action = typeof req.body?.action === 'string' ? req.body.action : '';
     let nextStatus: ModerationStatus = resolveStatus(existing);
     let nextPublished = existing.isPublished;
+    let nextWebsite = resolveWebsite(existing);
+    let nextWebsiteVerified = Boolean(existing.websiteVerified);
+
+    if (isValidPurchaseWebsite(req.body?.purchaseWebsite)) {
+      nextWebsite = req.body.purchaseWebsite;
+    }
+    if (typeof req.body?.websiteVerified === 'boolean') {
+      nextWebsiteVerified = req.body.websiteVerified;
+    }
 
     if (action === 'approve' || action === 'publish') {
       if (!existing.permissionConfirmed) {
         return res.status(400).json({ error: 'Confirm customer permission before publishing this review.' });
+      }
+      if (!nextWebsiteVerified) {
+        return res.status(400).json({
+          error: 'Please verify the customer purchase website before approving and publishing.',
+        });
       }
       nextStatus = 'approved';
       nextPublished = true;
@@ -648,11 +693,13 @@ async function startServer() {
       nextStatus = 'pending';
       nextPublished = false;
     } else {
-      return res.status(400).json({ error: 'Invalid moderation action.' });
+      return jsonError(res, 400, 'Invalid moderation action.');
     }
 
     existing.status = nextStatus;
     existing.isPublished = nextPublished;
+    existing.purchaseWebsite = nextWebsite;
+    existing.websiteVerified = nextWebsiteVerified;
     existing.updatedAt = new Date().toISOString();
     store.reviews[idx] = existing;
     writeLocalStore(store);
@@ -668,8 +715,18 @@ async function startServer() {
 
     const existing = store.reviews[idx];
     const nextPublished = Boolean(req.body?.isPublished);
+    const nextWebsiteVerified =
+      typeof req.body?.websiteVerified === 'boolean'
+        ? req.body.websiteVerified
+        : Boolean(existing.websiteVerified);
+
     if (nextPublished && !existing.permissionConfirmed) {
       return res.status(400).json({ error: 'Confirm customer permission before publishing this review.' });
+    }
+    if (nextPublished && !nextWebsiteVerified) {
+      return res.status(400).json({
+        error: 'Verify the selected purchase website before publishing this review.',
+      });
     }
 
     const currentStatus = resolveStatus(existing);
@@ -681,6 +738,7 @@ async function startServer() {
           ? 'pending'
           : 'approved';
     existing.isPublished = nextPublished;
+    existing.websiteVerified = nextWebsiteVerified;
     existing.updatedAt = new Date().toISOString();
     store.reviews[idx] = existing;
     writeLocalStore(store);
@@ -688,7 +746,7 @@ async function startServer() {
     return res.json({ review: serializeAdminReview(existing) });
   });
 
-  app.delete('/api/admin/reviews/:id', requireAdmin, (req: Request, res: Response) => {
+  app.delete('/api/admin/reviews/:id', requireAdmin, async (req: Request, res: Response) => {
     const id = req.params.id;
     const store = readLocalStore();
     const idx = store.reviews.findIndex((r) => r.id === id);
@@ -697,8 +755,8 @@ async function startServer() {
     const [removed] = store.reviews.splice(idx, 1);
     writeLocalStore(store);
 
-    deleteLocalMediaFile(removed.videoKey);
-    deleteLocalMediaFile(removed.photoKey);
+    await deleteImageKitFile(removed.videoFileId);
+    await deleteImageKitFile(removed.photoFileId);
 
     return res.json({ ok: true });
   });
@@ -728,6 +786,10 @@ async function startServer() {
   app.listen(PORT, '0.0.0.0', () => {
     console.log(`Authentic Narmadeshwar full-stack server running on http://0.0.0.0:${PORT}`);
   });
+}
+
+function jsonError(res: Response, status: number, message: string) {
+  return res.status(status).json({ error: message });
 }
 
 startServer().catch((err) => {

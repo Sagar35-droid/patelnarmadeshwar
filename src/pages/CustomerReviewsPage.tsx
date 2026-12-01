@@ -7,6 +7,7 @@ import { useRouter } from '../context/RouterContext';
 import { BUSINESS_CONFIG } from '../config/businessConfig';
 import { trackWhatsAppConversion } from '../utils/whatsapp';
 import { Breadcrumbs } from '../components/common/Breadcrumbs';
+import { AssociatedWebsiteSection } from '../components/common/AssociatedWebsiteSection';
 import { ReviewCard } from '../components/reviews/ReviewCard';
 import { ReviewMediaModal } from '../components/reviews/ReviewMediaModal';
 import { CustomerReviewSubmitModal } from '../components/reviews/CustomerReviewSubmitModal';
@@ -287,6 +288,9 @@ export const CustomerReviewsPage: React.FC = () => {
           </div>
         </div>
       </section>
+
+      {/* Our Associated Website Section */}
+      <AssociatedWebsiteSection variant="dark" className="mt-12" />
 
       <ReviewMediaModal
         review={selectedReview}

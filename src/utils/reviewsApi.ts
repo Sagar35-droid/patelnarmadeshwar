@@ -1,4 +1,5 @@
 import type { CustomerReviewItem } from '../data/reviewsData';
+import type { PurchaseWebsite } from '../../shared/reviewsValidation';
 
 // Held strictly in JS memory — never persisted to localStorage or sessionStorage.
 let inMemoryAdminToken: string | null = null;
@@ -19,10 +20,11 @@ export interface AdminSessionStatus {
   storageConfigured: boolean;
   dbConfigured: boolean;
   mediaConfigured: boolean;
+  imagekitConfigured: boolean;
 }
 
 export interface UploadedMediaResult {
-  key: string;
+  fileId: string;
   url: string;
   mimeType: string;
   size: number;
@@ -34,10 +36,14 @@ export interface ReviewSavePayload {
   location: string;
   reviewText: string;
   rating: number;
-  videoKey: string | null;
-  photoKey: string | null;
+  videoUrl: string | null;
+  photoUrl: string | null;
+  videoFileId: string | null;
+  photoFileId: string | null;
   videoSize: number | null;
   photoSize: number | null;
+  purchaseWebsite: PurchaseWebsite;
+  websiteVerified: boolean;
   isPublished: boolean;
   permissionConfirmed: boolean;
   displayOrder: number;
@@ -50,8 +56,11 @@ export interface PublicReviewSubmitPayload {
   location?: string;
   reviewText: string;
   rating: number;
-  videoKey: string | null;
-  photoKey: string | null;
+  purchaseWebsite: PurchaseWebsite;
+  videoUrl: string | null;
+  photoUrl: string | null;
+  videoFileId: string | null;
+  photoFileId: string | null;
   videoSize: number | null;
   photoSize: number | null;
   permissionConfirmed: boolean;
@@ -113,10 +122,11 @@ export async function fetchAdminSession(): Promise<AdminSessionStatus> {
     authenticated: Boolean(data.authenticated),
     setupRequired: Boolean(data.setupRequired),
     authMode: (data.authMode as AdminSessionStatus['authMode']) || 'db-bootstrap',
-    storageProvider: String(data.storageProvider || 'unknown'),
+    storageProvider: String(data.storageProvider || 'cloudflare-d1-imagekit'),
     storageConfigured: Boolean(data.storageConfigured),
     dbConfigured: Boolean(data.dbConfigured),
     mediaConfigured: Boolean(data.mediaConfigured),
+    imagekitConfigured: Boolean(data.imagekitConfigured ?? data.mediaConfigured),
   };
 }
 
@@ -263,7 +273,10 @@ export async function submitPublicReview(
   return {
     ok: Boolean(data.ok),
     status: 'pending',
-    message: String(data.message || 'Thank you! Your review is pending admin approval.'),
+    message: String(
+      data.message ||
+        'Thank you! Your review has been submitted and is pending admin verification & approval.'
+    ),
   };
 }
 
@@ -297,13 +310,14 @@ export async function updateAdminReview(id: string, payload: ReviewSavePayload):
 
 export async function moderateAdminReview(
   id: string,
-  action: ModerationAction
+  action: ModerationAction,
+  options?: { purchaseWebsite?: PurchaseWebsite; websiteVerified?: boolean }
 ): Promise<CustomerReviewItem> {
   const res = await fetch(`/api/admin/reviews/${encodeURIComponent(id)}/moderate`, {
     method: 'PATCH',
     credentials: 'include',
     headers: buildHeaders({ 'Content-Type': 'application/json' }),
-    body: JSON.stringify({ action }),
+    body: JSON.stringify({ action, ...(options || {}) }),
   });
   const data = await parseJsonSafe(res);
   if (!res.ok || !data.review) {
@@ -312,12 +326,16 @@ export async function moderateAdminReview(
   return data.review as CustomerReviewItem;
 }
 
-export async function toggleReviewPublish(id: string, isPublished: boolean): Promise<CustomerReviewItem> {
+export async function toggleReviewPublish(
+  id: string,
+  isPublished: boolean,
+  websiteVerified?: boolean
+): Promise<CustomerReviewItem> {
   const res = await fetch(`/api/admin/reviews/${encodeURIComponent(id)}/publish`, {
     method: 'PATCH',
     credentials: 'include',
     headers: buildHeaders({ 'Content-Type': 'application/json' }),
-    body: JSON.stringify({ isPublished }),
+    body: JSON.stringify({ isPublished, websiteVerified }),
   });
   const data = await parseJsonSafe(res);
   if (!res.ok || !data.review) {
