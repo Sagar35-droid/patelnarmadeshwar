@@ -65,6 +65,12 @@ export const HOME_FAQS: HomeFAQItem[] = [
     questionHindi: 'प्राकृतिक नर्मदेश्वर शिवलिंग की देखभाल कैसे करें?',
     answer: 'Rinse gently with clean water after daily Abhishek and pat dry with a soft cotton cloth. Never use soap, detergent, acid, or abrasive scrubbers. Applying a light touch of natural sandalwood paste or pure oil occasionally keeps the stone nourished and naturally lustrous.',
     answerHindi: 'अभिषेक के बाद शिवलिंग को स्वच्छ जल से धोकर मुलायम सूती वस्त्र से पोंछें। कभी भी साबुन, एसिड या केमिकल क्लीनर का उपयोग न करें। शुद्ध चंदन लगाने से प्राकृतिक पाषाण की चमक बनी रहती है।'
+  },
+  {
+    question: 'Do you offer Free Delivery?',
+    questionHindi: 'क्या डिलीवरी निशुल्क (Free Delivery) है?',
+    answer: 'Yes, all orders include Free Delivery across India and supported international locations. Each Shivling and Jaladhari is packed securely in a cushioned wooden box.',
+    answerHindi: 'हाँ, भारत एवं सेवा-योग्य अंतर्राष्ट्रीय स्थानों पर निशुल्क डिलीवरी (Free Delivery) उपलब्ध है। प्रत्येक शिवलिंग सुरक्षित काष्ठ बॉक्स में भेजा जाता है।'
   }
 ];
 

@@ -113,10 +113,10 @@ export const FAQPage: React.FC = () => {
     },
     {
       category: 'delivery',
-      question: 'Do you deliver across India and internationally?',
-      questionHindi: 'क्या आप पूरे भारत एवं विदेशों में सुरक्षित डिलीवरी प्रदान करते हैं?',
-      answer: 'Yes, we provide delivery across India and worldwide locations where express courier serviceability is supported. Parcels are dispatched with established courier partners with tracking details shared on WhatsApp.',
-      answerHindi: 'हाँ, हम भारत एवं उन सभी अंतर्राष्ट्रीय स्थानों पर सुरक्षित कूरियर डिलीवरी प्रदान करते हैं जहाँ कूरियर सेवा उपलब्ध है। पार्सल रवाना होते ही ट्रैकिंग विवरण साझा किया जाता है।'
+      question: 'Is delivery free across India and internationally?',
+      questionHindi: 'क्या पूरे भारत एवं विदेशों में डिलीवरी निशुल्क (Free Delivery) है?',
+      answer: 'Yes, all orders include Free Delivery across India and worldwide locations where express courier serviceability is supported. Parcels are packed securely in cushioned wooden boxes and dispatched with tracking details shared on WhatsApp.',
+      answerHindi: 'हाँ, भारत एवं सभी सेवा-योग्य अंतर्राष्ट्रीय स्थानों पर निशुल्क डिलीवरी (Free Delivery) उपलब्ध है। पार्सल मजबूत लकड़ी के बॉक्स में सुरक्षित भेजकर ट्रैकिंग विवरण व्हाट्सएप पर साझा किया जाता है।'
     },
     {
       category: 'delivery',
@@ -172,7 +172,7 @@ export const FAQPage: React.FC = () => {
   useEffect(() => {
     updatePageSEO({
       title: 'Frequently Asked Questions (FAQ) | Authentic Narmadeshwar Shivling',
-      description: 'Answers on natural Narmadeshwar Shivling identification, Bakawan origin, home temple sizing, Jaladhari placement, wooden crate packing, and worldwide delivery.',
+      description: 'Answers on natural Narmadeshwar Shivling identification, Bakawan origin, home temple sizing, Jaladhari placement, wooden crate packing, and Free Delivery.',
       keywords: [
         'Narmadeshwar Shivling FAQ',
         'Narmadeshwar Shivling kya hai',
@@ -216,7 +216,7 @@ export const FAQPage: React.FC = () => {
             Frequently Asked Questions (FAQ)
           </h1>
           <p className="text-xs sm:text-sm text-stone-600 max-w-2xl mx-auto leading-relaxed">
-            Find answers to common questions about authentic Narmadeshwar Shivlings, worldwide delivery, wooden crate packaging, and COD payments.
+            Find answers to common questions about authentic Narmadeshwar Shivlings, Free Delivery, wooden crate packaging, and COD payments.
           </p>
         </div>
 
@@ -225,7 +225,7 @@ export const FAQPage: React.FC = () => {
           {[
             { id: 'all', label: 'All Questions / सभी प्रश्न' },
             { id: 'about', label: 'Shivling & Authenticity' },
-            { id: 'delivery', label: 'Worldwide Delivery & Packing' },
+            { id: 'delivery', label: 'Free Delivery & Packing' },
             { id: 'payment', label: 'Ordering & Payment' },
             { id: 'orders', label: 'Tracking & Support' },
           ].map((tab) => (

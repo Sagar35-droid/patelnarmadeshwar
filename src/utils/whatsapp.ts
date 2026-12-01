@@ -135,9 +135,10 @@ export function getOrderWhatsAppMessageText(params: OrderWhatsAppParams): string
   });
 
   lines.push('');
+  lines.push(`*Delivery:* Free Delivery`);
   lines.push(`*Total Order Amount:* ₹${params.subtotal.toLocaleString('en-IN')}`);
   lines.push('');
-  lines.push('Please share payment methods, delivery details, and confirm my order.');
+  lines.push('Please share payment methods, dispatch details, and confirm my order.');
 
   return lines.join('\n');
 }

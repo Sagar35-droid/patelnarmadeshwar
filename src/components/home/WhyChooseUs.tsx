@@ -38,10 +38,10 @@ export const WhyChooseUs: React.FC = () => {
     },
     {
       icon: Globe2,
-      title: 'Delivery Across India and Worldwide',
-      titleHindi: 'भारत एवं विश्वव्यापी डिलीवरी',
-      desc: 'Reliable doorstep shipping across India and worldwide locations where courier delivery is supported via established courier partners.',
-      descHindi: 'प्रतिष्ठित कूरियर सेवाओं के माध्यम से भारत एवं सेवा-योग्य अंतर्राष्ट्रीय स्थानों पर सुरक्षित डिलीवरी।'
+      title: 'Free Delivery Across India & Worldwide',
+      titleHindi: 'निशुल्क भारत एवं विश्वव्यापी डिलीवरी',
+      desc: 'Free Delivery with reliable doorstep shipping across India and supported global locations via established courier partners.',
+      descHindi: 'प्रतिष्ठित कूरियर सेवाओं के माध्यम से भारत एवं सेवा-योग्य अंतर्राष्ट्रीय स्थानों पर निशुल्क एवं सुरक्षित डिलीवरी।'
     },
     {
       icon: MessageCircle,

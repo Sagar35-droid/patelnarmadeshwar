@@ -335,6 +335,9 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({ productId 
                     {formatPrice(pricing.sellingPrice)}
                   </span>
                 </div>
+                <p className="text-xs font-bold text-emerald-700 mt-1">
+                  Free Delivery (Cushioned Wooden Box Packing)
+                </p>
               </div>
 
               <div>
@@ -476,8 +479,8 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({ productId 
                   <ShieldCheck className="w-3.5 h-3.5 text-[#8B6508]" /> Direct from Bakawan
                 </span>
                 <span>•</span>
-                <span className="flex items-center gap-1">
-                  <Truck className="w-3.5 h-3.5 text-[#8B6508]" /> Cushioned Wooden Box Packing
+                <span className="flex items-center gap-1 font-semibold text-emerald-700">
+                  <Truck className="w-3.5 h-3.5 text-emerald-700" /> Free Delivery · Cushioned Wooden Box Packing
                 </span>
               </div>
             </div>
@@ -530,6 +533,12 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({ productId 
                         <dt className="text-stone-600 font-medium">Packaging</dt>
                         <dd className="col-span-2 font-bold text-[#1A1A1A]">
                           Cushioned Wooden Box with Protective Foam &amp; Cloth
+                        </dd>
+                      </div>
+                      <div className="grid grid-cols-3 gap-2 px-4 py-2.5">
+                        <dt className="text-stone-600 font-medium">Delivery</dt>
+                        <dd className="col-span-2 font-bold text-emerald-700">
+                          Free Delivery (Across India &amp; Worldwide)
                         </dd>
                       </div>
                       <div className="grid grid-cols-3 gap-2 px-4 py-2.5">
@@ -660,7 +669,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({ productId 
                 <span>WhatsApp Ordering, Shipping &amp; Replacement Policies</span>
               </div>
               <p className="text-xs text-stone-700 leading-relaxed">
-                Orders are completed personally via WhatsApp (+91 9301531448) with owner Keshrilal Patel, who discusses payment options and delivery details before confirming dispatch. Parcels are shipped in multi-layer cushioned wooden crates. Report transit damage with unboxing video within 24 hours of delivery.
+                Orders include Free Delivery in multi-layer cushioned wooden crates and are completed personally via WhatsApp (+91 9301531448) with owner Keshrilal Patel, who discusses payment options and delivery details before confirming dispatch. Report transit damage with unboxing video within 24 hours of delivery.
               </p>
               <div className="flex flex-wrap gap-3 text-xs font-bold text-[#8B6508]">
                 <a

@@ -115,7 +115,7 @@ export const CancellationPolicyPage: React.FC = () => {
                 Authentic Narmadeshwar does not collect online payments or mandatory advance booking fees on the website.
               </p>
               <p className="text-xs text-amber-900 leading-relaxed">
-                All payment methods, shipping details, and wooden crate packing are discussed personally on WhatsApp ({BUSINESS_CONFIG.phoneDisplay}) before your order is confirmed and dispatched.
+                All orders include Free Delivery. Payment methods, dispatch details, and wooden crate packing are discussed personally on WhatsApp ({BUSINESS_CONFIG.phoneDisplay}) before your order is confirmed and dispatched.
               </p>
             </div>
 

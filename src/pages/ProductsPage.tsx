@@ -180,7 +180,7 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({ noindex = false }) =
             Explore authentic, naturally formed Narmadeshwar Shivlings directly from the sacred Narmada River in Bakawan, Madhya Pradesh. All 38 natural pieces come with listed Shivling dimensions, measured weight, and matching Jaladhari details.
           </p>
           <p className="text-[11px] text-stone-300 pt-1">
-            Natural Narmada River Stone · Bakawan Artisan Selection · Cushioned Wooden Box Packing · Worldwide Delivery
+            Natural Narmada River Stone · Bakawan Artisan Selection · Cushioned Wooden Box Packing · Free Delivery
           </p>
         </div>
       </section>

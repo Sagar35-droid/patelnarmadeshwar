@@ -67,7 +67,7 @@ export const WorkshopPackagingSection: React.FC = () => {
               From Narmada Riverbanks to Cushioned Wooden Crates
             </h2>
             <p className="text-stone-600 text-xs sm:text-sm leading-relaxed">
-              Inside our family workshop in Bakawan, MP: careful stone selection, accurate Jaladhari pairing, and reinforced transit packaging backed by transit-damage replacement support.
+              Inside our family workshop in Bakawan, MP: careful stone selection, accurate Jaladhari pairing, reinforced wooden box packaging, and Free Delivery backed by transit-damage replacement support.
             </p>
           </div>
 

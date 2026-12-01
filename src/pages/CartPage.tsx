@@ -239,8 +239,8 @@ export const CartPage: React.FC = () => {
                   </div>
                 )}
                 <div className="flex items-center justify-between text-stone-600">
-                  <span>Shipping</span>
-                  <span className="text-xs font-medium text-[#8B6508]">Confirmed before dispatch</span>
+                  <span>Delivery</span>
+                  <span className="text-xs font-bold text-emerald-700">Free Delivery</span>
                 </div>
                 <div className="pt-3 border-t border-[#C5A059]/20 flex items-center justify-between text-base sm:text-lg font-serif font-bold text-[#1A1A1A]">
                   <span>Items Subtotal</span>
@@ -252,7 +252,7 @@ export const CartPage: React.FC = () => {
                 <p className="flex items-start gap-2">
                   <Truck className="w-4 h-4 text-[#C5A059] shrink-0 mt-0.5" />
                   <span>
-                    Delivery availability, wooden box packing details, and shipping charges for your PIN code / country are discussed personally via WhatsApp before dispatch.
+                    Free Delivery with protective wooden box packing. Delivery availability for your PIN code / country is confirmed personally via WhatsApp before dispatch.
                   </span>
                 </p>
                 <p className="flex items-start gap-2">

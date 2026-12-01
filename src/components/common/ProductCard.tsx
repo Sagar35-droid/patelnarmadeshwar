@@ -166,6 +166,9 @@ export const ProductCard: React.FC<ProductCardProps> = ({
                   </span>
                 )}
               </div>
+              <span className="text-[10px] sm:text-[11px] font-semibold text-emerald-700 block mt-0.5">
+                Free Delivery
+              </span>
             </div>
 
             <div className="text-right shrink-0">

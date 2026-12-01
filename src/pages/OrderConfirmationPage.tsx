@@ -133,10 +133,13 @@ export const OrderConfirmationPage: React.FC<OrderConfirmationPageProps> = ({ or
                 Status: <strong>Ready to Send on WhatsApp</strong>
               </p>
               <p className="text-stone-700">
+                Delivery: <strong className="text-emerald-700">Free Delivery</strong>
+              </p>
+              <p className="text-stone-700">
                 Total Order Amount: <strong>{formatPrice(order.subtotal)}</strong>
               </p>
               <p className="text-xs text-stone-500 leading-relaxed">
-                Payment options and delivery details will be discussed personally by {BUSINESS_CONFIG.ownerName} on WhatsApp before confirming your order.
+                Payment options and courier dispatch details will be discussed personally by {BUSINESS_CONFIG.ownerName} on WhatsApp before confirming your order.
               </p>
             </div>
           </div>

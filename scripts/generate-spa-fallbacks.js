@@ -502,6 +502,11 @@ const HOME_CORE_FAQS = [
     answer:
       'Rinse gently with clean water after daily Abhishek and pat dry with a soft cotton cloth. Never use soap, detergent, acid, or abrasive scrubbers. Applying a light touch of natural sandalwood paste or pure oil occasionally keeps the stone nourished and naturally lustrous.',
   },
+  {
+    question: 'Do you offer Free Delivery?',
+    answer:
+      'Yes, all orders include Free Delivery across India and supported international locations. Each Shivling and Jaladhari is packed securely in a cushioned wooden box.',
+  },
 ];
 
 // 1. Update root dist/index.html with verified homepage schemas
@@ -560,7 +565,7 @@ const homeBodyHtml = `
       <div class="an-card"><p class="an-card-t">Natural Narmada River Stone</p><p class="an-card-hi">प्राकृतिक नर्मदा नदी पाषाण</p><p class="an-card-d">Naturally formed river stones sourced directly from the sacred Narmada River</p></div>
       <div class="an-card"><p class="an-card-t">Carefully Selected Products</p><p class="an-card-hi">सावधानीपूर्वक चयनित उत्पाद</p><p class="an-card-d">Individually inspected for natural shape, balanced proportions &amp; markings</p></div>
       <div class="an-card"><p class="an-card-t">Secure Wooden Box Packaging</p><p class="an-card-hi">सुरक्षित काष्ठ बॉक्स पैकेजिंग</p><p class="an-card-d">Multi-layer protective foam &amp; cloth cushioning inside sturdy wooden crates</p></div>
-      <div class="an-card"><p class="an-card-t">Delivery Across India &amp; Worldwide</p><p class="an-card-hi">भारत एवं विश्वव्यापी डिलीवरी</p><p class="an-card-d">Reliable doorstep delivery across India &amp; supported global destinations</p></div>
+      <div class="an-card"><p class="an-card-t">Free Delivery Across India &amp; Worldwide</p><p class="an-card-hi">भारत एवं विश्वव्यापी निशुल्क डिलीवरी</p><p class="an-card-d">Free Delivery with reliable doorstep dispatch across India &amp; supported global destinations</p></div>
     </div>
   </div>
 </section>
@@ -590,7 +595,7 @@ const homeBodyHtml = `
 <section class="an-sec" style="background:#fff">
   <div class="an-sec-in">
     <h2 class="an-h2">Narmadeshwar Shivling from Bakawan, Madhya Pradesh</h2>
-    <p style="color:#44403C;font-size:14px;line-height:1.7">Founded by <strong>${escapeHtml(BUSINESS_CONFIG.ownerName)}</strong> in Village Bakawan, Tehsil Barwaha, District Khargone (Madhya Pradesh 451113), our workshop inspects every stone, pairs matching stone or brass Jaladharis, and ships parcels in cushioned wooden boxes. Connect on WhatsApp (${escapeHtml(BUSINESS_CONFIG.phoneDisplay)}) for live stone video previews and personalized order consultation. Associated website by ${escapeHtml(BUSINESS_CONFIG.ownerName)}: <a href="https://sagarnarmadeshwarshivling.in/" rel="noopener noreferrer" style="color:#8B6508;font-weight:700">Sagar Narmadeshwar Shivling</a>.</p>
+    <p style="color:#44403C;font-size:14px;line-height:1.7">Founded by <strong>${escapeHtml(BUSINESS_CONFIG.ownerName)}</strong> in Village Bakawan, Tehsil Barwaha, District Khargone (Madhya Pradesh 451113), our workshop inspects every stone, pairs matching stone or brass Jaladharis, and provides Free Delivery in cushioned wooden boxes. Connect on WhatsApp (${escapeHtml(BUSINESS_CONFIG.phoneDisplay)}) for live stone video previews and personalized order consultation. Associated website by ${escapeHtml(BUSINESS_CONFIG.ownerName)}: <a href="https://sagarnarmadeshwarshivling.in/" rel="noopener noreferrer" style="color:#8B6508;font-weight:700">Sagar Narmadeshwar Shivling</a>.</p>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:16px">
       <div><img src="/images/showcase/bakawan-river.jpg" alt="Sacred Narmada River stone banks near Bakawan, Madhya Pradesh" width="480" height="360" loading="lazy" decoding="async" style="width:100%;height:auto;border-radius:12px" /></div>
       <div><img src="/images/showcase/bakawan-workshop.jpg" alt="Artisan workbench in Bakawan with selected Narmada stone Shivlings and stone Jaladharis" width="480" height="360" loading="lazy" decoding="async" style="width:100%;height:auto;border-radius:12px" /></div>
@@ -700,10 +705,10 @@ const staticPages = [
         },
       },
     ],
-    bodyHtml: `<h1>Original Narmadeshwar Shivling &amp; Jaladhari Collection (${PRODUCTS.length} Natural Pieces)</h1><p>Direct from the Narmada River, Bakawan, Barwaha, Madhya Pradesh. Worldwide delivery.</p><ul>${PRODUCTS.map((p) => {
+    bodyHtml: `<h1>Original Narmadeshwar Shivling &amp; Jaladhari Collection (${PRODUCTS.length} Natural Pieces)</h1><p>Direct from the Narmada River, Bakawan, Barwaha, Madhya Pradesh. Free Delivery.</p><ul>${PRODUCTS.map((p) => {
       const pr = getPricingDetails(p);
       const dims = parseProductDimensions(p);
-      return `<li><a href="${escapeAttr(canonicalHref(`/products/${p.id}`))}">${escapeHtml(p.name)}</a> — Shivling: ${escapeHtml(dims.shivlingDimension)} · Jaladhari: ${escapeHtml(dims.jaladhariDimension)} · ${escapeHtml(p.weight)} — ₹${pr.sellingPrice}</li>`;
+      return `<li><a href="${escapeAttr(canonicalHref(`/products/${p.id}`))}">${escapeHtml(p.name)}</a> — Shivling: ${escapeHtml(dims.shivlingDimension)} · Jaladhari: ${escapeHtml(dims.jaladhariDimension)} · ${escapeHtml(p.weight)} — ₹${pr.sellingPrice} (Free Delivery)</li>`;
     }).join('')}</ul><h2>Related Articles</h2><ul><li><a href="${escapeAttr(canonicalHref('/blog/what-is-narmadeshwar-shivling'))}">Original Narmadeshwar Shivling: Complete Guide</a></li><li><a href="${escapeAttr(canonicalHref('/hi/blog/asli-narmadeshwar-shivling-ki-pahchan-kaise-kare'))}">असली नर्मदेश्वर शिवलिंग की पहचान कैसे करें?</a></li><li><a href="${escapeAttr(canonicalHref('/hi/blog/ghar-ke-liye-kaun-sa-narmadeshwar-shivling-sahi-hai'))}">घर के लिए कौन सा नर्मदेश्वर शिवलिंग सही है?</a></li></ul>`,
   },
   {
@@ -816,7 +821,7 @@ const staticPages = [
     route: 'faq',
     title: 'Frequently Asked Questions (FAQ) | Authentic Narmadeshwar Shivling',
     description:
-      'Answers on natural Narmadeshwar Shivling identification, Bakawan origin, home temple sizing, Jaladhari placement, wooden crate packing, and worldwide delivery.',
+      'Answers on natural Narmadeshwar Shivling identification, Bakawan origin, home temple sizing, Jaladhari placement, wooden crate packing, and Free Delivery.',
     keywords: [
       'Narmadeshwar Shivling FAQ',
       'Real Narmadeshwar Shivling Identification',
@@ -869,9 +874,9 @@ const staticPages = [
   },
   {
     route: 'shipping-policy',
-    title: 'Shipping & Delivery Policy | Authentic Narmadeshwar',
+    title: 'Free Delivery & Shipping Policy | Authentic Narmadeshwar',
     description:
-      'Shipping and Delivery Policy for Authentic Narmadeshwar. Worldwide delivery guidelines where supported, wooden box packaging, transit details, and Cash on Delivery terms.',
+      'Free Delivery and Shipping Policy for Authentic Narmadeshwar. Free Delivery across India & supported worldwide locations, wooden box packaging, transit details, and Cash on Delivery terms.',
     keywords: [
       'Authentic Narmadeshwar Shipping Policy',
       'Narmadeshwar Shivling Wooden Box Packaging',
@@ -1208,6 +1213,7 @@ function buildProductHtml(product, isAlias = false) {
     <li>Measured Weight: ${escapeHtml(product.weight)}</li>
     <li>Material: Natural Narmada River Stone (${escapeHtml(product.markingType)})</li>
     <li>Packaging: Cushioned Wooden Box with Protective Foam &amp; Cloth</li>
+    <li>Delivery: Free Delivery (Across India &amp; Worldwide)</li>
     <li>Origin: Narmada River, Bakawan, Barwaha, Madhya Pradesh (451113), India</li>
     <li>Availability: ${isInStock ? 'In Stock' : 'Out of Stock'}</li>
   </ul>

@@ -30,9 +30,9 @@ export const HeroSection: React.FC = () => {
     },
     {
       icon: Globe2,
-      title: 'Delivery Across India & Worldwide',
-      hindi: 'भारत एवं विश्वव्यापी डिलीवरी',
-      desc: 'Reliable doorstep delivery across India & supported global destinations'
+      title: 'Free Delivery Across India & Worldwide',
+      hindi: 'भारत एवं विश्वव्यापी निशुल्क डिलीवरी',
+      desc: 'Free Delivery with reliable doorstep dispatch across India & supported global destinations'
     }
   ];
 

@@ -433,7 +433,11 @@ export const CheckoutPage: React.FC = () => {
                 <span className="font-semibold text-[#1A1A1A]">{formatPrice(subtotal)}</span>
               </div>
               <div className="flex items-center justify-between text-stone-600">
-                <span>Shipping &amp; Payment Terms</span>
+                <span>Delivery</span>
+                <span className="text-xs font-bold text-emerald-700">Free Delivery</span>
+              </div>
+              <div className="flex items-center justify-between text-stone-600">
+                <span>Payment Terms</span>
                 <span className="text-xs font-medium text-[#8B6508]">Discussed on WhatsApp</span>
               </div>
 
@@ -465,7 +469,7 @@ export const CheckoutPage: React.FC = () => {
             <div className="space-y-2 text-[11px] text-stone-500 leading-relaxed pt-1">
               <p className="flex items-center gap-1.5">
                 <Truck className="w-3.5 h-3.5 text-[#C5A059] shrink-0" />
-                <span>Worldwide shipping where supported • Wooden crate packaging</span>
+                <span>Free Delivery • Wooden crate packaging</span>
               </p>
               <p className="flex items-center gap-1.5">
                 <ShieldCheck className="w-3.5 h-3.5 text-[#C5A059] shrink-0" />

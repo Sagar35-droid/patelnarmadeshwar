@@ -7,8 +7,8 @@ export const ShippingPolicyPage: React.FC = () => {
 
   useEffect(() => {
     updatePageSEO({
-      title: 'Shipping & Delivery Policy | Authentic Narmadeshwar',
-      description: 'Shipping and Delivery Policy for Authentic Narmadeshwar. Worldwide delivery guidelines where supported, wooden box packaging, transit details, and Cash on Delivery terms.',
+      title: 'Free Delivery & Shipping Policy | Authentic Narmadeshwar',
+      description: 'Free Delivery and Shipping Policy for Authentic Narmadeshwar. Free Delivery across India & supported worldwide locations, wooden box packaging, transit details, and Cash on Delivery terms.',
       canonicalPath: '/shipping-policy',
       breadcrumbs: [
         { name: 'Home', url: '/' },
@@ -56,10 +56,10 @@ export const ShippingPolicyPage: React.FC = () => {
           <div className="space-y-3">
             <h3 className="text-base sm:text-lg font-serif font-bold text-[#1A1A1A] flex items-center gap-2">
               <Globe className="w-5 h-5 text-[#C5A059]" />
-              <span>1. Worldwide Delivery (वर्ल्डवाइड डिलीवरी)</span>
+              <span>1. Free Delivery Across India &amp; Worldwide (निशुल्क डिलीवरी)</span>
             </h3>
             <p className="text-xs sm:text-sm leading-relaxed text-stone-700">
-              Worldwide Delivery may be available depending on the destination and shipping feasibility. We safely pack and dispatch authentic Narmadeshwar Shivlings directly from Bakawan, Madhya Pradesh using trusted courier and cargo partners.
+              We provide <strong>Free Delivery</strong> across India and supported international destinations. Every authentic Narmadeshwar Shivling is safely packed and dispatched directly from Bakawan, Madhya Pradesh using trusted courier and cargo partners.
             </p>
           </div>
 
@@ -92,14 +92,14 @@ export const ShippingPolicyPage: React.FC = () => {
             </p>
           </div>
 
-          {/* Section 4: Shipping Charges, Packaging & WhatsApp Confirmation */}
+          {/* Section 4: Free Delivery, Packaging & WhatsApp Confirmation */}
           <div className="space-y-3">
             <h3 className="text-base sm:text-lg font-serif font-bold text-[#1A1A1A] flex items-center gap-2">
               <MessageCircle className="w-5 h-5 text-[#25D366]" />
-              <span>4. Shipping Charges, Wooden Box Packaging &amp; Confirmation Prior to Dispatch</span>
+              <span>4. Free Delivery, Wooden Box Packaging &amp; Confirmation Prior to Dispatch</span>
             </h3>
             <p className="text-xs sm:text-sm leading-relaxed text-stone-700">
-              Every order is packed in protective cushioning and a reinforced wooden box to protect natural river stones during transit. Applicable domestic or international shipping charges (which depend on parcel weight and delivery destination), courier serviceability, and COD eligibility are confirmed with you transparently on WhatsApp (+91 9301531448) before dispatch.
+              All orders include <strong>Free Delivery</strong> across India and supported global locations. Every order is packed in protective cushioning and a reinforced wooden box to protect natural river stones during transit. Courier serviceability and COD eligibility for your PIN code or destination are confirmed transparently on WhatsApp (+91 9301531448) before dispatch.
             </p>
           </div>
 

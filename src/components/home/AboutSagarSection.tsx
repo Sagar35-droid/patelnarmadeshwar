@@ -27,9 +27,9 @@ export const AboutFounderSection: React.FC = () => {
     {
       id: 'about-card-wooden-packaging',
       icon: PackageCheck,
-      title: 'Wooden Crate Shipping',
-      titleHindi: 'सुरक्षित काष्ठ बॉक्स पैकिंग',
-      text: 'Packed carefully in reinforced wooden crates with thick foam cushioning and cotton cloth so heavy stone sets reach devotees undamaged.'
+      title: 'Free Delivery & Wooden Crates',
+      titleHindi: 'निशुल्क डिलीवरी व काष्ठ बॉक्स पैकिंग',
+      text: 'Free Delivery in reinforced wooden crates with thick foam cushioning and cotton cloth so heavy stone sets reach devotees undamaged.'
     },
     {
       id: 'about-card-direct-guidance',

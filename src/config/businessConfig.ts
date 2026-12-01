@@ -26,7 +26,7 @@ export const BUSINESS_CONFIG: BusinessInfo = {
     hours: "Open 24 Hours",
   },
   socialLinks: {},
-  announcementText: "🙏 Har Har Mahadev! Original Natural Narmadeshwar Shivlings with Safe Worldwide Delivery.",
+  announcementText: "🙏 Har Har Mahadev! Original Natural Narmadeshwar Shivlings with Free Delivery Across India & Worldwide.",
   cancellationPolicyConfig: {
     canCancelBeforeDispatch: true,
     cancellationNoticeHours: 12,

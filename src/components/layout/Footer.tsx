@@ -334,8 +334,8 @@ export const Footer: React.FC = () => {
           </div>
 
           <div className="flex flex-wrap items-center gap-4">
-            <span className="flex items-center gap-1.5">
-              <ShieldCheck className="w-3.5 h-3.5 text-[#C5A059]" /> WORLDWIDE DELIVERY
+            <span className="flex items-center gap-1.5 text-[#C5A059] font-semibold">
+              <ShieldCheck className="w-3.5 h-3.5 text-[#C5A059]" /> FREE DELIVERY
             </span>
             <span className="w-1 h-1 bg-[#C5A059] rounded-full"></span>
             <span>100% NATURAL</span>

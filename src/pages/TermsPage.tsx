@@ -114,7 +114,7 @@ export const TermsPage: React.FC = () => {
               4. WhatsApp Ordering &amp; Confirmation (ऑर्डर की पुष्टि)
             </h3>
             <p className="text-xs sm:text-sm leading-relaxed text-stone-700">
-              Adding items to Cart, using Buy Now, or submitting the Checkout/Enquiry form prepares your order details for WhatsApp (+91 9301531448) without collecting any payment or booking charges on the website. Owner Keshrilal Patel personally discusses payment options, shipping charges, COD availability, and stone photos/videos with you on WhatsApp before your order is confirmed for dispatch.
+              Adding items to Cart, using Buy Now, or submitting the Checkout/Enquiry form prepares your order details for WhatsApp (+91 9301531448) without collecting any payment or booking charges on the website. All orders include Free Delivery, and owner Keshrilal Patel personally discusses payment options, COD availability, and stone photos/videos with you on WhatsApp before your order is confirmed for dispatch.
             </p>
           </div>
 
